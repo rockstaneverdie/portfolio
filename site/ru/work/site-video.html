@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-облёты стендов — владимир вижунов</title>
+<meta name="description" content="Внутренний веб-сервис: загружаешь первый и последний кадр стенда — через пять минут получаешь плавный облёт камерой.">
+<meta property="og:title" content="ИИ-облёты стендов — владимир вижунов">
+<meta property="og:description" content="Внутренний веб-сервис: загружаешь первый и последний кадр стенда — через пять минут получаешь плавный облёт камерой.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/ru/work/site-video.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/site-video.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/site-video.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">владимир вижунов<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Работы</a><a href="../index.html#about">Обо мне</a><a href="../index.html#contact">Контакты</a><a class="lang" href="../../work/site-video.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#sites">← Все работы</a>
+  <h1>ИИ-облёты стендов</h1>
+  <p class="lead">Внутренний веб-сервис: загружаешь первый и последний кадр стенда — через пять минут получаешь плавный облёт камерой.</p>
+  <a class="live" href="https://video.mirex.site" target="_blank" rel="noopener">Открыть сайт <span>video.mirex.site ↗</span></a>
+  <dl class="meta"><div><dt>Роль</dt><dd>Дизайнер и фулстек-разработчик</dd></div><div><dt>Клиент</dt><dd>МИРЭКС, внутренний сервис</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Стек</dt><dd>Tailwind, Supabase, Yandex Cloud Functions, ffmpeg</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Идея</h2><p>Дизайнерам нужны короткие ролики стендов для соцсетей и КП, а вручную это часы работы. Сервис просит две картинки — откуда камера стартует и где остановится, — а видеомодель дорисовывает пролёт между ними. Экраны изнутри сняты на демо-аккаунте.</p></section><div class="media"><figure><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>video.mirex.site</span></div><img src="../../img/site-video/login.webp" width="1440" height="900" alt="Вход. Из-за карточки выглядывает Мирон, маскот компании, — анимированное видео с прозрачностью." loading="lazy" decoding="async" class="" data-zoom></div><figcaption>Вход. Из-за карточки выглядывает Мирон, маскот компании, — анимированное видео с прозрачностью.</figcaption></figure></div><section class="prose"><h2>Интерфейс</h2><p>Один экран, одно действие. Две зоны загрузки простыми словами говорят, зачем каждый кадр, кнопка — единственное зелёное на панели, история сразу ниже. Плашка показывает, сколько генераций осталось на всю команду, чтобы пустой баланс не обнаруживался упавшей генерацией. Я сделал три варианта главного экрана в стиле основного сайта; команда выбрала размытое фото зала и панель, которая на него наезжает.</p></section><div class="media"><figure class=""><img src="../../img/site-video/app-frames.webp" width="1440" height="1462" alt="Оба кадра загружены; история ниже пустая — это демо-аккаунт." loading="lazy" decoding="async" class="" data-zoom><figcaption>Оба кадра загружены; история ниже пустая — это демо-аккаунт.</figcaption></figure></div><div class="media phones"><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Вход на телефоне. Прокручивается."><img src="../../img/site-video/login-mobile.webp" width="780" height="1688" alt="Вход на телефоне." loading="lazy" decoding="async"></div><figcaption>Вход на телефоне.</figcaption></figure><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Главный экран на телефоне. Прокручивается."><img src="../../img/site-video/app-mobile.webp" width="780" height="2986" alt="Главный экран на телефоне." loading="lazy" decoding="async"></div><figcaption>Главный экран на телефоне.</figcaption></figure></div><section class="prose"><h2>Под капотом</h2><p>Всё начиналось со сценария n8n; после атаки на сервер я перенёс логику в одну функцию Yandex Cloud. Готовые ролики ложатся в объектное хранилище со сроком жизни 14 дней — временные ссылки провайдера модели стояли за CDN, который у пользователей в России еле грузился. Функция по таймеру раз в минуту доделывает генерации, у которых не пришёл колбэк, а если модель падает — переключается на следующую в цепочке.</p><p>Текущая модель разгоняется и тормозит в начале и в конце и добавляет звук. Вместо более дорогой модели я написал постобработку на ffmpeg: она убирает звук и перераспределяет кадры по накопленному движению, так что камера летит с ровной скоростью — начало и конец выросли примерно с 0,3 до 0,9 от скорости середины.</p></section><section class="prose"><h2>Аккаунты, админка, скорость</h2><p>Вход с зашитого в код PIN-кода переехал на Supabase Auth с ролями; админ приглашает людей по почте, не придумывая им паролей. В админке — баланс у провайдера, медиана и 90-й перцентиль ожидания, график за 30 дней, а сообщения о проблемах приходят в Telegram через GitHub Actions.</p><p>Раньше история грузила сразу 24 видео. Теперь каждая карточка показывает закэшированное JPEG-превью и включает ролик только при наведении: на канале 20 Мбит/с страница похудела с 72,6 МБ до 4,3 МБ.</p></section><div class="media"><figure class=""><img src="../../img/site-video/app-empty.webp" width="1440" height="1462" alt="Пустое состояние с Мироном." loading="lazy" decoding="async" class="" data-zoom><figcaption>Пустое состояние с Мироном.</figcaption></figure></div></div>
+<a class="next wrap" href="design-system.html"><span>Следующий кейс</span><strong>Веб-дизайн-система МИРЭКС →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Есть проект или вакансия?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Напишите мне →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 владимир вижунов · Шрифт <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Закрыть">×</button></div>
+<script src="../../main.js" defer></script>
+</body>
+</html>

@@ -12,12 +12,13 @@ PROFILE = {
     "github": "rockstaneverdie",
     "linkedin": "https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/",
     "intro": "I design brands, interfaces and the tools around them — and I build them too.",
-    "description": "Designer and web developer in Almaty. Design systems, product UI, internal tools and web front-end: 8 case studies.",
+    "intro_em": "and I build them too.",
+    "description": "Designer and web developer in Almaty. Live websites and landing pages, design systems, product UI and internal tools.",
     "about": [
         "I work across identity, interfaces and marketing. Most of the work here was made for MIREX, "
-        "an exhibition-stand builder: a web design system, a homepage redesign, internal tools, "
-        "sales decks, social campaigns and print. On the side I build KoKo, my iOS app for "
-        "learning Russian Sign Language.",
+        "an exhibition-stand builder: the company website and its landing pages, a web design system, "
+        "internal tools, sales decks, a mascot, social campaigns and print. On the side I build KoKo, "
+        "my iOS app for learning Russian Sign Language.",
         "I like systems: tokens instead of hex codes, components instead of copies, a script instead "
         "of fifty manual exports. When a tool doesn't exist, I design it and ship it myself — "
         "mostly for the web with Next.js and TypeScript, sometimes for iOS in Swift.",
@@ -28,8 +29,233 @@ PROFILE = {
         ("Design", "Design systems, UI/UX, web, identity, presentations, social, print"),
         ("Tools", "Figma (variables, components, Slides), Figma API, Photoshop, ChatGPT/Gemini image models"),
         ("Code", "TypeScript, React, Next.js, Svelte, HTML/CSS · Swift and SwiftUI for iOS · Python for asset pipelines"),
+        ("Web platforms", "Tilda with custom code, Supabase, Yandex Cloud (functions, object storage), GitHub Actions"),
     ],
 }
+
+UI = {
+    "lang": "en",
+    "other": "ru",
+    "other_label": "RU",
+    "other_name": "Русская версия",
+    "nav": ("Work", "About", "Contact"),
+    "sites_title": "Sites & landing pages",
+    "sites_note": "{n} live projects · 2026",
+    "sites_lead": "Websites I designed and built end to end — from the layout to the code that runs on the live domain.",
+    "work_title": "Selected work",
+    "work_note": "{n} case studies · 2026",
+    "more": "More",
+    "about": "About",
+    "back": "← All work",
+    "next": "Next case",
+    "case": "Case study →",
+    "live": "Open the live site",
+    "scroll_hint": "Scroll inside the frame.",
+    "scrollable": "Scrollable.",
+    "close": "Close",
+    "foot_lead": "Have a project or a role in mind?",
+    "foot_cta": "Let's talk →",
+    "set_in": "Set in",
+}
+
+# Live websites. Same block types as CASES plus "browser" (an image in a browser frame).
+SITES = [
+    {
+        "slug": "site-company",
+        "title": "MIREX company website",
+        "url": "https://xn----otbhfvi6f.xn--p1ai/",
+        "domain": "мир-экс.рф",
+        "summary": "The company's main website: 18 case pages, a frame-by-frame story of how a stand gets built, and one lead form wired to the CRM.",
+        "cover": "site-company/hero",
+        "tags": ["Website", "Tilda + custom code", "Responsive"],
+        "meta": [("Role", "Designer & front-end developer"), ("Client", "MIREX"), ("Year", "2026"), ("Stack", "Tilda, HTML/CSS/JS, Bitrix24")],
+        "blocks": [
+            {"t": "text", "h": "Context", "p": [
+                "In November the old site went down together with its hosting, and the company needed a replacement fast. "
+                "Marketing gave me a brief as a Figma board. I first built the site as a static page generated from a "
+                "single data file — texts and cases in Python, one build command — so we could rework blocks together "
+                "every day. Once the structure settled, I moved it to Tilda, where the marketing team can edit it without me."]},
+            {"t": "browser", "src": "site-company/hero", "url": "мир-экс.рф", "cap": "First screen: the five strongest stands rotate on their own, with pause and progress dots."},
+            {"t": "text", "h": "Design decisions", "p": [
+                "The site uses the same language as the company's landing pages: lowercase Affect headlines with one "
+                "accent word in green, Montserrat for text, a graphite overlay on photos instead of glass effects.",
+                "The logo sits on the cover, and the header shows it only once the header starts floating — so two logos "
+                "never stack on the first screen. Numbers, clients and the showreel are pulled into one block right after "
+                "the cover, because that is what a buyer checks first."]},
+            {"t": "img", "src": "site-company/about", "cap": "About block: positioning, a looping showreel and the key numbers in one card."},
+            {"t": "img", "src": "site-company/projects", "cap": "Projects: each card opens a case page with the show, venue, area and year."},
+            {"t": "text", "h": "Frame by frame", "p": [
+                "How the company works — from design to dismantling — is told as a sticky scroll scene: a full-screen photo, "
+                "a stage number and a short text change as you scroll, and a strip of all seven stages shows where you are. "
+                "On phones the scene turns into a simple list with photos shown whole in 3:2."]},
+            {"t": "grid", "cols": 2, "items": [
+                {"src": "site-company/process-1", "cap": "Stage 01 — design and estimate."},
+                {"src": "site-company/process-2", "cap": "Stage 05 — on-site build."},
+            ]},
+            {"t": "text", "h": "How it is built", "p": [
+                "No page is made of Tilda's generated blocks. The header and the overlays — the form modal, cookie notice, "
+                "back-to-top — are shared blocks reused on every page; each page adds only its own markup and a few lines "
+                "of CSS under one prefix, so styles never leak into Tilda's own. A new page is lighter and edits to the "
+                "header happen in one place.",
+                "Case photos were upscaled with Real-ESRGAN rather than a generative model: image models redraw logos and "
+                "lettering on the stands, and for a portfolio that is not acceptable. Every case page exists on both company "
+                "domains, so visitors from ads never leave the domain they came to."]},
+            {"t": "grid", "cols": 2, "items": [
+                {"src": "site-company/tools", "cap": "Extra services as an accordion of tall cards."},
+                {"src": "site-company/form", "cap": "The CRM form restyled to match the site; the same form works in the block and in the modal."},
+            ]},
+            {"t": "scroll", "src": "site-company/desktop-full", "cap": "Desktop, 1440 px."},
+            {"t": "phones", "items": [{"src": "site-company/mobile-full", "cap": "Mobile, 390 px."}]},
+        ],
+    },
+    {
+        "slug": "site-two-storey",
+        "title": "Two-storey stands landing page",
+        "url": "https://expo.mir-ex.ru/vtoroy-etazh",
+        "domain": "expo.mir-ex.ru/vtoroy-etazh",
+        "summary": "A service landing page for two-storey exhibition stands: 27 projects, video cases and a lead form — shipped as two code blocks for Tilda.",
+        "cover": "site-twofloor/hero",
+        "tags": ["Landing page", "Motion", "Tilda + custom code"],
+        "meta": [("Role", "Designer & front-end developer"), ("Client", "MIREX"), ("Year", "2026"), ("Stack", "HTML/CSS/JS in Tilda, Yandex Object Storage")],
+        "blocks": [
+            {"t": "text", "h": "Brief", "p": [
+                "A landing page for ad traffic: people searching for a two-storey stand should see right away that the "
+                "company builds them, see a lot of real examples and leave a request. Visually it follows the company's "
+                "events deck — lowercase Affect headlines, Montserrat, green gradients and white cards."]},
+            {"t": "browser", "src": "site-twofloor/hero", "url": "expo.mir-ex.ru/vtoroy-etazh", "cap": "Cover with a slow Ken Burns zoom and parallax on the photo."},
+            {"t": "img", "src": "site-twofloor/about", "cap": "Numbers count up as they appear; client logos go from grey to colour on hover."},
+            {"t": "text", "h": "Structure", "p": [
+                "Cover → the company in numbers → why a second floor at all → 27 projects → video cases → form → "
+                "a portfolio ticker → FAQ. The \"why\" block is the only dark one on the page: the brief asked to set it apart, "
+                "and a cutaway of a real stand explains the zoning — exhibition downstairs, meeting room upstairs — better than a paragraph."]},
+            {"t": "grid", "cols": 2, "items": [
+                {"src": "site-twofloor/why", "cap": "\"Why a two-storey stand\": the cutaway shows both floors."},
+                {"src": "site-twofloor/videos", "cap": "Video cases with a link to the company's video channel."},
+            ]},
+            {"t": "img", "src": "site-twofloor/cases", "cap": "The gallery opens a lightbox; nine projects first, the rest behind \"show more\"."},
+            {"t": "text", "h": "Code", "p": [
+                "The whole page is two HTML blocks in Tilda: styles in the first, markup and script in the second. All "
+                "styles live under one prefix and the reset goes through :where(), so it has zero specificity and never "
+                "fights Tilda's CSS. Images sit in object storage; the headline font is cut down to lowercase letters "
+                "(an 11 KB WOFF2) and embedded right in the CSS, because the bucket couldn't serve fonts cross-origin.",
+                "Motion is small and everywhere: reveal on scroll with IntersectionObserver, headlines appearing word by word, "
+                "counters, tilt on gallery cards, a reading progress bar in the header. With JavaScript off or with "
+                "reduced motion everything is simply visible — a failsafe removes the animation class if the script hasn't run in four seconds."]},
+            {"t": "img", "src": "site-twofloor/form", "cap": "Form and the portfolio ticker that leads to the main site."},
+            {"t": "scroll", "src": "site-twofloor/desktop-full", "cap": "Desktop, 1440 px."},
+            {"t": "phones", "items": [{"src": "site-twofloor/mobile-full", "cap": "Mobile, 390 px."}]},
+        ],
+    },
+    {
+        "slug": "site-creative",
+        "title": "Creative stands landing page + case pages",
+        "url": "https://expo.mir-ex.ru/kreativnye-stendy",
+        "domain": "expo.mir-ex.ru/kreativnye-stendy",
+        "summary": "A landing page and nine case pages generated from one data file — the second landing turned into a reusable kit.",
+        "cover": "site-creative/hero",
+        "tags": ["Landing page", "Page generator", "Design system"],
+        "meta": [("Role", "Designer & developer"), ("Client", "MIREX"), ("Year", "2026"), ("Stack", "Python, HTML/CSS/JS, Tilda")],
+        "blocks": [
+            {"t": "text", "h": "From one page to a kit", "p": [
+                "The second landing page was the moment to stop copying the first. I pulled the two-storey page apart into "
+                "a kit: a generator builds the landing and every case page from one file with the cases, a packer turns each "
+                "page into blocks for Tilda, a script renders 1200×630 link previews in headless Chrome, and another one "
+                "upscales photos ×2. The next landing is now a data change, not a redesign."]},
+            {"t": "browser", "src": "site-creative/hero", "url": "expo.mir-ex.ru/kreativnye-stendy", "cap": "Cover of the creative stands landing."},
+            {"t": "img", "src": "site-creative/cases", "cap": "Every card leads to a case page on the same domain."},
+            {"t": "text", "h": "Case pages", "p": [
+                "Each case has the same skeleton: breadcrumbs, a passport row (show, venue, area, year), task, solution and "
+                "result, a photo grid with a lightbox, the video case, a dark \"next project\" block and the form. "
+                "If a case only has photos, it stays a short photo case — no invented copy."]},
+            {"t": "img", "src": "site-creative/case-page", "cap": "Case page: passport, task and solution, photo grid.", "crop": 0.9},
+            {"t": "text", "h": "Rules written down", "p": [
+                "The kit comes with its rules: green #066137 for actions and mint on dark, 56 px buttons with a 12 px radius, "
+                "a 1240 px container, 120 px between sections (72 px on phones), non-breaking spaces after short prepositions "
+                "and before dashes, text-wrap: pretty in paragraphs. They are documented next to the code, so anyone — or any "
+                "agent — can build a page in the same style without guessing."]},
+            {"t": "img", "src": "site-creative/videos", "cap": "Video cases block."},
+            {"t": "scroll", "src": "site-creative/desktop-full", "cap": "Desktop, 1440 px."},
+            {"t": "phones", "items": [{"src": "site-creative/mobile-full", "cap": "Mobile, 390 px."}]},
+        ],
+    },
+    {
+        "slug": "site-course",
+        "title": "Online course landing page",
+        "url": "https://xn----otbhfvi6f.xn--p1ai/onlajn_kurs_effektivnoe_uchastie_v_vystavkah",
+        "domain": "мир-экс.рф/onlajn_kurs…",
+        "summary": "A landing page for an online course on exhibiting at trade shows, built on the main site's own components.",
+        "cover": "site-course/hero",
+        "tags": ["Landing page", "Education", "Tilda + custom code"],
+        "meta": [("Role", "Designer & front-end developer"), ("Client", "MIREX"), ("Year", "2026"), ("Stack", "Tilda, HTML/CSS")],
+        "blocks": [
+            {"t": "text", "h": "Brief", "p": [
+                "The company launched a course by its expert on how to get real results from a trade show. The brief "
+                "fixed the sections and the copy; my job was to make a long sales page that reads easily and looks like "
+                "part of the main site, not a separate promo."]},
+            {"t": "browser", "src": "site-course/hero", "url": "мир-экс.рф", "cap": "Cover: format and length of the course right under the buttons."},
+            {"t": "text", "h": "Rhythm", "p": [
+                "The page alternates light and green sections so the eye gets a break between dense parts: who the course "
+                "is for, why it matters now (three big numbers on a gradient), benefits, the programme as a list of modules "
+                "with the final project highlighted, outcomes, the expert, the form and FAQ."]},
+            {"t": "img", "src": "site-course/audience", "cap": "Audience cards and the numbers that explain why it matters."},
+            {"t": "grid", "cols": 2, "items": [
+                {"src": "site-course/program", "cap": "Programme and learning outcomes.", "crop": 0.8},
+                {"src": "site-course/expert", "cap": "Expert block, matching the seminar page.", "crop": 0.8},
+            ]},
+            {"t": "text", "h": "Rebuilt on the site's system", "p": [
+                "The first version was assembled from Tilda's generated blocks. It looked fine, but it didn't share anything "
+                "with the rest of the site. I rebuilt it the way the main site is built: the shared header and overlay blocks, "
+                "plus page blocks that contain only markup on the site's classes. The page dropped from about 116 KB of block "
+                "code to about 20 KB, and it now changes together with the rest of the site."]},
+            {"t": "img", "src": "site-course/form-faq", "cap": "The site's standard form and FAQ."},
+            {"t": "scroll", "src": "site-course/desktop-full", "cap": "Desktop, 1440 px."},
+            {"t": "phones", "items": [{"src": "site-course/mobile-full", "cap": "Mobile, 390 px."}]},
+        ],
+    },
+    {
+        "slug": "site-video",
+        "title": "AI fly-through generator",
+        "url": "https://video.mirex.site",
+        "domain": "video.mirex.site",
+        "summary": "An internal web app: upload the first and the last frame of a stand and get a smooth camera fly-through in about five minutes.",
+        "cover": "site-video/app-frames",
+        "cover_crop": "top",
+        "tags": ["Web app", "AI video", "Full-stack"],
+        "meta": [("Role", "Designer & full-stack developer"), ("Client", "MIREX, internal"), ("Year", "2026"), ("Stack", "Tailwind, Supabase, Yandex Cloud Functions, ffmpeg")],
+        "blocks": [
+            {"t": "text", "h": "Idea", "p": [
+                "Designers needed short videos of stands for social media and proposals, and making them by hand took hours. "
+                "The tool asks for two images — where the camera starts and where it stops — and a video model draws the "
+                "camera move between them. Inside screens show a demo account."]},
+            {"t": "browser", "src": "site-video/login", "url": "video.mirex.site", "cap": "Login. Miron, the company mascot, peeks over the card — an animated video with transparency."},
+            {"t": "text", "h": "Interface", "p": [
+                "One screen, one action. Two drop zones say in plain words what each frame is for, the button is the only "
+                "green thing on the panel, and history sits right below. A pill shows how many generations the team has left, "
+                "so nobody discovers an empty balance by a failed run. I tried three layouts in the style of the main site; "
+                "the team picked the one with a blurred hall photo and the panel overlapping it."]},
+            {"t": "img", "src": "site-video/app-frames", "cap": "Both frames uploaded; the history below is empty in the demo account."},
+            {"t": "phones", "items": [
+                {"src": "site-video/login-mobile", "cap": "Login on a phone."},
+                {"src": "site-video/app-mobile", "cap": "The main screen on a phone."},
+            ]},
+            {"t": "text", "h": "Under the hood", "p": [
+                "It started as an n8n workflow; after the server was hit by an attack I moved everything into one Yandex Cloud "
+                "Function. Finished videos go to object storage with a 14-day lifecycle — the model provider's temporary links "
+                "sat behind a CDN that crawled for users in Russia. A timer function runs every minute, finishes generations "
+                "whose callback never arrived and falls back to the next model in a chain if one fails.",
+                "The current model eases in and out and adds a soundtrack. Instead of paying for a pricier model, I wrote "
+                "ffmpeg post-processing: it strips the audio and re-times frames by accumulated motion, so the camera moves "
+                "at an even speed — the start and end went from about 0.3 to 0.9 of the middle speed."]},
+            {"t": "text", "h": "Accounts, admin, speed", "p": [
+                "Sign-in moved from a hard-coded PIN to Supabase Auth with roles; admins invite people by email and set no "
+                "passwords. The admin panel shows the provider balance, median and 90th-percentile wait times and a 30-day chart, "
+                "and problem reports land in Telegram via GitHub Actions.",
+                "The history used to load 24 videos at once. Now each card shows a cached JPEG poster and plays the video "
+                "only on hover: on a 20 Mbit/s connection the page went from 72.6 MB to 4.3 MB."]},
+            {"t": "img", "src": "site-video/app-empty", "cap": "Empty state with Miron."},
+        ],
+    },
+]
 
 # Block types: text, img, grid (cols, items), scroll (long page in a frame), phones (narrow scroll frames)
 CASES = [
@@ -228,6 +454,48 @@ CASES = [
                 "for each industry — generated with an image model, art-directed over several rounds and composed "
                 "in Figma. Two earlier cover ideas were rejected along the way."]},
             {"t": "grid", "cols": 5, "items": [{"src": f"social/expo-{i:02d}"} for i in range(1, 11)]},
+        ],
+    },
+    {
+        "slug": "stickers",
+        "title": "Miron — mascot and sticker pack",
+        "summary": "A beaver mascot for MIREX: 39 Telegram stickers, 36 status and reaction emoji, 20 web illustrations and an animated version inside the company's tools.",
+        "cover": "stickers/cover",
+        "tags": ["Character design", "Illustration", "AI-assisted imagery"],
+        "meta": [("Role", "Designer & art director"), ("Client", "MIREX"), ("Year", "2026"), ("Output", "Stickers 512 px, emoji 100 px, PNG/WebP")],
+        "blocks": [
+            {"t": "text", "h": "Character", "p": [
+                "Miron is a chibi beaver in a white hard hat and a green overall — the company builds stands, and beavers "
+                "build too. On the chest he wears only the ring sign from the logo: the brand guide allows it as the secondary "
+                "mark for small formats, and letters would turn to mush at sticker size.",
+                "The stickers are sent by office staff, not by the builders, so the scenes are about office life: deadlines, "
+                "approvals, calls, coffee, lunch and Friday."]},
+            {"t": "img", "src": "stickers/cover", "cap": "Pack cover."},
+            {"t": "grid", "cols": 2, "items": [
+                {"src": "stickers/concept-a", "cap": "Concept A — classic, bold outline. Chosen."},
+                {"src": "stickers/concept-b", "cap": "Concept B — flat and minimal."},
+            ]},
+            {"t": "text", "h": "Simpler on purpose", "p": [
+                "In the final reference sheet the overall lost its stitching, pockets and seams. Image models redraw small "
+                "details differently every time, and on 39 stickers that becomes visible noise; fewer details means a "
+                "character that stays the same."]},
+            {"t": "img", "src": "stickers/character-sheet", "cap": "Reference sheet: turnaround, six emotions, palette."},
+            {"t": "text", "h": "Production", "p": [
+                "Every sticker is a separate request: the reference sheet, the logo sign, a master prompt from the character "
+                "bible and one scene. Every eight images I started a fresh chat with the reference to stop the character "
+                "drifting. When a third paw appeared twice, an explicit anatomy line went into the master prompt — after that "
+                "it didn't happen again, and the three broken stickers were redrawn.",
+                "A Python script does the rest: trims the image, adds the white outline and a soft shadow and exports PNG "
+                "and WebP at 512 px for stickers or 100 px for emoji. The whole pack is laid out in Figma, ready for the Telegram bots."]},
+            {"t": "img", "src": "stickers/stickers", "cap": "39 stickers."},
+            {"t": "img", "src": "stickers/emoji", "cap": "16 status emoji: in the office, at a show, on a call, on holiday, do not disturb…"},
+            {"t": "img", "src": "stickers/reactions", "cap": "20 reaction emoji."},
+            {"t": "text", "h": "In the product", "p": [
+                "Twenty web illustrations cover the states every tool has: 404 and 500, maintenance, empty lists, success, "
+                "error, offline, upload. On the fly-through generator Miron peeks over the login card. That clip was made "
+                "with a video model on a chroma-key background, keyed into transparency and encoded twice — VP9 with alpha "
+                "for Chrome and Firefox, HEVC with alpha for Safari, with premultiplied colour so Safari shows no halo."]},
+            {"t": "img", "src": "stickers/web-illustrations", "cap": "Web illustrations for empty, error and success states."},
         ],
     },
     {

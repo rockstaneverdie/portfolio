@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIREX company website — vladimir vizhunov</title>
+<meta name="description" content="The company&#x27;s main website: 18 case pages, a frame-by-frame story of how a stand gets built, and one lead form wired to the CRM.">
+<meta property="og:title" content="MIREX company website — vladimir vizhunov">
+<meta property="og:description" content="The company&#x27;s main website: 18 case pages, a frame-by-frame story of how a stand gets built, and one lead form wired to the CRM.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/work/site-company.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/site-company.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/site-company.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" href="../ru/work/site-company.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#sites">← All work</a>
+  <h1>MIREX company website</h1>
+  <p class="lead">The company&#x27;s main website: 18 case pages, a frame-by-frame story of how a stand gets built, and one lead form wired to the CRM.</p>
+  <a class="live" href="https://xn----otbhfvi6f.xn--p1ai/" target="_blank" rel="noopener">Open the live site <span>мир-экс.рф ↗</span></a>
+  <dl class="meta"><div><dt>Role</dt><dd>Designer &amp; front-end developer</dd></div><div><dt>Client</dt><dd>MIREX</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Tilda, HTML/CSS/JS, Bitrix24</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Context</h2><p>In November the old site went down together with its hosting, and the company needed a replacement fast. Marketing gave me a brief as a Figma board. I first built the site as a static page generated from a single data file — texts and cases in Python, one build command — so we could rework blocks together every day. Once the structure settled, I moved it to Tilda, where the marketing team can edit it without me.</p></section><div class="media"><figure><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>мир-экс.рф</span></div><img src="../img/site-company/hero.webp" width="1440" height="900" alt="First screen: the five strongest stands rotate on their own, with pause and progress dots." loading="lazy" decoding="async" class="" data-zoom></div><figcaption>First screen: the five strongest stands rotate on their own, with pause and progress dots.</figcaption></figure></div><section class="prose"><h2>Design decisions</h2><p>The site uses the same language as the company&#x27;s landing pages: lowercase Affect headlines with one accent word in green, Montserrat for text, a graphite overlay on photos instead of glass effects.</p><p>The logo sits on the cover, and the header shows it only once the header starts floating — so two logos never stack on the first screen. Numbers, clients and the showreel are pulled into one block right after the cover, because that is what a buyer checks first.</p></section><div class="media"><figure class=""><img src="../img/site-company/about.webp" width="1440" height="1160" alt="About block: positioning, a looping showreel and the key numbers in one card." loading="lazy" decoding="async" class="" data-zoom><figcaption>About block: positioning, a looping showreel and the key numbers in one card.</figcaption></figure></div><div class="media"><figure class=""><img src="../img/site-company/projects.webp" width="1440" height="1380" alt="Projects: each card opens a case page with the show, venue, area and year." loading="lazy" decoding="async" class="" data-zoom><figcaption>Projects: each card opens a case page with the show, venue, area and year.</figcaption></figure></div><section class="prose"><h2>Frame by frame</h2><p>How the company works — from design to dismantling — is told as a sticky scroll scene: a full-screen photo, a stage number and a short text change as you scroll, and a strip of all seven stages shows where you are. On phones the scene turns into a simple list with photos shown whole in 3:2.</p></section><div class="media grid cols-2"><figure class=""><img src="../img/site-company/process-1.webp" width="1440" height="900" alt="Stage 01 — design and estimate." loading="lazy" decoding="async" class="" data-zoom><figcaption>Stage 01 — design and estimate.</figcaption></figure><figure class=""><img src="../img/site-company/process-2.webp" width="1440" height="900" alt="Stage 05 — on-site build." loading="lazy" decoding="async" class="" data-zoom><figcaption>Stage 05 — on-site build.</figcaption></figure></div><section class="prose"><h2>How it is built</h2><p>No page is made of Tilda&#x27;s generated blocks. The header and the overlays — the form modal, cookie notice, back-to-top — are shared blocks reused on every page; each page adds only its own markup and a few lines of CSS under one prefix, so styles never leak into Tilda&#x27;s own. A new page is lighter and edits to the header happen in one place.</p><p>Case photos were upscaled with Real-ESRGAN rather than a generative model: image models redraw logos and lettering on the stands, and for a portfolio that is not acceptable. Every case page exists on both company domains, so visitors from ads never leave the domain they came to.</p></section><div class="media grid cols-2"><figure class=""><img src="../img/site-company/tools.webp" width="1440" height="920" alt="Extra services as an accordion of tall cards." loading="lazy" decoding="async" class="" data-zoom><figcaption>Extra services as an accordion of tall cards.</figcaption></figure><figure class=""><img src="../img/site-company/form.webp" width="1440" height="950" alt="The CRM form restyled to match the site; the same form works in the block and in the modal." loading="lazy" decoding="async" class="" data-zoom><figcaption>The CRM form restyled to match the site; the same form works in the block and in the modal.</figcaption></figure></div><div class="media"><figure><div class="scroller" tabindex="0" aria-label="Desktop, 1440 px. Scrollable."><img src="../img/site-company/desktop-full.webp" width="1440" height="9940" alt="Desktop, 1440 px." loading="lazy" decoding="async"></div><figcaption>Desktop, 1440 px. Scroll inside the frame.</figcaption></figure></div><div class="media phones"><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Mobile, 390 px. Scrollable."><img src="../img/site-company/mobile-full.webp" width="390" height="13610" alt="Mobile, 390 px." loading="lazy" decoding="async"></div><figcaption>Mobile, 390 px.</figcaption></figure></div></div>
+<a class="next wrap" href="site-two-storey.html"><span>Next case</span><strong>Two-storey stands landing page →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Have a project or a role in mind?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Let&#x27;s talk →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 vladimir vizhunov · Set in <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

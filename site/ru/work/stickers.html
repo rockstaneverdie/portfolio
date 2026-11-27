@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мирон — маскот и стикерпак — владимир вижунов</title>
+<meta name="description" content="Маскот-бобёр для МИРЭКС: 39 стикеров для Telegram, 36 эмодзи статусов и реакций, 20 веб-иллюстраций и анимированная версия в сервисах компании.">
+<meta property="og:title" content="Мирон — маскот и стикерпак — владимир вижунов">
+<meta property="og:description" content="Маскот-бобёр для МИРЭКС: 39 стикеров для Telegram, 36 эмодзи статусов и реакций, 20 веб-иллюстраций и анимированная версия в сервисах компании.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/ru/work/stickers.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/stickers.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/stickers.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">владимир вижунов<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Работы</a><a href="../index.html#about">Обо мне</a><a href="../index.html#contact">Контакты</a><a class="lang" href="../../work/stickers.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#work">← Все работы</a>
+  <h1>Мирон — маскот и стикерпак</h1>
+  <p class="lead">Маскот-бобёр для МИРЭКС: 39 стикеров для Telegram, 36 эмодзи статусов и реакций, 20 веб-иллюстраций и анимированная версия в сервисах компании.</p>
+  
+  <dl class="meta"><div><dt>Роль</dt><dd>Дизайнер и арт-директор</dd></div><div><dt>Клиент</dt><dd>МИРЭКС</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Результат</dt><dd>Стикеры 512 px, эмодзи 100 px, PNG/WebP</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Персонаж</h2><p>Мирон — чиби-бобёр в белой каске и зелёном комбинезоне: компания строит стенды, а бобры тоже строители. На груди у него только знак-кольцо из логотипа: гайдлайн разрешает его как вспомогательный знак для малых форматов, а буквы на размере стикера превратились бы в кашу.</p><p>Стикеры отправляют офисные сотрудники, а не монтажники, поэтому и сюжеты офисные: дедлайны, согласования, созвоны, кофе, обед и пятница.</p></section><div class="media"><figure class=""><img src="../../img/stickers/cover.webp" width="1280" height="720" alt="Обложка пака." loading="lazy" decoding="async" class="" data-zoom><figcaption>Обложка пака.</figcaption></figure></div><div class="media grid cols-2"><figure class=""><img src="../../img/stickers/concept-a.webp" width="1536" height="1024" alt="Концепт A — классика с толстым контуром. Выбран." loading="lazy" decoding="async" class="" data-zoom><figcaption>Концепт A — классика с толстым контуром. Выбран.</figcaption></figure><figure class=""><img src="../../img/stickers/concept-b.webp" width="1536" height="1024" alt="Концепт B — плоский минимализм." loading="lazy" decoding="async" class="" data-zoom><figcaption>Концепт B — плоский минимализм.</figcaption></figure></div><section class="prose"><h2>Проще — специально</h2><p>В итоговом эталоне комбинезон лишился строчки, карманов и швов. Генеративные модели каждый раз рисуют мелкие детали по-разному, и на 39 стикерах это становится заметным шумом; меньше деталей — персонаж, который остаётся собой.</p></section><div class="media"><figure class=""><img src="../../img/stickers/character-sheet.webp" width="1536" height="1024" alt="Эталон: развороты, шесть эмоций, палитра." loading="lazy" decoding="async" class="" data-zoom><figcaption>Эталон: развороты, шесть эмоций, палитра.</figcaption></figure></div><section class="prose"><h2>Производство</h2><p>Каждый стикер — отдельный запрос: эталон, знак логотипа, мастер-промпт из «библии» персонажа и одна сцена. Каждые восемь картинок я начинал новый чат с эталоном, чтобы персонаж не «уплывал». Когда дважды появилась третья лапа, в мастер-промпт добавилась отдельная строка про анатомию — после неё такого не было, а три сломанных стикера перерисованы.</p><p>Остальное делает скрипт на Python: обрезает картинку, добавляет белую обводку и мягкую тень и выгружает PNG и WebP — 512 px для стикеров или 100 px для эмодзи. Весь пак разложен в Figma и готов к загрузке через ботов Telegram.</p></section><div class="media"><figure class=""><img src="../../img/stickers/stickers.webp" width="1976" height="1244" alt="39 стикеров." loading="lazy" decoding="async" class="" data-zoom><figcaption>39 стикеров.</figcaption></figure></div><div class="media"><figure class=""><img src="../../img/stickers/emoji.webp" width="1380" height="360" alt="16 эмодзи статусов: в офисе, на выставке, на созвоне, в отпуске, не беспокоить…" loading="lazy" decoding="async" class="" data-zoom><figcaption>16 эмодзи статусов: в офисе, на выставке, на созвоне, в отпуске, не беспокоить…</figcaption></figure></div><div class="media"><figure class=""><img src="../../img/stickers/reactions.webp" width="1498" height="314" alt="20 эмодзи-реакций." loading="lazy" decoding="async" class="" data-zoom><figcaption>20 эмодзи-реакций.</figcaption></figure></div><section class="prose"><h2>В продукте</h2><p>Двадцать веб-иллюстраций закрывают состояния, которые есть в любом сервисе: 404 и 500, техработы, пустые списки, успех, ошибка, нет сети, загрузка. В сервисе облётов Мирон выглядывает из-за карточки входа. Этот ролик сделан видеомоделью на хромакее, переведён в прозрачность и закодирован дважды — VP9 с альфой для Chrome и Firefox и HEVC с альфой для Safari, с премультиплицированным цветом, чтобы в Safari не было ореола.</p></section><div class="media"><figure class=""><img src="../../img/stickers/web-illustrations.webp" width="1644" height="1320" alt="Веб-иллюстрации для пустых состояний, ошибок и успеха." loading="lazy" decoding="async" class="" data-zoom><figcaption>Веб-иллюстрации для пустых состояний, ошибок и успеха.</figcaption></figure></div></div>
+<a class="next wrap" href="print.html"><span>Следующий кейс</span><strong>Новогодние открытки →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Есть проект или вакансия?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Напишите мне →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 владимир вижунов · Шрифт <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Закрыть">×</button></div>
+<script src="../../main.js" defer></script>
+</body>
+</html>

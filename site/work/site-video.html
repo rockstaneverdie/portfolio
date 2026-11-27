@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI fly-through generator — vladimir vizhunov</title>
+<meta name="description" content="An internal web app: upload the first and the last frame of a stand and get a smooth camera fly-through in about five minutes.">
+<meta property="og:title" content="AI fly-through generator — vladimir vizhunov">
+<meta property="og:description" content="An internal web app: upload the first and the last frame of a stand and get a smooth camera fly-through in about five minutes.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/work/site-video.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/site-video.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/site-video.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" href="../ru/work/site-video.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#sites">← All work</a>
+  <h1>AI fly-through generator</h1>
+  <p class="lead">An internal web app: upload the first and the last frame of a stand and get a smooth camera fly-through in about five minutes.</p>
+  <a class="live" href="https://video.mirex.site" target="_blank" rel="noopener">Open the live site <span>video.mirex.site ↗</span></a>
+  <dl class="meta"><div><dt>Role</dt><dd>Designer &amp; full-stack developer</dd></div><div><dt>Client</dt><dd>MIREX, internal</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Tailwind, Supabase, Yandex Cloud Functions, ffmpeg</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Idea</h2><p>Designers needed short videos of stands for social media and proposals, and making them by hand took hours. The tool asks for two images — where the camera starts and where it stops — and a video model draws the camera move between them. Inside screens show a demo account.</p></section><div class="media"><figure><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>video.mirex.site</span></div><img src="../img/site-video/login.webp" width="1440" height="900" alt="Login. Miron, the company mascot, peeks over the card — an animated video with transparency." loading="lazy" decoding="async" class="" data-zoom></div><figcaption>Login. Miron, the company mascot, peeks over the card — an animated video with transparency.</figcaption></figure></div><section class="prose"><h2>Interface</h2><p>One screen, one action. Two drop zones say in plain words what each frame is for, the button is the only green thing on the panel, and history sits right below. A pill shows how many generations the team has left, so nobody discovers an empty balance by a failed run. I tried three layouts in the style of the main site; the team picked the one with a blurred hall photo and the panel overlapping it.</p></section><div class="media"><figure class=""><img src="../img/site-video/app-frames.webp" width="1440" height="1462" alt="Both frames uploaded; the history below is empty in the demo account." loading="lazy" decoding="async" class="" data-zoom><figcaption>Both frames uploaded; the history below is empty in the demo account.</figcaption></figure></div><div class="media phones"><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Login on a phone. Scrollable."><img src="../img/site-video/login-mobile.webp" width="780" height="1688" alt="Login on a phone." loading="lazy" decoding="async"></div><figcaption>Login on a phone.</figcaption></figure><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="The main screen on a phone. Scrollable."><img src="../img/site-video/app-mobile.webp" width="780" height="2986" alt="The main screen on a phone." loading="lazy" decoding="async"></div><figcaption>The main screen on a phone.</figcaption></figure></div><section class="prose"><h2>Under the hood</h2><p>It started as an n8n workflow; after the server was hit by an attack I moved everything into one Yandex Cloud Function. Finished videos go to object storage with a 14-day lifecycle — the model provider&#x27;s temporary links sat behind a CDN that crawled for users in Russia. A timer function runs every minute, finishes generations whose callback never arrived and falls back to the next model in a chain if one fails.</p><p>The current model eases in and out and adds a soundtrack. Instead of paying for a pricier model, I wrote ffmpeg post-processing: it strips the audio and re-times frames by accumulated motion, so the camera moves at an even speed — the start and end went from about 0.3 to 0.9 of the middle speed.</p></section><section class="prose"><h2>Accounts, admin, speed</h2><p>Sign-in moved from a hard-coded PIN to Supabase Auth with roles; admins invite people by email and set no passwords. The admin panel shows the provider balance, median and 90th-percentile wait times and a 30-day chart, and problem reports land in Telegram via GitHub Actions.</p><p>The history used to load 24 videos at once. Now each card shows a cached JPEG poster and plays the video only on hover: on a 20 Mbit/s connection the page went from 72.6 MB to 4.3 MB.</p></section><div class="media"><figure class=""><img src="../img/site-video/app-empty.webp" width="1440" height="1462" alt="Empty state with Miron." loading="lazy" decoding="async" class="" data-zoom><figcaption>Empty state with Miron.</figcaption></figure></div></div>
+<a class="next wrap" href="design-system.html"><span>Next case</span><strong>MIREX Web Design System →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Have a project or a role in mind?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Let&#x27;s talk →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 vladimir vizhunov · Set in <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

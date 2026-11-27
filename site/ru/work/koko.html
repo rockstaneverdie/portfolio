@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoKo — приложение для жестового языка — владимир вижунов</title>
+<meta name="description" content="Моё iOS-приложение для изучения русского жестового языка: маскот, иллюстрированный алфавит и распознавание жестов на устройстве.">
+<meta property="og:title" content="KoKo — приложение для жестового языка — владимир вижунов">
+<meta property="og:description" content="Моё iOS-приложение для изучения русского жестового языка: маскот, иллюстрированный алфавит и распознавание жестов на устройстве.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/ru/work/koko.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/koko.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/koko.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">владимир вижунов<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Работы</a><a href="../index.html#about">Обо мне</a><a href="../index.html#contact">Контакты</a><a class="lang" href="../../work/koko.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#work">← Все работы</a>
+  <h1>KoKo — приложение для жестового языка</h1>
+  <p class="lead">Моё iOS-приложение для изучения русского жестового языка: маскот, иллюстрированный алфавит и распознавание жестов на устройстве.</p>
+  
+  <dl class="meta"><div><dt>Роль</dt><dd>Дизайнер и разработчик</dd></div><div><dt>Клиент</dt><dd>Свой продукт</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Стек</dt><dd>Swift, SwiftUI, Vision, Create ML</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Идея</h2><p>KoKo — моё iOS-приложение в духе Duolingo для русского жестового языка. Вместо просмотра видео вы показываете жест в камеру, а приложение проверяет форму руки прямо на устройстве — с помощью Vision и модели Create ML. Уроки ведёт Коко — обезьянка в синем худи.</p><p>Значит, каждую букву дактильной азбуки нужно было нарисовать с маскотом — и формы рук должны быть правильными, а не просто милыми.</p></section><div class="media"><figure class=""><img src="../../img/koko/concept.webp" width="1536" height="1024" alt="Лист персонажа: развороты, палитра, детали и эмоции." loading="lazy" decoding="async" class="" data-zoom><figcaption>Лист персонажа: развороты, палитра, детали и эмоции.</figcaption></figure></div><div class="media grid cols-6"><figure class=""><img src="../../img/koko/letter-a.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/koko/letter-v.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/koko/letter-l.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/koko/letter-o.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/koko/letter-p.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/koko/letter-u.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" class="" data-zoom></figure></div><section class="prose"><h2>Процесс</h2><p>33 буквы; у девяти, в которых есть движение, — кадры начала, конца и траектории, всего 51 картинка, плюс второй набор из 42 картинок только с рукой. Картинки генерировались по строгому эталону, чтобы персонаж оставался одинаковым, а потом проходили через конвейер на Python: удаление фона, чистка артефактов, ресайз. Буквы, в которых модель упорно ошибалась с жестом, помечались на ручную проверку, а не уходили в продукт.</p></section><div class="media"><figure class=""><img src="../../img/koko/letters-grid.webp" width="2700" height="1800" alt="Весь набор букв от А до Я, с кадрами начала и конца для подвижных букв." loading="lazy" decoding="async" class="" data-zoom><figcaption>Весь набор букв от А до Я, с кадрами начала и конца для подвижных букв.</figcaption></figure></div><div class="media"><figure class=""><img src="../../img/koko/hands-grid.webp" width="2160" height="1200" alt="Набор «только рука» для упражнений." loading="lazy" decoding="async" class="" data-zoom><figcaption>Набор «только рука» для упражнений.</figcaption></figure></div><section class="prose"><h2>Код</h2><p>Приложение написано на Swift и SwiftUI. Исходники: github.com/rockstaneverdie/koko-sign-app.</p></section></div>
+<a class="next wrap" href="site-company.html"><span>Следующий кейс</span><strong>Сайт компании МИРЭКС →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Есть проект или вакансия?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Напишите мне →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 владимир вижунов · Шрифт <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Закрыть">×</button></div>
+<script src="../../main.js" defer></script>
+</body>
+</html>

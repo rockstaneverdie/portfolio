@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-storey stands landing page — vladimir vizhunov</title>
+<meta name="description" content="A service landing page for two-storey exhibition stands: 27 projects, video cases and a lead form — shipped as two code blocks for Tilda.">
+<meta property="og:title" content="Two-storey stands landing page — vladimir vizhunov">
+<meta property="og:description" content="A service landing page for two-storey exhibition stands: 27 projects, video cases and a lead form — shipped as two code blocks for Tilda.">
+<meta property="og:image" content="https://rockstaneverdie.github.io/portfolio/img/og-bw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rockstaneverdie.github.io/portfolio/work/site-two-storey.html">
+<link rel="alternate" hreflang="en" href="https://rockstaneverdie.github.io/portfolio/work/site-two-storey.html">
+<link rel="alternate" hreflang="ru" href="https://rockstaneverdie.github.io/portfolio/ru/work/site-two-storey.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
+  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" href="../ru/work/site-two-storey.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+</header>
+<main class="case">
+<section class="case-head wrap">
+  <a class="back" href="../index.html#sites">← All work</a>
+  <h1>Two-storey stands landing page</h1>
+  <p class="lead">A service landing page for two-storey exhibition stands: 27 projects, video cases and a lead form — shipped as two code blocks for Tilda.</p>
+  <a class="live" href="https://expo.mir-ex.ru/vtoroy-etazh" target="_blank" rel="noopener">Open the live site <span>expo.mir-ex.ru/vtoroy-etazh ↗</span></a>
+  <dl class="meta"><div><dt>Role</dt><dd>Designer &amp; front-end developer</dd></div><div><dt>Client</dt><dd>MIREX</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>HTML/CSS/JS in Tilda, Yandex Object Storage</dd></div></dl>
+</section>
+<div class="case-body wrap"><section class="prose"><h2>Brief</h2><p>A landing page for ad traffic: people searching for a two-storey stand should see right away that the company builds them, see a lot of real examples and leave a request. Visually it follows the company&#x27;s events deck — lowercase Affect headlines, Montserrat, green gradients and white cards.</p></section><div class="media"><figure><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/vtoroy-etazh</span></div><img src="../img/site-twofloor/hero.webp" width="1440" height="900" alt="Cover with a slow Ken Burns zoom and parallax on the photo." loading="lazy" decoding="async" class="" data-zoom></div><figcaption>Cover with a slow Ken Burns zoom and parallax on the photo.</figcaption></figure></div><div class="media"><figure class=""><img src="../img/site-twofloor/about.webp" width="1440" height="1320" alt="Numbers count up as they appear; client logos go from grey to colour on hover." loading="lazy" decoding="async" class="" data-zoom><figcaption>Numbers count up as they appear; client logos go from grey to colour on hover.</figcaption></figure></div><section class="prose"><h2>Structure</h2><p>Cover → the company in numbers → why a second floor at all → 27 projects → video cases → form → a portfolio ticker → FAQ. The &quot;why&quot; block is the only dark one on the page: the brief asked to set it apart, and a cutaway of a real stand explains the zoning — exhibition downstairs, meeting room upstairs — better than a paragraph.</p></section><div class="media grid cols-2"><figure class=""><img src="../img/site-twofloor/why.webp" width="1440" height="900" alt="&quot;Why a two-storey stand&quot;: the cutaway shows both floors." loading="lazy" decoding="async" class="" data-zoom><figcaption>&quot;Why a two-storey stand&quot;: the cutaway shows both floors.</figcaption></figure><figure class=""><img src="../img/site-twofloor/videos.webp" width="1440" height="900" alt="Video cases with a link to the company&#x27;s video channel." loading="lazy" decoding="async" class="" data-zoom><figcaption>Video cases with a link to the company&#x27;s video channel.</figcaption></figure></div><div class="media"><figure class=""><img src="../img/site-twofloor/cases.webp" width="1440" height="1520" alt="The gallery opens a lightbox; nine projects first, the rest behind &quot;show more&quot;." loading="lazy" decoding="async" class="" data-zoom><figcaption>The gallery opens a lightbox; nine projects first, the rest behind &quot;show more&quot;.</figcaption></figure></div><section class="prose"><h2>Code</h2><p>The whole page is two HTML blocks in Tilda: styles in the first, markup and script in the second. All styles live under one prefix and the reset goes through :where(), so it has zero specificity and never fights Tilda&#x27;s CSS. Images sit in object storage; the headline font is cut down to lowercase letters (an 11 KB WOFF2) and embedded right in the CSS, because the bucket couldn&#x27;t serve fonts cross-origin.</p><p>Motion is small and everywhere: reveal on scroll with IntersectionObserver, headlines appearing word by word, counters, tilt on gallery cards, a reading progress bar in the header. With JavaScript off or with reduced motion everything is simply visible — a failsafe removes the animation class if the script hasn&#x27;t run in four seconds.</p></section><div class="media"><figure class=""><img src="../img/site-twofloor/form.webp" width="1440" height="1400" alt="Form and the portfolio ticker that leads to the main site." loading="lazy" decoding="async" class="" data-zoom><figcaption>Form and the portfolio ticker that leads to the main site.</figcaption></figure></div><div class="media"><figure><div class="scroller" tabindex="0" aria-label="Desktop, 1440 px. Scrollable."><img src="../img/site-twofloor/desktop-full.webp" width="1440" height="8555" alt="Desktop, 1440 px." loading="lazy" decoding="async"></div><figcaption>Desktop, 1440 px. Scroll inside the frame.</figcaption></figure></div><div class="media phones"><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Mobile, 390 px. Scrollable."><img src="../img/site-twofloor/mobile-full.webp" width="390" height="11837" alt="Mobile, 390 px." loading="lazy" decoding="async"></div><figcaption>Mobile, 390 px.</figcaption></figure></div></div>
+<a class="next wrap" href="site-creative.html"><span>Next case</span><strong>Creative stands landing page + case pages →</strong></a>
+</main>
+<footer id="contact" class="foot wrap">
+  <p class="foot-lead">Have a project or a role in mind?</p>
+  <a class="foot-mail" href="https://t.me/stillrocksta">Let&#x27;s talk →</a>
+  <div class="foot-links"><a href="https://t.me/stillrocksta">Telegram @stillrocksta</a><a href="https://instagram.com/stillrocksta">Instagram @stillrocksta</a><a href="https://github.com/rockstaneverdie">GitHub</a><a href="https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/">LinkedIn</a></div>
+  <p class="foot-small">© 2026 vladimir vizhunov · Set in <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+</footer>
+<div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+<script src="../main.js" defer></script>
+</body>
+</html>
