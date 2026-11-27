@@ -19,16 +19,29 @@
 <link rel="preload" href="fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var here = "en", other = "ru/index.html";
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = saved;
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
-  <nav><a href="index.html#sites">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a class="lang" href="ru/index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+  <nav><a href="index.html#sites">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a class="lang" data-lang="ru" href="ru/index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
 </header>
 <main>
 <section class="hero wrap">
   <p class="eyebrow">design / code · almaty</p>
-  <h1>I design brands, interfaces and the tools around them — <em>and I build them too.</em></h1>
+  <h1>I design brands, interfaces and the tools around them —<br><em>and I build them too.</em></h1>
 </section>
 <section id="sites" class="sites-band">
   <div class="wrap">
@@ -40,7 +53,7 @@
     <h3><a href="work/site-company.html">MIREX company website</a></h3>
     <p>The company&#x27;s main website: 18 case pages, a frame-by-frame story of how a stand gets built, and one lead form wired to the CRM.</p>
     <ul class="tags"><li>Website</li><li>Tilda + custom code</li><li>Responsive</li></ul>
-    <div class="site-links"><a href="work/site-company.html">Case study →</a><a href="https://xn----otbhfvi6f.xn--p1ai/" target="_blank" rel="noopener">мир-экс.рф ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://xn----otbhfvi6f.xn--p1ai/" target="_blank" rel="noopener" title="мир-экс.рф">Visit the site <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-company.html">Case study →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-two-storey.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/vtoroy-etazh</span></div><div class="site-img"><img src="img/site-twofloor/hero.webp" width="1440" height="900" alt="" loading="eager" decoding="async" class="" data-zoom></div></a>
@@ -48,7 +61,7 @@
     <h3><a href="work/site-two-storey.html">Two-storey stands landing page</a></h3>
     <p>A service landing page for two-storey exhibition stands: 27 projects, video cases and a lead form — shipped as two code blocks for Tilda.</p>
     <ul class="tags"><li>Landing page</li><li>Motion</li><li>Tilda + custom code</li></ul>
-    <div class="site-links"><a href="work/site-two-storey.html">Case study →</a><a href="https://expo.mir-ex.ru/vtoroy-etazh" target="_blank" rel="noopener">expo.mir-ex.ru/vtoroy-etazh ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://expo.mir-ex.ru/vtoroy-etazh" target="_blank" rel="noopener" title="expo.mir-ex.ru/vtoroy-etazh">Visit the site <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-two-storey.html">Case study →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-creative.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/kreativnye-stendy</span></div><div class="site-img"><img src="img/site-creative/hero.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -56,7 +69,7 @@
     <h3><a href="work/site-creative.html">Creative stands landing page + case pages</a></h3>
     <p>A landing page and nine case pages generated from one data file — the second landing turned into a reusable kit.</p>
     <ul class="tags"><li>Landing page</li><li>Page generator</li><li>Design system</li></ul>
-    <div class="site-links"><a href="work/site-creative.html">Case study →</a><a href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener">expo.mir-ex.ru/kreativnye-stendy ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener" title="expo.mir-ex.ru/kreativnye-stendy">Visit the site <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-creative.html">Case study →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-course.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>мир-экс.рф/onlajn_kurs…</span></div><div class="site-img"><img src="img/site-course/hero.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -64,7 +77,7 @@
     <h3><a href="work/site-course.html">Online course landing page</a></h3>
     <p>A landing page for an online course on exhibiting at trade shows, built on the main site&#x27;s own components.</p>
     <ul class="tags"><li>Landing page</li><li>Education</li><li>Tilda + custom code</li></ul>
-    <div class="site-links"><a href="work/site-course.html">Case study →</a><a href="https://xn----otbhfvi6f.xn--p1ai/onlajn_kurs_effektivnoe_uchastie_v_vystavkah" target="_blank" rel="noopener">мир-экс.рф/onlajn_kurs… ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://xn----otbhfvi6f.xn--p1ai/onlajn_kurs_effektivnoe_uchastie_v_vystavkah" target="_blank" rel="noopener" title="мир-экс.рф/onlajn_kurs…">Visit the site <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-course.html">Case study →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-video.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>video.mirex.site</span></div><div class="site-img pin-top"><img src="img/site-video/app-frames.webp" width="1440" height="1462" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -72,45 +85,36 @@
     <h3><a href="work/site-video.html">AI fly-through generator</a></h3>
     <p>An internal web app: upload the first and the last frame of a stand and get a smooth camera fly-through in about five minutes.</p>
     <ul class="tags"><li>Web app</li><li>AI video</li><li>Full-stack</li></ul>
-    <div class="site-links"><a href="work/site-video.html">Case study →</a><a href="https://video.mirex.site" target="_blank" rel="noopener">video.mirex.site ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://video.mirex.site" target="_blank" rel="noopener" title="video.mirex.site">Visit the site <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-video.html">Case study →</a></div>
   </div>
 </article></div>
   </div>
 </section>
 <section id="work" class="wrap">
-  <div class="section-head"><h2>Selected work</h2><span>9 case studies · 2026</span></div>
-  <div class="cards"><a class="card wide" href="work/design-system.html">
-  <div class="card-img pin-left"><img src="img/design-system/cover.webp" width="1440" height="810" alt="MIREX Web Design System" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>MIREX Web Design System</h3><p>A token-driven design system for a B2B website: one set of components, light and dark themes.</p><ul class="tags"><li>Design system</li><li>Figma variables</li><li>Web</li></ul></div>
-</a><a class="card" href="work/website.html">
-  <div class="card-img pin-top"><img src="img/website/bento.webp" width="1440" height="5016" alt="mir-ex.ru homepage redesign" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>mir-ex.ru homepage redesign</h3><p>Three art directions for a B2B homepage; the chosen one taken to a full desktop page and a 390 px mobile version.</p><ul class="tags"><li>Web design</li><li>Art direction</li><li>Responsive</li></ul></div>
-</a><a class="card" href="work/design-hub.html">
+  <div class="section-head"><h2>Selected work</h2><span>6 case studies · 2026</span></div>
+  <div class="cards"><a class="card wide" href="work/design-hub.html">
   <div class="card-img"><img src="img/design-hub/home.webp" width="2400" height="1350" alt="Design Hub" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Design Hub</h3><p>An internal portal where designers and managers find logos, templates, decks and brand rules in seconds.</p><ul class="tags"><li>Product design</li><li>Internal tool</li><li>Next.js</li></ul></div>
-</a><a class="card wide" href="work/proposal-platform.html">
+</a><a class="card" href="work/proposal-platform.html">
   <div class="card-img"><img src="img/proposal-platform/hero-dark.webp" width="2400" height="1500" alt="Proposal landing platform" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Proposal landing platform</h3><p>A service that turns a sales proposal into a personal web page for every client — editor, landing and dashboard.</p><ul class="tags"><li>Product design</li><li>SaaS</li><li>Prototype</li></ul></div>
 </a><a class="card" href="work/presentations.html">
   <div class="card-img"><img src="img/presentations/company-01.webp" width="1280" height="720" alt="Sales presentation system" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Sales presentation system</h3><p>A 62-slide company deck and a 19-slide proposal template, rebuilt in Figma Slides on one shared grid.</p><ul class="tags"><li>Presentations</li><li>Figma Slides</li><li>Layout systems</li></ul></div>
-</a><a class="card" href="work/social.html">
-  <div class="card-img"><img src="img/social/expo-01.webp" width="1080" height="1350" alt="Social media campaigns" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>Social media campaigns</h3><p>Seminar launch across Instagram, stories, Telegram and email, plus a monthly exhibitions carousel.</p><ul class="tags"><li>Social media</li><li>Campaign</li><li>AI-assisted imagery</li></ul></div>
-</a><a class="card" href="work/stickers.html">
+</a><a class="card wide" href="work/stickers.html">
   <div class="card-img"><img src="img/stickers/cover.webp" width="1280" height="720" alt="Miron — mascot and sticker pack" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Miron — mascot and sticker pack</h3><p>A beaver mascot for MIREX: 39 Telegram stickers, 36 status and reaction emoji, 20 web illustrations and an animated version inside the company&#x27;s tools.</p><ul class="tags"><li>Character design</li><li>Illustration</li><li>AI-assisted imagery</li></ul></div>
 </a><a class="card" href="work/print.html">
   <div class="card-img pin-top"><img src="img/print/ny-tree.webp" width="1050" height="1480" alt="New Year cards" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>New Year cards</h3><p>Branded New Year cards, chosen from 23 concepts over six rounds.</p><ul class="tags"><li>Print</li><li>Illustration</li><li>AI-assisted imagery</li></ul></div>
-</a><a class="card wide" href="work/koko.html">
+</a><a class="card" href="work/koko.html">
   <div class="card-img"><img src="img/koko/cover.webp" width="1920" height="1200" alt="KoKo — sign language app" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>KoKo — sign language app</h3><p>My iOS app for learning Russian Sign Language: a mascot, an illustrated alphabet and on-device gesture recognition.</p><ul class="tags"><li>iOS app</li><li>Illustration</li><li>Swift</li></ul></div>
 </a></div>
 </section>
 <section class="wrap">
   <div class="section-head"><h2>More</h2></div>
-  <div class="sides"><article class="side"><div class="side-img"><img src="img/audit-identity/logo-concepts.webp" width="1600" height="984" alt="Audit — product identity" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>Audit — product identity</h3><p>Identity for an AI service that checks accounting reports: three logo concepts, a walnut-and-brass palette, and a serif + sans type pairing tested on real UI.</p></div></article><article class="side"><div class="side-img"><img src="img/whatchasay/preview.webp" width="1400" height="518" alt="WhatchaSay?" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>WhatchaSay?</h3><p>My Firefox extension: a karaoke-style subtitle panel over any video, with AI that explains slang and references in the context of the scene. Brand, UI and code.</p><a class="more" href="https://github.com/rockstaneverdie/whatchasay">GitHub →</a></div></article></div>
+  <div class="sides"><article class="side"><div class="side-img"><img src="img/whatchasay/preview.webp" width="1400" height="518" alt="WhatchaSay?" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>WhatchaSay?</h3><p>My Firefox extension: a karaoke-style subtitle panel over any video, with AI that explains slang and references in the context of the scene. Brand, UI and code.</p><a class="btn" href="https://github.com/rockstaneverdie/whatchasay">GitHub →</a></div></article></div>
 </section>
 <section id="about" class="wrap about">
   <div class="section-head"><h2>About</h2></div>

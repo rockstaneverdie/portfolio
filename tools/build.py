@@ -112,11 +112,24 @@ def page(L, path, title, desc, body, other_path):
 <link rel="preload" href="{a}fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{a}fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}style.css">
+<script>
+(function () {{
+  var here = "{ui['lang']}", other = "{a}{other_path}";
+  var saved = null;
+  try {{ saved = localStorage.getItem("lang"); }} catch (e) {{}}
+  var want = saved;
+  if (!want) {{
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }}
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+}})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="{home}">{e(p["name"])}<span class="handle">@{e(p["handle"])}</span></a>
-  <nav><a href="{home}#sites">{e(nav[0])}</a><a href="{home}#about">{e(nav[1])}</a><a href="{home}#contact">{e(nav[2])}</a><a class="lang" href="{other}" hreflang="{ui['other']}" lang="{ui['other']}" aria-label="{e(ui['other_name'])}">{e(ui['other_label'])}</a></nav>
+  <nav><a href="{home}#sites">{e(nav[0])}</a><a href="{home}#about">{e(nav[1])}</a><a href="{home}#contact">{e(nav[2])}</a><a class="lang" data-lang="{ui['other']}" href="{other}" hreflang="{ui['other']}" lang="{ui['other']}" aria-label="{e(ui['other_name'])}">{e(ui['other_label'])}</a></nav>
 </header>
 {body}
 {footer(L, a)}
@@ -160,7 +173,7 @@ def site_card(s, i, L, a):
     <h3><a href="{href}">{e(s['title'])}</a></h3>
     <p>{e(s['summary'])}</p>
     <ul class="tags">{tags(s['tags'])}</ul>
-    <div class="site-links"><a href="{href}">{e(L.UI['case'])}</a><a href="{e(s['url'])}" target="_blank" rel="noopener">{e(s['domain'])} ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="{e(s['url'])}" target="_blank" rel="noopener" title="{e(s['domain'])}">{e(L.UI['visit'])} <span aria-hidden="true">↗</span></a><a class="btn" href="{href}">{e(L.UI['case'])}</a></div>
   </div>
 </article>"""
 
@@ -171,20 +184,24 @@ def index(L):
     a = "../" * path.count("/")
     sites = "".join(site_card(s, i, L, a) for i, s in enumerate(L.SITES))
     cards = []
+    col = 0
     for i, c in enumerate(L.CASES):
-        cls = "card wide" if i in (0, 3, len(L.CASES) - 1) else "card"
+        last_alone = i == len(L.CASES) - 1 and col == 0
+        wide = i in (0, 3) or last_alone
+        col = 0 if wide else 1 - col
+        cls = "card wide" if wide else "card"
         cards.append(f"""<a class="{cls}" href="work/{c['slug']}.html">
   <div class="card-img{' pin-' + c['cover_crop'] if c.get('cover_crop') else ''}">{img(c['cover'], c['title'], a=a)}</div>
   <div class="card-text"><h3>{e(c['title'])}</h3><p>{e(c['summary'])}</p><ul class="tags">{tags(c['tags'])}</ul></div>
 </a>""")
     side = []
     for s in L.SIDE:
-        link = f'<a class="more" href="{e(s["link"][1])}">{e(s["link"][0])} →</a>' if s.get("link") else ""
+        link = f'<a class="btn" href="{e(s["link"][1])}">{e(s["link"][0])} →</a>' if s.get("link") else ""
         side.append(f'<article class="side"><div class="side-img">{img(s["img"], s["title"], a=a)}</div>'
                     f'<div><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p>{link}</div></article>')
     about = "".join(f"<p>{e(x)}</p>" for x in p["about"])
     skills = "".join(f"<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>" for x, y in p["skills"])
-    intro = e(p["intro"]).replace(e(p["intro_em"]), f"<em>{e(p['intro_em'])}</em>")
+    intro = e(p["intro"]).replace(" " + e(p["intro_em"]), f"<br><em>{e(p['intro_em'])}</em>")
     body = f"""<main>
 <section class="hero wrap">
   <p class="eyebrow">{e(p["role"])}</p>
@@ -220,8 +237,8 @@ def case(c, i, L):
     ui = L.UI
     meta = "".join(f"<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>" for x, y in c["meta"])
     blocks = "".join(block(b, a, L) for b in c["blocks"])
-    live = (f'<a class="live" href="{e(c["url"])}" target="_blank" rel="noopener">{e(ui["live"])} '
-            f'<span>{e(c["domain"])} ↗</span></a>') if c.get("url") else ""
+    live = (f'<div class="live"><a class="btn btn-fill btn-lg" href="{e(c["url"])}" target="_blank" rel="noopener">'
+            f'{e(ui["visit"])} <span aria-hidden="true">↗</span></a><span class="live-domain">{e(c["domain"])}</span></div>') if c.get("url") else ""
     nxt = L.all[(i + 1) % len(L.all)]
     body = f"""<main class="case">
 <section class="case-head wrap">

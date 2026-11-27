@@ -16,3 +16,10 @@ document.addEventListener("click", (ev) => {
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape") box.hidden = true;
 });
+
+// Remember an explicit language choice so the browser-language redirect doesn't override it.
+document.querySelectorAll("a.lang[data-lang]").forEach((a) => {
+  a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch (e) { /* private mode */ }
+  });
+});

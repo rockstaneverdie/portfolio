@@ -49,6 +49,7 @@ UI = {
     "back": "← All work",
     "next": "Next case",
     "case": "Case study →",
+    "visit": "Visit the site",
     "live": "Open the live site",
     "scroll_hint": "Scroll inside the frame.",
     "scrollable": "Scrollable.",
@@ -260,79 +261,6 @@ SITES = [
 # Block types: text, img, grid (cols, items), scroll (long page in a frame), phones (narrow scroll frames)
 CASES = [
     {
-        "slug": "design-system",
-        "title": "MIREX Web Design System",
-        "summary": "A token-driven design system for a B2B website: one set of components, light and dark themes.",
-        "cover": "design-system/cover",
-        "cover_crop": "left",
-        "tags": ["Design system", "Figma variables", "Web"],
-        "meta": [("Role", "Sole designer"), ("Client", "MIREX"), ("Year", "2026"), ("Tools", "Figma, CSS")],
-        "blocks": [
-            {"t": "text", "h": "Context", "p": [
-                "MIREX builds exhibition stands. Its print and social work already had a recognisable look, "
-                "but the website had nothing to stand on: no tokens, no components, no rules. The team liked a "
-                "series of greeting cards I had made, so the brief was simple: the same visual language, "
-                "without the holiday theme, as a system the website can be built from."]},
-            {"t": "img", "src": "design-system/cover", "cap": "File cover. Pages: Foundations, Tone of voice, Brand, Icons, Controls, Content, Layout, Pages."},
-            {"t": "text", "h": "Foundations", "p": [
-                "82 variables in four collections. Primitive palettes (green 50–950, neutrals, red, amber) are never "
-                "used directly — components only reference 25 semantic colour tokens such as bg/surface, "
-                "text/brand or action/primary-hover.",
-                "Each semantic token has a Light and a Dark mode. Switching the mode on a parent frame re-themes a "
-                "whole page, so there is not a single duplicated component for dark mode. Spacing runs on a 4 px "
-                "scale (4–128), radii from 0 to pill, and 13 text styles pair Affect for headlines with Montserrat "
-                "for everything else."]},
-            {"t": "img", "src": "design-system/palette", "cap": "Primitive palettes. Components never reference these directly."},
-            {"t": "grid", "cols": 2, "items": [
-                {"src": "design-system/tokens", "cap": "Semantic tokens with their CSS names."},
-                {"src": "design-system/type", "cap": "Type scale: Affect for headlines, Montserrat for text and UI."},
-            ]},
-            {"t": "text", "h": "Components", "p": [
-                "Buttons come in five variants — Primary, Secondary, Ghost, Link and Glass — three sizes and six "
-                "states, including focus and loading: 90 variants with label and icon exposed as properties. Icon "
-                "buttons, inputs, tags, cards, header, hero, CTA banner and footer are built the same way, and the "
-                "example pages are assembled only from these parts."]},
-            {"t": "img", "src": "design-system/buttons", "cap": "The full button matrix in both themes — same components, different variable mode."},
-            {"t": "text", "h": "Brand pattern", "p": [
-                "The brand's arc pattern used to end in a dense block with a hard diagonal cut. I regenerated the "
-                "geometry with code from a single Bézier spine and wrote usage rules: the arc always runs off the "
-                "edge of a block, its ends are never visible, and a page uses it at most twice."]},
-            {"t": "img", "src": "design-system/arc-usage", "cap": "Arc usage: in a corner, behind a dark block, next to a key number."},
-            {"t": "text", "h": "Handoff", "p": [
-                "Every variable carries a CSS code-syntax name, and the tokens are exported as a tokens.css file "
-                "with the same names — light theme in :root, dark under [data-theme=\"dark\"]. Developers read "
-                "var(--color-action-primary) in Figma and type the same thing in code."]},
-        ],
-    },
-    {
-        "slug": "website",
-        "title": "mir-ex.ru homepage redesign",
-        "summary": "Three art directions for a B2B homepage; the chosen one taken to a full desktop page and a 390 px mobile version.",
-        "cover": "website/bento",
-        "cover_crop": "top",
-        "tags": ["Web design", "Art direction", "Responsive"],
-        "meta": [("Role", "Lead designer"), ("Client", "MIREX"), ("Year", "2026"), ("Built with", "MIREX Web Design System")],
-        "blocks": [
-            {"t": "text", "h": "Brief", "p": [
-                "The company asked for a homepage that feels more modern and more like them. Instead of one "
-                "mock-up I proposed three clearly different directions, all built from the same design system "
-                "components, so the choice was about tone and structure, not about buttons."]},
-            {"t": "grid", "cols": 2, "items": [
-                {"src": "website/bento", "cap": "B · Bento — everything is a tile; a quick stand-cost calculator sits in the first screen.", "crop": 1.25},
-                {"src": "website/cinema", "cap": "C · Cinema — dark and immersive: full-bleed photography, big type, almost no frames.", "crop": 1.25},
-            ]},
-            {"t": "text", "h": "Direction A · Architectural bureau", "p": [
-                "The direction the team chose treats the site like an architect's portfolio: a light editorial "
-                "layout, hairline rules, dimension lines drawn over photos, an index-style list of services with "
-                "hover previews and an editorial grid of projects.",
-                "I developed it into a complete page of 17 blocks — from the announcement bar and hero through "
-                "numbers, clients, services and formats to the final CTA and footer — and adapted every block "
-                "for a 390 px mobile layout. Scroll inside the frames to see the full pages."]},
-            {"t": "scroll", "src": "website/desktop-full", "cap": "Desktop, 1440 px."},
-            {"t": "phones", "items": [{"src": "website/mobile-full", "cap": "Mobile, 390 px."}]},
-        ],
-    },
-    {
         "slug": "design-hub",
         "title": "Design Hub",
         "summary": "An internal portal where designers and managers find logos, templates, decks and brand rules in seconds.",
@@ -427,36 +355,6 @@ CASES = [
         ],
     },
     {
-        "slug": "social",
-        "title": "Social media campaigns",
-        "summary": "Seminar launch across Instagram, stories, Telegram and email, plus a monthly exhibitions carousel.",
-        "cover": "social/expo-01",
-        "tags": ["Social media", "Campaign", "AI-assisted imagery"],
-        "meta": [("Role", "Designer"), ("Client", "MIREX"), ("Year", "2026"), ("Formats", "4:5, 9:16, 1:1, email")],
-        "blocks": [
-            {"t": "text", "h": "Seminar launch", "p": [
-                "An online seminar on exhibiting at medical trade shows needed a full announcement pack: an "
-                "Instagram carousel, stories, Telegram squares and email banners. Each format got its own grid "
-                "and safe zones, but the same typography, speaker photo and decor, so the campaign reads as one "
-                "voice wherever people meet it. Texts follow the client's brief word for word."]},
-            {"t": "grid", "cols": 4, "items": [
-                {"src": "social/seminar-post-1"}, {"src": "social/seminar-post-2"},
-                {"src": "social/seminar-post-3"}, {"src": "social/seminar-post-4"},
-            ]},
-            {"t": "grid", "cols": 4, "items": [
-                {"src": "social/seminar-story-1"}, {"src": "social/seminar-story-2"},
-                {"src": "social/seminar-story-3"}, {"src": "social/seminar-story-4"},
-            ]},
-            {"t": "img", "src": "social/seminar-mail", "cap": "Email banner."},
-            {"t": "text", "h": "Exhibitions of the month", "p": [
-                "A recurring carousel: one slide per trade show with dates, venue and the show's own logo, "
-                "taken from its official site and cleaned up. The cover and the final slide use 3D glass objects "
-                "for each industry — generated with an image model, art-directed over several rounds and composed "
-                "in Figma. Two earlier cover ideas were rejected along the way."]},
-            {"t": "grid", "cols": 5, "items": [{"src": f"social/expo-{i:02d}"} for i in range(1, 11)]},
-        ],
-    },
-    {
         "slug": "stickers",
         "title": "Miron — mascot and sticker pack",
         "summary": "A beaver mascot for MIREX: 39 Telegram stickers, 36 status and reaction emoji, 20 web illustrations and an animated version inside the company's tools.",
@@ -548,11 +446,6 @@ CASES = [
 ]
 
 SIDE = [
-    {
-        "title": "Audit — product identity",
-        "text": "Identity for an AI service that checks accounting reports: three logo concepts, a walnut-and-brass palette, and a serif + sans type pairing tested on real UI.",
-        "img": "audit-identity/logo-concepts",
-    },
     {
         "title": "WhatchaSay?",
         "text": "My Firefox extension: a karaoke-style subtitle panel over any video, with AI that explains slang and references in the context of the scene. Brand, UI and code.",

@@ -19,11 +19,24 @@
 <link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>
+(function () {
+  var here = "en", other = "../ru/work/koko.html";
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = saved;
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="../index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
-  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" href="../ru/work/koko.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" data-lang="ru" href="../ru/work/koko.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
 </header>
 <main class="case">
 <section class="case-head wrap">

@@ -19,18 +19,31 @@
 <link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>
+(function () {
+  var here = "en", other = "../ru/work/site-creative.html";
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = saved;
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="../index.html">vladimir vizhunov<span class="handle">@stillrocksta</span></a>
-  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" href="../ru/work/site-creative.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
+  <nav><a href="../index.html#sites">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a class="lang" data-lang="ru" href="../ru/work/site-creative.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></nav>
 </header>
 <main class="case">
 <section class="case-head wrap">
   <a class="back" href="../index.html#sites">← All work</a>
   <h1>Creative stands landing page + case pages</h1>
   <p class="lead">A landing page and nine case pages generated from one data file — the second landing turned into a reusable kit.</p>
-  <a class="live" href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener">Open the live site <span>expo.mir-ex.ru/kreativnye-stendy ↗</span></a>
+  <div class="live"><a class="btn btn-fill btn-lg" href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a><span class="live-domain">expo.mir-ex.ru/kreativnye-stendy</span></div>
   <dl class="meta"><div><dt>Role</dt><dd>Designer &amp; developer</dd></div><div><dt>Client</dt><dd>MIREX</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Python, HTML/CSS/JS, Tilda</dd></div></dl>
 </section>
 <div class="case-body wrap"><section class="prose"><h2>From one page to a kit</h2><p>The second landing page was the moment to stop copying the first. I pulled the two-storey page apart into a kit: a generator builds the landing and every case page from one file with the cases, a packer turns each page into blocks for Tilda, a script renders 1200×630 link previews in headless Chrome, and another one upscales photos ×2. The next landing is now a data change, not a redesign.</p></section><div class="media"><figure><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/kreativnye-stendy</span></div><img src="../img/site-creative/hero.webp" width="1440" height="900" alt="Cover of the creative stands landing." loading="lazy" decoding="async" class="" data-zoom></div><figcaption>Cover of the creative stands landing.</figcaption></figure></div><div class="media"><figure class=""><img src="../img/site-creative/cases.webp" width="1440" height="1480" alt="Every card leads to a case page on the same domain." loading="lazy" decoding="async" class="" data-zoom><figcaption>Every card leads to a case page on the same domain.</figcaption></figure></div><section class="prose"><h2>Case pages</h2><p>Each case has the same skeleton: breadcrumbs, a passport row (show, venue, area, year), task, solution and result, a photo grid with a lightbox, the video case, a dark &quot;next project&quot; block and the form. If a case only has photos, it stays a short photo case — no invented copy.</p></section><div class="media"><figure class=""><img src="../img/site-creative/case-page.webp" width="1440" height="3270" alt="Case page: passport, task and solution, photo grid." loading="lazy" decoding="async" class="" style="aspect-ratio:0.9" data-zoom><figcaption>Case page: passport, task and solution, photo grid.</figcaption></figure></div><section class="prose"><h2>Rules written down</h2><p>The kit comes with its rules: green #066137 for actions and mint on dark, 56 px buttons with a 12 px radius, a 1240 px container, 120 px between sections (72 px on phones), non-breaking spaces after short prepositions and before dashes, text-wrap: pretty in paragraphs. They are documented next to the code, so anyone — or any agent — can build a page in the same style without guessing.</p></section><div class="media"><figure class=""><img src="../img/site-creative/videos.webp" width="1440" height="900" alt="Video cases block." loading="lazy" decoding="async" class="" data-zoom><figcaption>Video cases block.</figcaption></figure></div><div class="media"><figure><div class="scroller" tabindex="0" aria-label="Desktop, 1440 px. Scrollable."><img src="../img/site-creative/desktop-full.webp" width="1440" height="5846" alt="Desktop, 1440 px." loading="lazy" decoding="async"></div><figcaption>Desktop, 1440 px. Scroll inside the frame.</figcaption></figure></div><div class="media phones"><figure class="phone"><div class="scroller phone-screen" tabindex="0" aria-label="Mobile, 390 px. Scrollable."><img src="../img/site-creative/mobile-full.webp" width="390" height="9373" alt="Mobile, 390 px." loading="lazy" decoding="async"></div><figcaption>Mobile, 390 px.</figcaption></figure></div></div>

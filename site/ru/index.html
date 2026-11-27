@@ -19,16 +19,29 @@
 <link rel="preload" href="../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>
+(function () {
+  var here = "ru", other = "../index.html";
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = saved;
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="index.html">владимир вижунов<span class="handle">@stillrocksta</span></a>
-  <nav><a href="index.html#sites">Работы</a><a href="index.html#about">Обо мне</a><a href="index.html#contact">Контакты</a><a class="lang" href="../index.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+  <nav><a href="index.html#sites">Работы</a><a href="index.html#about">Обо мне</a><a href="index.html#contact">Контакты</a><a class="lang" data-lang="en" href="../index.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
 </header>
 <main>
 <section class="hero wrap">
   <p class="eyebrow">дизайн / код · алматы</p>
-  <h1>Проектирую бренды, интерфейсы и инструменты вокруг них — <em>и сам довожу их до кода.</em></h1>
+  <h1>Проектирую бренды, интерфейсы и инструменты вокруг них —<br><em>и сам довожу их до кода.</em></h1>
 </section>
 <section id="sites" class="sites-band">
   <div class="wrap">
@@ -40,7 +53,7 @@
     <h3><a href="work/site-company.html">Сайт компании МИРЭКС</a></h3>
     <p>Основной сайт компании: 18 страниц кейсов, покадровый рассказ о том, как строится стенд, и одна форма заявки, связанная с CRM.</p>
     <ul class="tags"><li>Сайт</li><li>Tilda + свой код</li><li>Адаптив</li></ul>
-    <div class="site-links"><a href="work/site-company.html">Кейс →</a><a href="https://xn----otbhfvi6f.xn--p1ai/" target="_blank" rel="noopener">мир-экс.рф ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://xn----otbhfvi6f.xn--p1ai/" target="_blank" rel="noopener" title="мир-экс.рф">Смотреть сайт <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-company.html">Подробнее о проекте →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-two-storey.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/vtoroy-etazh</span></div><div class="site-img"><img src="../img/site-twofloor/hero.webp" width="1440" height="900" alt="" loading="eager" decoding="async" class="" data-zoom></div></a>
@@ -48,7 +61,7 @@
     <h3><a href="work/site-two-storey.html">Лендинг «Двухэтажные стенды»</a></h3>
     <p>Лендинг услуги для двухэтажных выставочных стендов: 27 проектов, видеокейсы и форма заявки — два блока кода для Tilda.</p>
     <ul class="tags"><li>Лендинг</li><li>Анимация</li><li>Tilda + свой код</li></ul>
-    <div class="site-links"><a href="work/site-two-storey.html">Кейс →</a><a href="https://expo.mir-ex.ru/vtoroy-etazh" target="_blank" rel="noopener">expo.mir-ex.ru/vtoroy-etazh ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://expo.mir-ex.ru/vtoroy-etazh" target="_blank" rel="noopener" title="expo.mir-ex.ru/vtoroy-etazh">Смотреть сайт <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-two-storey.html">Подробнее о проекте →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-creative.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>expo.mir-ex.ru/kreativnye-stendy</span></div><div class="site-img"><img src="../img/site-creative/hero.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -56,7 +69,7 @@
     <h3><a href="work/site-creative.html">Лендинг «Креативные стенды» и страницы кейсов</a></h3>
     <p>Лендинг и девять страниц кейсов, собранные из одного файла с данными: второй лендинг превратился в набор для следующих.</p>
     <ul class="tags"><li>Лендинг</li><li>Генератор страниц</li><li>Дизайн-система</li></ul>
-    <div class="site-links"><a href="work/site-creative.html">Кейс →</a><a href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener">expo.mir-ex.ru/kreativnye-stendy ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://expo.mir-ex.ru/kreativnye-stendy" target="_blank" rel="noopener" title="expo.mir-ex.ru/kreativnye-stendy">Смотреть сайт <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-creative.html">Подробнее о проекте →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-course.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>мир-экс.рф/onlajn_kurs…</span></div><div class="site-img"><img src="../img/site-course/hero.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -64,7 +77,7 @@
     <h3><a href="work/site-course.html">Лендинг онлайн-курса</a></h3>
     <p>Лендинг онлайн-курса об эффективном участии в выставках, собранный на собственных компонентах основного сайта.</p>
     <ul class="tags"><li>Лендинг</li><li>Обучение</li><li>Tilda + свой код</li></ul>
-    <div class="site-links"><a href="work/site-course.html">Кейс →</a><a href="https://xn----otbhfvi6f.xn--p1ai/onlajn_kurs_effektivnoe_uchastie_v_vystavkah" target="_blank" rel="noopener">мир-экс.рф/onlajn_kurs… ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://xn----otbhfvi6f.xn--p1ai/onlajn_kurs_effektivnoe_uchastie_v_vystavkah" target="_blank" rel="noopener" title="мир-экс.рф/onlajn_kurs…">Смотреть сайт <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-course.html">Подробнее о проекте →</a></div>
   </div>
 </article><article class="site">
   <a class="browser" href="work/site-video.html" tabindex="-1" aria-hidden="true"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>video.mirex.site</span></div><div class="site-img pin-top"><img src="../img/site-video/app-frames.webp" width="1440" height="1462" alt="" loading="lazy" decoding="async" class="" data-zoom></div></a>
@@ -72,45 +85,36 @@
     <h3><a href="work/site-video.html">ИИ-облёты стендов</a></h3>
     <p>Внутренний веб-сервис: загружаешь первый и последний кадр стенда — через пять минут получаешь плавный облёт камерой.</p>
     <ul class="tags"><li>Веб-приложение</li><li>ИИ-видео</li><li>Фулстек</li></ul>
-    <div class="site-links"><a href="work/site-video.html">Кейс →</a><a href="https://video.mirex.site" target="_blank" rel="noopener">video.mirex.site ↗</a></div>
+    <div class="site-links"><a class="btn btn-fill" href="https://video.mirex.site" target="_blank" rel="noopener" title="video.mirex.site">Смотреть сайт <span aria-hidden="true">↗</span></a><a class="btn" href="work/site-video.html">Подробнее о проекте →</a></div>
   </div>
 </article></div>
   </div>
 </section>
 <section id="work" class="wrap">
-  <div class="section-head"><h2>Избранные работы</h2><span>9 кейсов · 2026</span></div>
-  <div class="cards"><a class="card wide" href="work/design-system.html">
-  <div class="card-img pin-left"><img src="../img/design-system/cover.webp" width="1440" height="810" alt="Веб-дизайн-система МИРЭКС" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>Веб-дизайн-система МИРЭКС</h3><p>Дизайн-система на токенах для B2B-сайта: один набор компонентов, светлая и тёмная темы.</p><ul class="tags"><li>Дизайн-система</li><li>Переменные Figma</li><li>Веб</li></ul></div>
-</a><a class="card" href="work/website.html">
-  <div class="card-img pin-top"><img src="../img/website/bento.webp" width="1440" height="5016" alt="Редизайн главной mir-ex.ru" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>Редизайн главной mir-ex.ru</h3><p>Три арт-направления для главной B2B-сайта; выбранное доведено до полной десктопной страницы и мобильной версии 390 px.</p><ul class="tags"><li>Веб-дизайн</li><li>Арт-дирекшен</li><li>Адаптив</li></ul></div>
-</a><a class="card" href="work/design-hub.html">
+  <div class="section-head"><h2>Избранные работы</h2><span>6 кейсов · 2026</span></div>
+  <div class="cards"><a class="card wide" href="work/design-hub.html">
   <div class="card-img"><img src="../img/design-hub/home.webp" width="2400" height="1350" alt="Design Hub" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Design Hub</h3><p>Внутренний портал, где дизайнеры и менеджеры за секунды находят логотипы, шаблоны, презентации и правила бренда.</p><ul class="tags"><li>Продуктовый дизайн</li><li>Внутренний сервис</li><li>Next.js</li></ul></div>
-</a><a class="card wide" href="work/proposal-platform.html">
+</a><a class="card" href="work/proposal-platform.html">
   <div class="card-img"><img src="../img/proposal-platform/hero-dark.webp" width="2400" height="1500" alt="Платформа лендингов КП" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Платформа лендингов КП</h3><p>Сервис, который превращает коммерческое предложение в персональную веб-страницу для каждого клиента: редактор, лендинг и кабинет.</p><ul class="tags"><li>Продуктовый дизайн</li><li>SaaS</li><li>Прототип</li></ul></div>
 </a><a class="card" href="work/presentations.html">
   <div class="card-img"><img src="../img/presentations/company-01.webp" width="1280" height="720" alt="Система продающих презентаций" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Система продающих презентаций</h3><p>Презентация компании на 62 слайда и шаблон КП на 19 слайдов, пересобранные в Figma Slides на одной общей сетке.</p><ul class="tags"><li>Презентации</li><li>Figma Slides</li><li>Модульные сетки</li></ul></div>
-</a><a class="card" href="work/social.html">
-  <div class="card-img"><img src="../img/social/expo-01.webp" width="1080" height="1350" alt="Кампании для соцсетей" loading="lazy" decoding="async" class="" data-zoom></div>
-  <div class="card-text"><h3>Кампании для соцсетей</h3><p>Анонс семинара в Instagram, сторис, Telegram и рассылке, а также ежемесячная карусель выставок.</p><ul class="tags"><li>Соцсети</li><li>Кампания</li><li>Визуал с ИИ</li></ul></div>
-</a><a class="card" href="work/stickers.html">
+</a><a class="card wide" href="work/stickers.html">
   <div class="card-img"><img src="../img/stickers/cover.webp" width="1280" height="720" alt="Мирон — маскот и стикерпак" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Мирон — маскот и стикерпак</h3><p>Маскот-бобёр для МИРЭКС: 39 стикеров для Telegram, 36 эмодзи статусов и реакций, 20 веб-иллюстраций и анимированная версия в сервисах компании.</p><ul class="tags"><li>Дизайн персонажа</li><li>Иллюстрация</li><li>Визуал с ИИ</li></ul></div>
 </a><a class="card" href="work/print.html">
   <div class="card-img pin-top"><img src="../img/print/ny-tree.webp" width="1050" height="1480" alt="Новогодние открытки" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>Новогодние открытки</h3><p>Фирменные новогодние открытки, выбранные из 23 концептов за шесть раундов.</p><ul class="tags"><li>Полиграфия</li><li>Иллюстрация</li><li>Визуал с ИИ</li></ul></div>
-</a><a class="card wide" href="work/koko.html">
+</a><a class="card" href="work/koko.html">
   <div class="card-img"><img src="../img/koko/cover.webp" width="1920" height="1200" alt="KoKo — приложение для жестового языка" loading="lazy" decoding="async" class="" data-zoom></div>
   <div class="card-text"><h3>KoKo — приложение для жестового языка</h3><p>Моё iOS-приложение для изучения русского жестового языка: маскот, иллюстрированный алфавит и распознавание жестов на устройстве.</p><ul class="tags"><li>iOS-приложение</li><li>Иллюстрация</li><li>Swift</li></ul></div>
 </a></div>
 </section>
 <section class="wrap">
   <div class="section-head"><h2>Ещё</h2></div>
-  <div class="sides"><article class="side"><div class="side-img"><img src="../img/audit-identity/logo-concepts.webp" width="1600" height="984" alt="Аудит отчётности — айдентика продукта" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>Аудит отчётности — айдентика продукта</h3><p>Айдентика ИИ-сервиса для проверки бухгалтерской отчётности: три концепта логотипа, палитра «орех и латунь» и пара шрифтов — антиква и гротеск, — проверенная на настоящем интерфейсе.</p></div></article><article class="side"><div class="side-img"><img src="../img/whatchasay/preview.webp" width="1400" height="518" alt="WhatchaSay?" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>WhatchaSay?</h3><p>Моё расширение для Firefox: панель субтитров в стиле караоке поверх любого видео и ИИ, который объясняет сленг и отсылки в контексте сцены. Бренд, интерфейс и код.</p><a class="more" href="https://github.com/rockstaneverdie/whatchasay">GitHub →</a></div></article></div>
+  <div class="sides"><article class="side"><div class="side-img"><img src="../img/whatchasay/preview.webp" width="1400" height="518" alt="WhatchaSay?" loading="lazy" decoding="async" class="" data-zoom></div><div><h3>WhatchaSay?</h3><p>Моё расширение для Firefox: панель субтитров в стиле караоке поверх любого видео и ИИ, который объясняет сленг и отсылки в контексте сцены. Бренд, интерфейс и код.</p><a class="btn" href="https://github.com/rockstaneverdie/whatchasay">GitHub →</a></div></article></div>
 </section>
 <section id="about" class="wrap about">
   <div class="section-head"><h2>Обо мне</h2></div>

@@ -19,11 +19,24 @@
 <link rel="preload" href="../../fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
+<script>
+(function () {
+  var here = "ru", other = "../../work/presentations.html";
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = saved;
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || ""];
+    want = /^(ru|be|kk|ky|uk)/i.test(langs[0] || "") ? "ru" : "en";
+  }
+  if (want !== here && !/[?&]stay/.test(location.search)) location.replace(other + location.hash);
+})();
+</script>
 </head>
 <body>
 <header class="top wrap">
   <a class="brand" href="../index.html">владимир вижунов<span class="handle">@stillrocksta</span></a>
-  <nav><a href="../index.html#sites">Работы</a><a href="../index.html#about">Обо мне</a><a href="../index.html#contact">Контакты</a><a class="lang" href="../../work/presentations.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+  <nav><a href="../index.html#sites">Работы</a><a href="../index.html#about">Обо мне</a><a href="../index.html#contact">Контакты</a><a class="lang" data-lang="en" href="../../work/presentations.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
 </header>
 <main class="case">
 <section class="case-head wrap">
@@ -34,7 +47,7 @@
   <dl class="meta"><div><dt>Роль</dt><dd>Дизайнер</dd></div><div><dt>Клиент</dt><dd>МИРЭКС</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Инструменты</dt><dd>Figma Slides, PowerPoint</dd></div></dl>
 </section>
 <div class="case-body wrap"><section class="prose"><h2>Контекст</h2><p>Отдел продаж пользовался длинной презентацией в PowerPoint, которая росла слайд за слайдом. Я пересобрал её в Figma Slides по одному эталону: 1920×1080, поля 80 px, три колонки по 520 px, фиксированная шапка (надзаголовок, двухцветный заголовок, линейка) и подвал с номером страницы.</p></section><div class="media grid cols-2"><figure class=""><img src="../../img/presentations/company-01.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-04.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-05.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-07.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure></div><section class="prose"><h2>51 слайд кейсов, которые не похожи друг на друга</h2><p>Большая часть презентации — портфолио из 51 стенда. Четыре раскладки фото — два равных фото, узкое + широкое, широкое + узкое, одна панорама — чередуются по всей презентации и подбираются под каждый кейс по тому, сколько у него хороших фото. Разделители группируют стенды по метражу.</p></section><div class="media grid cols-2"><figure class=""><img src="../../img/presentations/company-14.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-24.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-39.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/company-51.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" class="" data-zoom></figure></div><section class="prose"><h2>Шаблон КП</h2><p>КП на 19 слайдов — шаблон, который менеджеры заполняют сами. Плейсхолдеры картинок показывают точный нужный размер, глава «как мы работаем» использует навигацию вкладками на восемь слайдов, а слайды с рендерами на весь экран идут в двух вариантах подложки — для светлых и тёмных рендеров. Шаблон передан и в виде редактируемого файла PowerPoint.</p></section><div class="media grid cols-2"><figure class=""><img src="../../img/presentations/kp-01.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/kp-02.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/kp-09.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" class="" data-zoom></figure><figure class=""><img src="../../img/presentations/kp-12.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" class="" data-zoom></figure></div></div>
-<a class="next wrap" href="social.html"><span>Следующий кейс</span><strong>Кампании для соцсетей →</strong></a>
+<a class="next wrap" href="stickers.html"><span>Следующий кейс</span><strong>Мирон — маскот и стикерпак →</strong></a>
 </main>
 <footer id="contact" class="foot wrap">
   <p class="foot-lead">Есть проект или вакансия?</p>
