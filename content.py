@@ -56,6 +56,7 @@ UI = {
     "close": "Close",
     "foot_lead": "Have a project or a role in mind?",
     "foot_cta": "Let's talk →",
+    "and": "and",
     "set_in": "Set in",
 }
 

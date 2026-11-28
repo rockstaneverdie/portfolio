@@ -109,8 +109,7 @@ def page(L, path, title, desc, body, other_path):
 <link rel="alternate" hreflang="en" href="{SITE_URL}/{en_path.replace('index.html', '')}">
 <link rel="alternate" hreflang="ru" href="{SITE_URL}/{ru_path.replace('index.html', '')}">
 <link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{a}fonts/KibernetykMono-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{a}fonts/KibernetykMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{a}fonts/Allo-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}style.css">
 <script>
 (function () {{
@@ -156,7 +155,7 @@ def footer(L, a):
   <p class="foot-lead">{e(ui["foot_lead"])}</p>
   <a class="foot-mail" href="{e(cta)}">{e(ui["foot_cta"])}</a>
   <div class="foot-links">{"".join(links)}</div>
-  <p class="foot-small">© 2026 {e(p["name"])} · {e(ui["set_in"])} <a href="https://pavlokilko.github.io/KibernetykMono/">Kibernetyk Mono</a></p>
+  <p class="foot-small">© 2026 {e(p["name"])} · {e(ui["set_in"])} <a href="https://allo.joshpuckett.me">Allo</a> {e(ui["and"])} <a href="https://github.com/googlefonts/onest">Onest</a></p>
 </footer>"""
 
 
@@ -201,7 +200,7 @@ def index(L):
                     f'<div><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p>{link}</div></article>')
     about = "".join(f"<p>{e(x)}</p>" for x in p["about"])
     skills = "".join(f"<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>" for x, y in p["skills"])
-    intro = e(p["intro"]).replace(" " + e(p["intro_em"]), f"<br><em>{e(p['intro_em'])}</em>")
+    intro = e(p["intro"]).replace(" " + e(p["intro_em"]), f"<span class=\"accent-line\"><em>{e(p['intro_em'])}</em></span>")
     body = f"""<main>
 <section class="hero wrap">
   <p class="eyebrow">{e(p["role"])}</p>

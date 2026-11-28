@@ -16,3 +16,5 @@ python3 -m http.server 4321 --directory site
 - Deploy: GitHub Pages via `.github/workflows/pages.yml` — every push to main publishes `site/` to https://rockstaneverdie.github.io/portfolio/
 
 TODO before publishing: real name and contacts in `PROFILE` (content.py), permission to show client work.
+
+Fonts: Allo by Josh Puckett (Latin, variable, subset) and Onest (Cyrillic subset), both SIL OFL 1.1 — licences in `site/fonts/`. Kibernetyk Mono stays only for the OG image and banners.
