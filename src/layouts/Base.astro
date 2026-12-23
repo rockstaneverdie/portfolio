@@ -23,7 +23,7 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
     {/* Прямо в странице, а не в site.css: из кэша Chrome показывает страницу раньше стилей, и переход пропадает */}
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title.toLowerCase()}, *rocksta` : t.title}</title>
+    <title>*rocksta</title>
     <meta name="description" content={description ?? t.description} />
     <link rel="canonical" href={abs(lang)} />
     <link rel="alternate" hreflang="en" href={abs('en')} />
