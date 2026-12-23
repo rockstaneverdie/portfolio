@@ -1,10 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mark from './Mark.astro';
 import Title from './Title.astro';
 import Show from './Show.astro';
 import live from '../data/live.json';
+import back from '../assets/me-back.webp';
+import front from '../assets/me-front.webp';
 import { date, nb, path, ratio, ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -114,15 +117,18 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
       }, { passive: true });
       if (ends) swipe.addEventListener('scrollend', middle);
 
-      // Ленту можно схватить мышью и бросить: дальше она катится сама и плавно останавливается. На краях пружинит.
+      // Ленту можно схватить мышью и бросить: дальше она катится сама и плавно останавливается. В начале пружинит.
+      // Кончилась, а рука тянет дальше: тем же движением страница едет вниз, до резюме. Бросок с середины ленты останавливается у её конца
       // Колода соцсетей листается сама по себе, её не трогаем
       let grab = null, coast = 0, spin = 0, skip = false;
       const TAU = 450; // за столько мс скорость падает в e раз
       const range = () => { const a = reel.offsetTop - parseFloat(getComputedStyle(root).getPropertyValue('--head')); return [a, a + dist]; };
+      const beyond = () => { const r = document.querySelector('#resume'); return Math.max(range()[1], r.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(root).scrollPaddingTop)); };
       const slide = (want, [a, b]) => { const y = Math.max(a, Math.min(b, want)); scrollTo({ top: y, behavior: 'instant' }); return y; };
       const stop = () => { cancelAnimationFrame(coast); coast = spin = 0; };
       const roll = (v) => {
-        const from = scrollY, ends = range(), born = performance.now();
+        const from = scrollY, ends = range(), born = performance.now(), wall = from < ends[1] - 1;
+        if (!wall) ends[1] = beyond();
         if (from > ends[1]) return;
         let set = from;
         const step = (now) => {
@@ -132,7 +138,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
           spin = v * left;
           set = slide(want, ends);
           if (set !== want) {
-            if (Math.abs(spin) > .3) still.animate({ translate: ['0', `${-Math.sign(spin) * Math.min(56, Math.abs(spin) * 26)}px`, '0'] }, { duration: 460, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+            if ((wall || spin < 0) && Math.abs(spin) > .3) still.animate({ translate: ['0', `${-Math.sign(spin) * Math.min(56, Math.abs(spin) * 26)}px`, '0'] }, { duration: 460, easing: 'cubic-bezier(.2, .7, .3, 1)' });
             return stop();
           }
           if (Math.abs(spin * TAU) < .5) return stop();
@@ -147,7 +153,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
         skip = Math.abs(spin) > .15;
         stop();
         const ends = range();
-        grab = { id: e.pointerId, x: e.clientX, from: e.clientX, want: scrollY, set: scrollY, ends: [ends[0], Math.max(ends[1], scrollY)], trail: [[e.timeStamp, e.clientX]], held: false };
+        grab = { id: e.pointerId, x: e.clientX, from: e.clientX, want: scrollY, set: scrollY, ends: [ends[0], Math.max(beyond(), scrollY)], trail: [[e.timeStamp, e.clientX]], held: false };
       });
       swipe.addEventListener('pointermove', (e) => {
         if (e.pointerId !== grab?.id) return;
@@ -163,7 +169,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
         grab.x = e.clientX;
         grab.trail = [...grab.trail.slice(-12), [e.timeStamp, e.clientX]];
         grab.set = slide(grab.want, grab.ends);
-        const past = grab.want - grab.set;
+        const past = Math.min(0, grab.want - grab.set);
         still.style.translate = past ? `${-Math.sign(past) * 90 * (1 - Math.exp(-Math.abs(past) / 260))}px` : '';
       });
       const drop = (e) => {
@@ -187,7 +193,13 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
   </script>
 
   <section class="wrap resume" id="resume" aria-labelledby="h-resume">
-    <h2 id="h-resume">{t.resume}<Mark /></h2>
+    <div>
+      <h2 id="h-resume">{t.resume}<Mark /></h2>
+      <div class="me">
+        {[back, front].map((src, i) => <Image {src} alt={i ? t.photo : ''} widths={[390, 700, 1040]} sizes="(min-width: 761px) min(36vw, 26rem), min(83vw, 22rem)" quality={86} loading="lazy" />)}
+      </div>
+      <p class="foot"><Mark />{t.me}</p>
+    </div>
     <dl>{t.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{nb(v)}</dd></div>)}
       <div><dt>{t.now}</dt><dd>
         <time id="clock"></time> {t.time}
@@ -203,4 +215,11 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
   };
   tick();
   setInterval(tick, 10_000);
+
+  // Фото с глубиной: лес и человек на разных слоях, мышь сдвигает их в разные стороны. Прокруткой занимается CSS
+  const resume = document.querySelector<HTMLElement>('#resume'), photo = resume?.querySelector<HTMLElement>('.me');
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const lean = (x: number, y: number) => { photo?.style.setProperty('--x', x.toFixed(3)); photo?.style.setProperty('--y', y.toFixed(3)); };
+  resume?.addEventListener('pointermove', (e) => { if (mouse.matches && e.pointerType === 'mouse') lean(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  resume?.addEventListener('pointerleave', () => lean(0, 0));
 </script>

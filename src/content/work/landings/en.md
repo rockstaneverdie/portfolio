@@ -13,12 +13,14 @@ moves:
   - title: "Hints inside the template"
     text: "Grey fields of the right size stand in for photos, and the text says what to write where. A manager puts in their own content and deletes the blocks they don’t need."
   - title: "Pages outside the template"
-    text: "I made the conference page, outdoor stands and the new home page separately, but with the same typeface, colours and grid. The home page is still in progress."
+    text: "I made the conference page, outdoor stands and the new home page separately, but with the same typeface, colours and grid."
 result: "Over a hundred pages"
 after: "Sales managers build most of them. It no longer takes a developer."
 role: "My role: identity and template design"
 links:
-  - ["new home page", "https://mirex-home.vercel.app/"]
+  - ["new home page", "https://xn----otbhfvi6f.xn--p1ai/"]
   - ["conference", "https://xn----otbhfvi6f.xn--p1ai/seminary"]
   - ["outdoor stands", "https://expo.mir-ex.ru/ulichnye-stendy"]
+----otbhfvi6f.xn--p1ai/"]
+  - ["conference", "https://xn----otbhfvi6f.xn--p1ai/seminary"]
 ---

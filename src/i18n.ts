@@ -5,6 +5,7 @@ export const open = true;
 
 export const links = {
   telegram: 'https://t.me/stillrocksta',
+  email: 'rockstaneverdie@gmail.com',
   linkedin: 'https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/',
   github: 'https://github.com/rockstaneverdie',
   instagram: 'https://instagram.com/stillrocksta',
@@ -33,10 +34,12 @@ export const ui = {
     name: 'Владимир Вижунов',
     open: 'открыт к работе',
     resume: 'Резюме',
+    me: 'Это я',
+    photo: 'Владимир Вижунов показывает peace на фоне гор и елей',
     rows: [
       ['Ищу', 'работу дизайнера с сильной технической базой, формат любой'],
       ['Опыт', 'МИРЭКС, дизайнер-программист, с апреля 2026'],
-      ['Учёба', 'колледж CATEC, разработчик ПО'],
+      ['Учёба', 'Центральноазиатский технико-экономический колледж, разработчик программного обеспечения, с 2023 по 2027'],
       ['Языки', 'русский, английский B1'],
       ['Дизайн', 'интерфейсы, лендинги, персонажи, иногда соцсети. Figma'],
       ['Код', 'TypeScript, Next.js, Svelte, Swift, Supabase, Tilda'],
@@ -60,10 +63,12 @@ export const ui = {
     name: 'Vladimir Vizhunov',
     open: 'open to work',
     resume: 'Résumé',
+    me: 'That’s me',
+    photo: 'Vladimir Vizhunov making a peace sign in front of mountains and spruces',
     rows: [
       ['Looking for', 'a design role that needs strong technical skills, any format'],
       ['Experience', 'MIREX, designer and developer, since April 2026'],
-      ['Education', 'CATEC college, software development'],
+      ['Education', 'Central Asian Technical Economic College, software developer, 2023 to 2027'],
       ['Languages', 'Russian, English B1'],
       ['Design', 'interfaces, landing pages, characters, sometimes social media. Figma'],
       ['Code', 'TypeScript, Next.js, Svelte, Swift, Supabase, Tilda'],

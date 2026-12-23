@@ -17,9 +17,10 @@ moves:
   - title: "A silent mascot"
     text: "At first it commented on everything you did, and that was distracting. I cut the lines and kept the face. When you paste your AI key, it looks away."
 result: "Version 2.0 came out on 19 December 2026"
-after: "It’s now in review at the Chrome and Firefox stores. The code is open, on GitHub."
+after: "You can already install it from Firefox Add-ons. In the Chrome store it’s still in review. The code is open, on GitHub."
 role: "My role: idea, design and code"
 credit: "Stills: Kick Buttowski, Disney; Shrek, DreamWorks; Back to the Future, Universal; Escape 100 Cops, MrBeast"
 links:
+  - ["add to firefox", "https://addons.mozilla.org/firefox/addon/whatchasay/"]
   - ["github", "https://github.com/rockstaneverdie/whatchasay"]
 ---

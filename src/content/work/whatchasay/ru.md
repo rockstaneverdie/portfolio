@@ -17,9 +17,10 @@ moves:
   - title: "Маскот молчит"
     text: "Сначала он комментировал каждое действие, и это отвлекало от фильма. Реплики я убрал, осталось только лицо. Когда вставляешь ключ от нейросети, он отворачивается."
 result: "Версия 2.0 вышла 19 декабря 2026"
-after: "Сейчас расширение на модерации в магазинах Chrome и Firefox. Код открыт, он на GitHub."
+after: "Для Firefox расширение уже можно поставить из магазина дополнений, в магазине Chrome оно ещё на модерации. Код открыт, он на GitHub."
 role: "Моя роль: идея, дизайн и код"
 credit: "Кадры: «Кик Бутовски», Disney; «Шрек», DreamWorks; «Назад в будущее», Universal; Escape 100 Cops, MrBeast"
 links:
+  - ["поставить в firefox", "https://addons.mozilla.org/firefox/addon/whatchasay/"]
   - ["github", "https://github.com/rockstaneverdie/whatchasay"]
 ---

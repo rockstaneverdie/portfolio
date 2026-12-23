@@ -141,13 +141,15 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
   <div class="dots" aria-hidden="true">{deck.map(() => <i></i>)}</div>
 </>)}
 {slug === 'koko' && (<>
-  <button class="hand" type="button" aria-label={t('Рука обезьянки KoKo показывает своё имя по буквам. Повторить', 'KoKo the monkey’s hand spells its name letter by letter. Play again')}>
-    <video poster={handStill.src} width="552" height="768" muted playsinline preload="none" aria-hidden="true">
-      <source src={handSafari} type='video/quicktime; codecs="hvc1"' />
-      <source src={hand} type="video/webm" />
-    </video>
-  </button>
-  <div class="letters" aria-hidden="true">{[...'коко'].map((l) => <b>{l}</b>)}</div>
+  <div class="well">
+    <button class="hand" type="button" aria-label={t('Рука обезьянки KoKo показывает своё имя по буквам. Повторить', 'KoKo the monkey’s hand spells its name letter by letter. Play again')}>
+      <video poster={handStill.src} width="552" height="768" muted playsinline preload="none" aria-hidden="true">
+        <source src={handSafari} type='video/quicktime; codecs="hvc1"' />
+        <source src={hand} type="video/webm" />
+      </video>
+    </button>
+  </div>
+  <div class="letters" aria-hidden="true">{[...'koko'].map((l) => <b>{l}</b>)}</div>
 </>)}
 
 <script>

@@ -159,6 +159,7 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
         <p class="foot"><Mark />{t.contactNote}</p>
         <ul>
           <li><a href={links.telegram}>Telegram</a></li>
+          <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
           <li><a href={links.linkedin}>LinkedIn</a></li>
           <li><a href={links.github}>GitHub</a></li>
           <li><a href={links.instagram}>Instagram</a></li>
@@ -171,9 +172,9 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
       });
     </script>
     <div class="ink" aria-hidden="true"></div>
-    <div class="spot" aria-hidden="true"><i></i><i></i></div>
+    <div class="spot" aria-hidden="true"><i></i></div>
     <script is:inline>
-      // Точка вместо курсора. Идёт точно за мышью, без отставания. Над ссылкой раскрывается в кольцо, при нажатии сжимается.
+      // Стеклянный круг вместо курсора. Идёт точно за мышью, без отставания. Над ссылкой становится вдвое меньше, при нажатии сжимается.
       // Системный курсор убираем после первого движения мыши: без скрипта, на тачскрине и при отключённых анимациях он остаётся
       (() => {
         const root = document.documentElement, spot = document.querySelector('.spot');
@@ -185,15 +186,15 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
         const put = (x, y) => { at = `${x},${y}`; spot.style.translate = `${x}px ${y}px`; };
         const over = (el) => { target = el; spot.classList.toggle('ring', !!el?.closest?.('a, button:not(.stack), label, summary')); spot.classList.toggle('flip', !!el?.closest?.('.stack')); };
         const press = (yes) => spot.classList.toggle('press', yes);
-        // Новая страница открылась по нажатию: точка уже там, где была мышь
+        // Новая страница открылась по нажатию: круг уже там, где была мышь
         try {
           const was = sessionStorage.getItem('spot');
           sessionStorage.removeItem('spot');
           if (was && ok.matches) {
             const [x, y] = was.split(',').map(Number);
             put(x, y);
-            over(document.elementFromPoint(x, y));
             show(true);
+            over(document.elementFromPoint(x, y));
           }
         } catch {}
         addEventListener('pointermove', (e) => {
@@ -204,10 +205,15 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
           show(yes);
         }, { passive: true });
         document.addEventListener('pointerover', (e) => over(e.target), { passive: true });
-        // Страница проехала под стоящей мышью: смотрим заново, что под точкой
+        // Страница проехала под стоящей мышью: смотрим заново, что под кругом
         addEventListener('scrollend', () => { if (on) over(document.elementFromPoint(...at.split(',').map(Number))); });
-        addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') press(!e.button); else show(false); }, { passive: true });
+        addEventListener('pointerdown', (e) => { pulled = false; if (e.pointerType === 'mouse') press(!e.button); else show(false); }, { passive: true });
         for (const t of ['pointerup', 'pointercancel', 'blur', 'dragend']) addEventListener(t, () => press(false), { passive: true });
+        // Ссылку или картинку не утащить: при перетаскивании браузер показывает свой курсор.
+        // Потянули и отпустили: это не нажатие, страница не открывается. Лента отменяет перетаскивание раньше и решает сама
+        let pulled = false;
+        addEventListener('dragstart', (e) => { if (on && !e.defaultPrevented) { e.preventDefault(); pulled = true; } });
+        addEventListener('click', (e) => { if (pulled && e.detail) { e.preventDefault(); e.stopPropagation(); } pulled = false; }, true);
         root.addEventListener('pointerleave', () => show(false));
         ok.addEventListener('change', () => { if (!ok.matches) show(false); });
         addEventListener('pagehide', () => { try { if (on) sessionStorage.setItem('spot', at); } catch {} });

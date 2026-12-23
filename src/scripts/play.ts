@@ -230,16 +230,36 @@ all('.stack').forEach((stack) => {
 });
 
 // KoKo выныривает с раскрытой ладонью и показывает своё имя дактильной азбукой: к, о, к, о. В конце пальцы расходятся в peace.
-// Рядом крупно загорается буква, которую рука показывает сейчас. Идёт один раз, повтор только по нажатию
+// Буква, которую рука показывает сейчас, вылетает из названия-ссылки, вырастает перед рукой и возвращается в слово. Идёт один раз, повтор только по нажатию
 all('.hand').forEach((h) => {
-  const v = h.querySelector('video')!, letters = [...(h.nextElementSibling?.children ?? [])];
+  const v = h.querySelector('video')!, item = h.closest('.item'), big = [...(item?.querySelectorAll<HTMLElement>('.letters b') ?? [])];
+  // Название делим на буквы: на месте улетевшей остаётся бледная
+  const word = item?.querySelector<HTMLElement>('h2 .keep'), small = [...(word?.textContent ?? '')].map((l) => { const s = document.createElement('span'); s.textContent = l; return s; });
+  if (small.length === big.length) word?.replaceChildren(...small);
   // Секунды ролика: когда рука уже больше похожа на следующую букву, и откуда начинать, если появление не нужно
   const signs = [0.33, 1, 1.74, 2.48, 3.22], ready = 0.77;
   let lit = -2;
   const light = (n: number) => {
     if (n === lit) return;
+    const was = lit;
     lit = n;
-    letters.forEach((l, i) => { l.classList.toggle('wait', i > n); l.classList.toggle('now', i === n); });
+    big.forEach((b, i) => {
+      if (i !== n && i !== was) return;
+      const s = small[i], here = i === n;
+      if (!s || (!here && !b.classList.contains('now'))) return;
+      const land = () => { b.classList.remove('now'); s.classList.remove('out'); };
+      b.getAnimations().forEach((a) => a.cancel());
+      b.classList.add('now');
+      s.classList.add('out');
+      if (calm) { if (!here) land(); return; }
+      // Центр и размер буквы в названии относительно большой: шрифт один, поэтому на месте они совпадают
+      const B = b.getBoundingClientRect(), S = s.getBoundingClientRect(), k = parseFloat(getComputedStyle(s).fontSize) / parseFloat(getComputedStyle(b).fontSize);
+      const home = { translate: `${S.x + S.width / 2 - B.x - B.width / 2}px ${S.y + S.height / 2 - B.y - B.height / 2}px`, scale: k }, rest = { translate: '0px 0px', scale: 1 };
+      if (here) b.animate([home, rest], { duration: 380, easing: 'cubic-bezier(.3, 1.4, .4, 1)' });
+      else b.animate([rest, home], { duration: 260, easing: 'cubic-bezier(.5, 0, .3, 1)' }).onfinish = land;
+    });
+    // Слово собралось: звёздочка делает оборот
+    if (n >= big.length - .5 && was >= 0 && was < big.length - .5 && !calm) word?.closest('h2')?.querySelector('.mark')?.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 750, delay: 260, easing: 'cubic-bezier(.3, 1.25, .4, 1)' });
   };
   const play = () => v.play().catch(() => light(4));
   const up = () => { h.classList.remove('up', 'down'); void h.offsetWidth; h.classList.add('up'); };
@@ -251,7 +271,8 @@ all('.hand').forEach((h) => {
     h.classList.add('down');
     h.addEventListener('animationend', play, { once: true });
   };
-  frames(v, (sec) => light(signs.filter((t) => sec >= t).length - 1));
+  // Буква улетает чуть раньше следующей, пока рука меняет жест: в воздухе они не сталкиваются. Половинка значит «уже улетела»
+  frames(v, (sec) => { const n = signs.filter((t) => sec >= t).length - 1; light(n >= 0 && sec >= signs[n + 1] - .22 ? n + .5 : n); });
   v.addEventListener('ended', () => light(4));
   h.addEventListener('click', repeat);
   if (calm) return;

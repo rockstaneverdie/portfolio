@@ -18,12 +18,18 @@ import formOldTall from '../../assets/flythrough/m-form-old.webp';
 import formNewTall from '../../assets/flythrough/m-form-new.webp';
 import waitTall from '../../assets/flythrough/m-wait.webp';
 import wait from '../../assets/flythrough/wait.webp';
-import login from '../../assets/flythrough/login.webp';
+import v1App from '../../assets/flythrough/v1-app.webp';
+import v1AppTall from '../../assets/flythrough/m-v1-app.webp';
+import v1Login from '../../assets/flythrough/v1-login.webp';
+import v1LoginTall from '../../assets/flythrough/m-v1-login.webp';
+import nowApp from '../../assets/flythrough/now-app.webp';
+import nowAppTall from '../../assets/flythrough/m-now-app.webp';
+import nowLogin from '../../assets/flythrough/now-login.webp';
+import nowLoginTall from '../../assets/flythrough/m-now-login.webp';
 
 interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
 const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-const half = { widths: [640, 1200], sizes: '(min-width: 760px) 48vw, 92vw', quality: 90, loading: 'lazy' as const };
 ---
 <Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="flythrough" ratio={1.7}>
   <div class="talk" slot="was" role="img" aria-label={t('Переписка: дизайнер отправил два скриншота стенда, клиент просит ещё ракурсы', 'A chat: the designer sent two screenshots of the stand, the client asks for more angles')}>
@@ -52,18 +58,29 @@ const half = { widths: [640, 1200], sizes: '(min-width: 760px) 48vw, 92vw', qual
 <Why lang={lang} text={d.problem} />
 
 <Move move={d.moves[0]}>
+  <div class="pair redo">
+    <figure>
+      <figcaption>{t('первая версия', 'first version')}</figcaption>
+      <Shot wide={v1App} tall={v1AppTall} alt={t('Первая версия: белая карточка с двумя полями и кнопкой с градиентом', 'First version: a white card with two fields and a gradient button')} sizes="48vw" />
+      <Shot wide={v1Login} tall={v1LoginTall} alt={t('Вход в первой версии: логотип и форма на пустом фоне', 'First version sign-in: a logo and a form on an empty background')} sizes="48vw" />
+    </figure>
+    <figure>
+      <figcaption>{t('сейчас', 'now')}</figcaption>
+      <Shot wide={nowApp} tall={nowAppTall} alt={t('Новый сервис: крупный заголовок на фотографии стенда и форма с подписанными кадрами', 'The new service: a large headline over a photo of a stand and a form with labelled frames')} sizes="48vw" />
+      <Shot wide={nowLogin} tall={nowLoginTall} alt={t('Новый вход: из-за карточки выглядывает Мирончик', 'New sign-in: Mironchik looks out from behind the card')} sizes="48vw" />
+    </figure>
+  </div>
+</Move>
+
+<Move move={d.moves[1]}>
   <div class="pair forms">
     <Shot wide={formOld} tall={formOldTall} alt={t('Старая форма: «Перетащите изображение» в обоих полях', 'Old form: both fields say “Drag an image here”')} sizes="48vw" />
     <Shot wide={formNew} tall={formNewTall} alt={t('Новая форма: «Откуда стартует камера» и «Где камера остановится»', 'New form: “Where the camera starts” and “Where it stops”')} sizes="48vw" />
   </div>
 </Move>
 
-<Move move={d.moves[1]}>
+<Move move={d.moves[2]}>
   <Shot class="shot-wide" wide={wait} tall={waitTall} alt={t('Строка под полями: можно уйти со вкладки, по готовности прозвучит сигнал', 'A line under the fields: you can leave the tab, a sound will play when it’s ready')} />
-</Move>
-
-<Move move={d.moves[2]} side>
-  <Image class="shot-wide" src={login} alt={t('Вход в сервис с Мирончиком', 'The sign-in screen with Mironchik')} {...half} />
 </Move>
 
 <End data={d} class="big">
