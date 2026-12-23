@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mark from './Mark.astro';
+import Title from './Title.astro';
+import Show from './Show.astro';
+import live from '../data/live.json';
+import { date, nb, path, ratio, ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang}>
+  <section class="reel" id="works" aria-labelledby="h1">
+    <div class="stage">
+      <div class="strip">
+        <div class="item intro">
+          <h1 id="h1">{t.hero}<button class="star" type="button" aria-label={t.star}><Mark /></button></h1>
+          <div class="cap">
+            <p class="foot"><Mark />{nb(t.heroNote)}</p>
+            <p>{t.name}</p>
+          </div>
+        </div>
+        {works.map((w, i) => {
+          const slug = w.id.split('/')[0];
+          const href = w.data.page ? path(lang, `work/${slug}/`) : w.data.links[0]?.[1];
+          return (
+            <article class:list={['item', slug]} style={`--r:${ratio[slug]}`}>
+              <div class="obj"><Show slug={slug} lang={lang} eager={i < 2} /></div>
+              <div class="cap">
+                <h2><Title text={w.data.title} href={href} /></h2>
+                <p class="foot"><Mark /><span>{nb(w.data.line)}</span></p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    // Лента: прокрутка вниз двигает работы вбок. Без поддержки, на узком экране и при отключённых анимациях остаётся обычный столбец
+    (() => {
+      const reel = document.querySelector('.reel'), strip = reel.querySelector('.strip');
+      const root = document.documentElement;
+      const fits = matchMedia('(min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+      const can = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+      let dist = 0;
+      const place = () => {
+        reel.classList.toggle('run', can && fits.matches);
+        if (!reel.classList.contains('run')) return;
+        dist = strip.scrollWidth - root.clientWidth;
+        reel.style.setProperty('--dist', dist + 'px');
+      };
+      place();
+      addEventListener('resize', place);
+      document.fonts?.ready.then(place);
+      const go = (x, behavior) => scrollTo({ top: reel.offsetTop - parseFloat(getComputedStyle(root).getPropertyValue('--head')) + x, behavior });
+      // Работа, на которую перешли клавишей Tab, выезжает в центр
+      strip.addEventListener('focusin', (e) => {
+        const item = e.target.closest('.item');
+        if (dist && item && e.target.matches(':focus-visible')) go(Math.min(dist, Math.max(0, item.offsetLeft + item.offsetWidth / 2 - innerWidth / 2)), 'instant');
+      });
+      reel.addEventListener('wheel', (e) => {
+        if (!reel.classList.contains('run') || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        scrollBy({ top: e.deltaX, behavior: 'instant' });
+      }, { passive: false });
+    })();
+  </script>
+
+  <section class="wrap resume" id="resume" aria-labelledby="h-resume">
+    <h2 id="h-resume">{t.resume}<Mark /></h2>
+    <dl>{t.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{nb(v)}</dd></div>)}
+      <div><dt>{t.now}</dt><dd>
+        <time id="clock"></time> {t.time}
+        {live.release && <><br /><a href={live.release.url}>{t.release(live.release.version, date(live.release.date, lang))}</a></>}
+      </dd></div>
+    </dl>
+  </section>
+</Base>
+<script>
+  const clock = document.querySelector<HTMLTimeElement>('#clock');
+  const tick = () => {
+    if (clock) clock.textContent = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Almaty' });
+  };
+  tick();
+  setInterval(tick, 10_000);
+</script>

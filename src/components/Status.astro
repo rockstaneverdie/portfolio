@@ -1,0 +1,8 @@
+---
+// Статус под ником: переключатель, всегда включён. В шапке ведёт к контактам, в заставке щёлкает на глазах
+import Mark from './Mark.astro';
+interface Props { text: string; action?: string }
+const { text, action } = Astro.props;
+const Tag = action ? 'a' : 'span';
+---
+<Tag class="status" {...action && { href: '#contact', 'aria-label': `${text}. ${action}` }}><span class="switch"><Mark /></span><span class="roll"><span class="nick"><i>{text}</i></span>{action && <span class="name"><i>{action}</i></span>}</span></Tag>

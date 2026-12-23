@@ -1,0 +1,27 @@
+---
+// Сцена «было → стало». Проигрывается сама при открытии, без анимаций это два кадра подряд.
+// Обе подписи остаются на экране. Полоска над ними показывает, сколько ещё идёт кадр, по нажатию на подпись кадр показывается снова (play.ts).
+// Каждому движущемуся элементу дают класс k и переменные: --n имя анимации, --a и --b начало и конец в процентах сцены
+import Title from './Title.astro';
+import { nb, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; what: string; was: string; now: string; slug: string; ratio: number }
+const { lang, title, what, was, now, slug, ratio } = Astro.props;
+const before = lang === 'ru' ? 'Было' : 'Before', after = lang === 'ru' ? 'Стало' : 'After';
+---
+<section class:list={['tale', slug]} style={`--r:${ratio}`}>
+  <div class="stage">
+    <div class="head"><h1><Title text={title} /></h1><p>{nb(what)}</p></div>
+    <div class="was">
+      <div class="scene"><slot name="was" /></div>
+      <p class="foot"><b>{before}</b> <span>{nb(was)}</span></p>
+    </div>
+    <div class="now">
+      <div class="scene"><slot name="now" /></div>
+      <p class="foot"><b>{after}</b> <span class="k" style="--n:come;--a:42;--b:48">{nb(now)}</span></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/play';
+</script>

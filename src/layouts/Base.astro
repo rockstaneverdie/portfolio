@@ -1,0 +1,165 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import latin from '../assets/fonts/malt-700-latin.woff2?url';
+import cyrillic from '../assets/fonts/malt-700-cyrillic.woff2?url';
+import markLatin from '../assets/fonts/geologica-latin.woff2?url';
+import markCyrillic from '../assets/fonts/geologica-cyrillic.woff2?url';
+import Logo from '../components/Logo.astro';
+import Mark from '../components/Mark.astro';
+import Status from '../components/Status.astro';
+import { links, open, other, path, ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title?: string; description?: string; rest?: string }
+const { lang, title, description, rest = '' } = Astro.props;
+const t = ui[lang];
+const alt = other(lang);
+const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {/* Прямо в странице, а не в site.css: из кэша Chrome показывает страницу раньше стилей, и переход пропадает */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title.toLowerCase()}, *rocksta` : t.title}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="canonical" href={abs(lang)} />
+    <link rel="alternate" hreflang="en" href={abs('en')} />
+    <link rel="alternate" hreflang="ru" href={abs('ru')} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'ru' ? cyrillic : latin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={markLatin} crossorigin />
+    {lang === 'ru' && <link rel="preload" as="font" type="font/woff2" href={markCyrillic} crossorigin />}
+    <script is:inline define:vars={{ lang, to: path(alt, rest) }}>
+      // Язык: сначала выбор человека, потом язык браузера. ?stay отключает переход
+      (() => {
+        if (/[?&]stay/.test(location.search)) return;
+        let want = null;
+        try { want = localStorage.getItem('lang'); } catch {}
+        want ??= /^(ru|be|kk|ky|uk)/i.test(navigator.language || '') ? 'ru' : 'en';
+        if (want !== lang) { window.leaving = true; location.replace(to + location.hash); }
+      })();
+    </script>
+    <script is:inline>
+      // Переход: новая страница раскрывается из звёздочки там, где нажали, а продукт перелетает на своё место
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        // Заставка с именем: один раз за визит. ?hello показывает её снова
+        try {
+          const again = /[?&]hello/.test(location.search);
+          if (!window.leaving && !matchMedia('(prefers-reduced-motion: reduce)').matches && (again || (!location.hash && !sessionStorage.getItem('hello')))) {
+            sessionStorage.setItem('hello', 1);
+            root.classList.add('hello');
+          }
+        } catch {}
+        addEventListener('click', (e) => {
+          const a = e.target.closest?.('a[href]');
+          const r = (a?.parentElement.closest('h2, .next')?.querySelector('.mark') ?? a?.querySelector('.mark') ?? a)?.getBoundingClientRect();
+          try { r ? sessionStorage.setItem('at', [r.x + r.width / 2, r.y + r.height / 2].join()) : 0; } catch {}
+        }, true);
+        const link = (path) => [...document.querySelectorAll('.item .cap a')].find((a) => a.pathname === path)?.closest('.item').querySelector('.obj').firstElementChild;
+        const fly = (obj, done) => {
+          const b = obj?.getBoundingClientRect();
+          if (!b || b.right < 0 || b.left > innerWidth || b.bottom < 0 || b.top > innerHeight) return;
+          obj.style.viewTransitionName = 'product';
+          done.finally(() => (obj.style.viewTransitionName = ''));
+        };
+        addEventListener('pageswap', (e) => e.viewTransition && e.activation?.entry.url && fly(link(new URL(e.activation.entry.url).pathname), e.viewTransition.finished));
+        addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition) return;
+          let at = null;
+          try { at = sessionStorage.getItem('at'); sessionStorage.removeItem('at'); } catch {}
+          const [x, y] = at ? at.split(',') : [innerWidth / 2, innerHeight / 2];
+          root.style.setProperty('--x', x + 'px');
+          root.style.setProperty('--y', y + 'px');
+          const ink = document.querySelector('.ink');
+          if (ink) ink.style.viewTransitionName = 'ink';
+          e.viewTransition.finished.finally(() => ink && (ink.style.viewTransitionName = ''));
+          const from = window.navigation?.activation?.from?.url;
+          if (from) fly(link(new URL(from).pathname), e.viewTransition.finished);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="door" aria-hidden="true"><div class="logo"><Logo name={t.name} />{open && <Status text={t.open} />}</div></div>
+    <script is:inline>
+      // Звёздочка собирается, ник прокручивается в имя, и лого улетает на своё место в шапке. Любое действие сразу открывает сайт
+      (async () => {
+        const root = document.documentElement;
+        if (!root.classList.contains('hello')) return;
+        const door = document.querySelector('.door'), logo = door.firstElementChild;
+        const box = (s, from = logo) => from.querySelector(s).getBoundingClientRect();
+        let skip;
+        const hurry = new Promise((r) => (skip = r));
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const pause = (ms) => Promise.race([wait(ms), hurry]);
+        const acts = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
+        acts.forEach((a) => addEventListener(a, skip, { passive: true }));
+        try {
+          if (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
+          await Promise.race([document.fonts.load('700 1em Geologica', 'rocksta' + logo.textContent), pause(900)]);
+          const place = (s) => (logo.style.translate = `${(innerWidth - box(s).right + box('.mark').left) / 2}px ${(innerHeight - logo.offsetHeight) / 2}px`);
+          place('.nick');
+          logo.offsetWidth;
+          door.classList.add('in');
+          await pause(620);
+          logo.classList.add('open');
+          place('.name');
+          await pause(1300);
+          // Сцены заводятся под заставкой, чтобы сайт открылся уже в движении
+          dispatchEvent(new Event('hello'));
+          await pause(450);
+        } finally {
+          acts.forEach((a) => removeEventListener(a, skip));
+          root.classList.add('landing');
+          root.classList.remove('hello');
+          const to = box('.site-head .mark', document), mark = logo.querySelector('.mark'), k = to.width / mark.clientWidth;
+          logo.classList.remove('open');
+          logo.style.translate = `${to.left}px ${to.top - (logo.offsetHeight - mark.clientHeight) / 2 * k}px`;
+          logo.style.scale = k;
+          await wait(720);
+          root.classList.remove('landing');
+          door.remove();
+        }
+      })();
+    </script>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-head"><div class="wrap">
+      <div class="brand">
+        <a class="logo" href={path(lang)} aria-label={`*rocksta, ${t.name}. ${t.home}`}><Logo name={t.name} /></a>
+        {open && <Status text={t.open} action={t.contact} />}
+      </div>
+      <nav>
+        <a href={path(lang, '#works')}>{t.nav.works}</a>
+        <a href={path(lang, '#resume')}>{t.nav.resume}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <a class="lang" href={path(alt, rest)} hreflang={alt} lang={alt} data-lang={alt}>{t.switch}</a>
+    </div></header>
+    <main id="main"><slot /></main>
+    <footer id="contact" class="contact">
+      <Mark class="contact-mark" />
+      <div class="wrap">
+        <a class="contact-main" href={links.telegram}>{t.contact}</a>
+        <p class="foot"><Mark />{t.contactNote}</p>
+        <ul>
+          <li><a href={links.telegram}>Telegram</a></li>
+          <li><a href={links.linkedin}>LinkedIn</a></li>
+          <li><a href={links.github}>GitHub</a></li>
+          <li><a href={links.instagram}>Instagram</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      document.querySelector<HTMLAnchorElement>('[data-lang]')?.addEventListener('click', (e) => {
+        try { localStorage.setItem('lang', (e.currentTarget as HTMLElement).dataset.lang!); } catch {}
+      });
+    </script>
+    <div class="ink" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+// Все страницы на одном листе 13×9, в самом центре шаблон. Сначала шаблон крупно, в нём сменяются выставки,
+// потом камера отъезжает и вокруг видны остальные. Каждая клетка ведёт на свою страницу.
+// Лист, список и снимки для смены собраны из живых страниц, порядок в списке тот же, что на листе
+import { Image } from 'astro:assets';
+import type { Lang } from '../i18n';
+import { nb } from '../i18n';
+import sheet from '../assets/landings/all.webp';
+import small from '../assets/landings/all-small.webp';
+import pages from '../assets/landings/all.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const shots = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/landings/flip/*.webp', { eager: true })).map((m) => m.default);
+// Когда появляется каждый следующий снимок, в мс. Смена ускоряется и заканчивается снова на шаблоне
+const at = [0, 800, 1080, 1310, 1500, 1660, 1800, 1920, 2030, 2140, 2250, 2360];
+---
+<section class="hundred" style={`--sheet:url(${sheet.src});--small:url(${small.src})`}>
+  <div class="view-of">
+    <nav class="field" aria-label={ru ? 'Все страницы' : 'All the pages'}>
+      {pages.map(([name, url], i) => <a href={`https://expo.mir-ex.ru/${url}`} aria-label={name} style={`--x:${i % 13};--y:${Math.floor(i / 13)}`}></a>)}
+    </nav>
+    <div class="closeup" aria-hidden="true">
+      {[...shots, shots[0]].map((src, i) => <Image src={src} alt="" style={`--at:${at[i]}ms`} widths={[720, 1440]} sizes="(min-width: 760px) 58vw, 84vw" loading="lazy" />)}
+    </div>
+  </div>
+  <p>{nb(ru ? 'В центре шаблон, вокруг готовые страницы. Любую можно открыть.' : 'The template is in the middle, the finished pages are around it. You can open any of them.')}</p>
+</section>
+
+<script>
+  const wall = document.querySelector<HTMLElement>('.hundred')!, links = [...wall.querySelectorAll('a')], field = wall.querySelector<HTMLElement>('.field')!;
+  // Большой лист грузится, только когда до него недалеко
+  new IntersectionObserver(([x], me) => { if (x.isIntersecting) { wall.classList.add('sheet-ready'); me.disconnect(); } }, { rootMargin: '150% 0px' }).observe(wall);
+  new IntersectionObserver(([x], me) => {
+    if (!x.isIntersecting) return;
+    me.disconnect();
+    const ready = [...wall.querySelectorAll('img')].map((i) => i.decode().catch(() => {}));
+    Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 2500))]).then(() => wall.classList.add('sheet-play'));
+  }, { threshold: .55 }).observe(wall.querySelector('.view-of')!);
+  // С клавиатуры сюда попадают одним нажатием Tab, дальше стрелками. На телефоне лист повёрнут, строки становятся столбцами
+  links.forEach((a, i) => { a.tabIndex = i ? -1 : 0; });
+  field.addEventListener('keydown', (e) => {
+    const i = links.indexOf(e.target as HTMLAnchorElement), wide = getComputedStyle(field).gridTemplateColumns.split(' ').length === 13;
+    const step = ({ ArrowRight: wide ? 1 : 13, ArrowLeft: wide ? -1 : -13, ArrowDown: wide ? 13 : 1, ArrowUp: wide ? -13 : -1 } as Record<string, number>)[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const to = links[i + step];
+    if (!to) return;
+    links[i].tabIndex = -1;
+    to.tabIndex = 0;
+    to.focus();
+  });
+</script>

@@ -1,0 +1,8 @@
+---
+// Лого: ник прокручивается в имя. Наведение и заставка на входе включают одно и то же
+import Mark from './Mark.astro';
+interface Props { name: string }
+const { name } = Astro.props;
+const roll = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
+---
+<Mark /><span class="roll"><span class="nick">{roll('rocksta').map((c, i) => <i style={`--i:${i}`}>{c}</i>)}</span><span class="name">{roll(name).map((c, i) => <i style={`--i:${i}`}>{c}</i>)}</span></span>

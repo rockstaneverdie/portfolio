@@ -1,0 +1,14 @@
+---
+// Кадр с интерфейсом: на телефоне вместо широкого снимка стоит свой, снятый на узком экране, чтобы текст читался
+import { getImage } from 'astro:assets';
+interface Props { wide: ImageMetadata; tall: ImageMetadata; alt: string; sizes?: string; class?: string }
+const { wide, tall, alt, sizes = '92vw', class: cls } = Astro.props;
+const [w, n] = await Promise.all([
+  getImage({ src: wide, widths: [720, 1280, wide.width].filter((x, i, a) => x <= wide.width && a.indexOf(x) === i), quality: 86 }),
+  getImage({ src: tall, widths: [520, tall.width], quality: 86 }),
+]);
+---
+<picture>
+  <source media="(max-width: 760px)" srcset={n.srcSet.attribute} sizes="92vw" width={tall.width} height={tall.height} />
+  <img class={cls} src={w.src} srcset={w.srcSet.attribute} sizes={sizes} width={wide.width} height={wide.height} alt={alt} loading="lazy" decoding="async" />
+</picture>

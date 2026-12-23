@@ -1,0 +1,10 @@
+---
+// Одно решение: картинка, что сделано и почему. side ставит текст рядом с картинкой
+import { nb } from '../i18n';
+interface Props { move: { title: string; text: string }; side?: boolean; class?: string }
+const { move, side, class: cls } = Astro.props;
+---
+<section class:list={['move', { side }, cls]}>
+  <div class="view"><slot /></div>
+  <div class="row"><h3>{nb(move.title)}</h3><p>{nb(move.text)}</p></div>
+</section>

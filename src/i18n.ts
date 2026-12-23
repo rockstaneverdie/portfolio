@@ -1,0 +1,83 @@
+export type Lang = 'ru' | 'en';
+
+// Поменяй на false, когда предложения не нужны: строка исчезнет с сайта
+export const open = true;
+
+export const links = {
+  telegram: 'https://t.me/stillrocksta',
+  linkedin: 'https://www.linkedin.com/in/vladimir-vizhunov-5964213b5/',
+  github: 'https://github.com/rockstaneverdie',
+  instagram: 'https://instagram.com/stillrocksta',
+};
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const path = (lang: Lang, rest = '') => `${base}/${lang === 'ru' ? 'ru/' : ''}${rest}`;
+export const other = (lang: Lang): Lang => (lang === 'ru' ? 'en' : 'ru');
+
+// Ширина предмета в долях его высоты, см. Show.astro
+export const ratio: Record<string, number> = {
+  whatchasay: 1.76, 'design-hub': 1.86, landings: 1.772, flythrough: 1.7, miron: 1.9, social: 1.02, koko: 0.53,
+};
+
+export const ui = {
+  ru: {
+    title: 'владимир вижунов, дизайнер, который сам пишет код',
+    description: 'Портфолио и резюме Владимира Вижунова: сайты, сервисы, расширение для браузера, приложение, персонажи и соцсети.',
+    home: 'На главную',
+    switch: 'English',
+    skip: 'К содержанию',
+    nav: { works: 'Работы', resume: 'Резюме', contact: 'Написать' },
+    hero: 'Дизайнер',
+    heroNote: 'и сам пишет код',
+    star: 'Рассыпать и собрать звёздочку',
+    name: 'Владимир Вижунов',
+    open: 'открыт к работе',
+    resume: 'Резюме',
+    rows: [
+      ['Ищу', 'работу дизайнера с сильной технической базой, формат любой'],
+      ['Опыт', 'МИРЭКС, дизайнер-программист, с апреля 2026'],
+      ['Учёба', 'колледж CATEC, разработчик ПО'],
+      ['Языки', 'русский, английский B1'],
+      ['Дизайн', 'интерфейсы, лендинги, персонажи, иногда соцсети. Figma'],
+      ['Код', 'TypeScript, Next.js, Svelte, Swift, Supabase, Tilda'],
+    ],
+    now: 'Сейчас',
+    time: 'в Алматы',
+    release: (v: string, d: string) => `WhatchaSay ${v}, ${d}`,
+    contact: 'Напишите мне',
+    contactNote: 'в Telegram отвечаю быстрее всего',
+  },
+  en: {
+    title: 'vladimir vizhunov, a designer who writes the code',
+    description: 'Portfolio and résumé of Vladimir Vizhunov: websites, tools, a browser extension, an app, characters and social media.',
+    home: 'Home',
+    switch: 'Русский',
+    skip: 'Skip to content',
+    nav: { works: 'Work', resume: 'Résumé', contact: 'Contact' },
+    hero: 'Designer',
+    heroNote: 'who writes the code',
+    star: 'Scatter and rebuild the asterisk',
+    name: 'Vladimir Vizhunov',
+    open: 'open to work',
+    resume: 'Résumé',
+    rows: [
+      ['Looking for', 'a design role that needs strong technical skills, any format'],
+      ['Experience', 'MIREX, designer and developer, since April 2026'],
+      ['Education', 'CATEC college, software development'],
+      ['Languages', 'Russian, English B1'],
+      ['Design', 'interfaces, landing pages, characters, sometimes social media. Figma'],
+      ['Code', 'TypeScript, Next.js, Svelte, Swift, Supabase, Tilda'],
+    ],
+    now: 'Right now',
+    time: 'in Almaty',
+    release: (v: string, d: string) => `WhatchaSay ${v}, ${d}`,
+    contact: 'Write to me',
+    contactNote: 'Telegram gets the fastest reply',
+  },
+} as const;
+
+// Предлоги и союзы не остаются в конце строки
+export const nb = (s: string) => s.replace(/(?<=^|[\s«(])([а-яёА-ЯЁ]{1,2}) /g, '$1\u00a0');
+
+export const date = (iso: string, lang: Lang) =>
+  new Date(iso).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Almaty' }).replaceAll(' ', '\u00a0');

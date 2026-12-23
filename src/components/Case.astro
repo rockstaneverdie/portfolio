@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Title from './Title.astro';
+import DesignHub from './cases/DesignHub.astro';
+import Flythrough from './cases/Flythrough.astro';
+import Landings from './cases/Landings.astro';
+import Miron from './cases/Miron.astro';
+import Whatchasay from './cases/Whatchasay.astro';
+import { path, type Lang } from '../i18n';
+
+interface Props { work: CollectionEntry<'work'>; lang: Lang }
+const { work, lang } = Astro.props;
+const d = work.data;
+const slug = work.id.split('/')[0];
+const all = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`) && w.data.page)).sort((a, b) => a.data.order - b.data.order);
+const Told = ({ whatchasay: Whatchasay, 'design-hub': DesignHub, flythrough: Flythrough, landings: Landings, miron: Miron } as Record<string, typeof DesignHub>)[slug];
+const next = all[(all.findIndex((w) => w.id === work.id) + 1) % all.length];
+---
+<Base lang={lang} title={d.title} description={`${d.what}.`} rest={`work/${slug}/`}>
+  <article class="wrap case">
+    <Told data={d} lang={lang} />
+    <p class="next"><Title text={next.data.title} href={path(lang, `work/${next.id.split('/')[0]}/`)} /></p>
+  </article>
+</Base>

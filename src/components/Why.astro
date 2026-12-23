@@ -1,0 +1,11 @@
+---
+// Проблема, которую решает работа. Верх этого блока виден под сценой, поэтому начинается с заголовка
+import { nb, type Lang } from '../i18n';
+interface Props { lang: Lang; text: string }
+const { lang, text } = Astro.props;
+---
+<section class="why row">
+  <h2>{lang === 'ru' ? 'Проблема' : 'The problem'}</h2>
+  <p>{nb(text)}</p>
+</section>
+<h2 class="did">{nb(lang === 'ru' ? 'Что я сделал и почему' : 'What I did and why')}</h2>

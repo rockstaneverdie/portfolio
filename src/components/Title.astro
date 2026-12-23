@@ -1,0 +1,11 @@
+---
+// Название со звёздочкой. Последнее слово и звёздочка не разрываются переносом
+import Mark from './Mark.astro';
+interface Props { text: string; href?: string }
+const { text, href } = Astro.props;
+const words = text.split(' ');
+const last = words.pop();
+const start = words.length ? words.join(' ') + ' ' : '';
+const Tag = href ? 'a' : 'span';
+---
+<Tag href={href}>{start}<span class="keep">{last}</span></Tag><span class="keep">&#8288;<Mark /></span>

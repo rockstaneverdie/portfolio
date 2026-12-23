@@ -1,0 +1,10 @@
+---
+// Знак *rocksta. Три осколка отдельно: они сходятся, разлетаются под курсором и раскрывают страницы
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['mark', cls]} viewBox="397 436 1166 1063" fill="currentColor" aria-hidden="true">
+  <path class="m1" d="M848 436h222v349L920 928q-36 35-85 35H535L409 892l126-205 313 170z" />
+  <path class="m2" d="M1070 785l213-212h280l-397 395q-6 2-14 2a82 82 0 0 1-82-82z" />
+  <path class="m3" d="M746 1004h96a94 94 0 0 1 94 94v70l124-124q40-40 95-40h363l-125 266-299-140v369H870v-311l-170 176H397z" />
+</svg>
