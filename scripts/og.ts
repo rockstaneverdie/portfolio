@@ -8,7 +8,7 @@ for (const lang of ['en', 'ru']) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await page.goto(`http://localhost:4321/portfolio/${lang === 'ru' ? 'ru/' : ''}?stay`, { waitUntil: 'networkidle2' });
+  await page.goto(`http://localhost:4321/${lang === 'ru' ? 'ru/' : ''}?stay`, { waitUntil: 'networkidle2' });
   await page.addStyleTag({ content: `.site-head :is(nav, .lang), .item:not(.intro), .resume, #resume, footer { display: none !important }
     .item.intro { position: fixed !important; left: 60px; bottom: 64px; margin: 0 !important; padding: 0 !important }
     .intro h1 { font-size: 200px !important; margin-left: -10px !important }
