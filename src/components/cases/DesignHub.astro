@@ -1,0 +1,121 @@
+---
+// Design Hub: вопросы и файлы вокруг монитора исчезают, на их месте открывается хаб. Поиск приближается,
+// в нём набирают «лого», находится список, и логотип вылетает из кнопки «Скачать».
+// Дальше решения: две версии рядом, названия разделов, иконки, которые перекрашиваются разом, и форматы
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Tale from '../Tale.astro';
+import Why from '../Why.astro';
+import Move from '../Move.astro';
+import End from '../End.astro';
+import { type Lang } from '../../i18n';
+import home from '../../assets/design-hub/search.webp';
+import found from '../../assets/design-hub/found.webp';
+import phone from '../../assets/design-hub/phone.webp';
+import wordsOld from '../../assets/design-hub/words-old.webp';
+import wordsNew from '../../assets/design-hub/words-new.webp';
+import formats from '../../assets/design-hub/formats.webp';
+import qr from '../../assets/design-hub/pop/qr.webp';
+import logo from '../../assets/design-hub/pop/logo.svg?url';
+import icons from '../../assets/design-hub/icons.json';
+
+interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
+const { data: d, lang } = Astro.props;
+const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+// Кто что пишет и какие файлы лежат: место на широком экране, место на узком, поворот. Всё от середины монитора в долях его высоты
+type Bit = { say?: string; me?: boolean; file?: string; folder?: boolean; look?: string; at: [number, number, number, number, number] };
+const bits: Bit[] = [
+  { say: t('где последний логотип?', 'where’s the latest logo?'), at: [-.7, .26, -.26, -.17, -3] },
+  { file: 'logo_final.png', look: 'gray', at: [-.3, .36, -.4, .34, -5] },
+  { say: t('вроде этот', 'this one, I think'), me: true, at: [.69, .2, .32, .05, 2] },
+  { file: 'logo_final_2.png', look: 'wide', at: [.04, .62, 0, .54, 4] },
+  { file: t('Новая папка (7)', 'New folder (7)'), folder: true, at: [.34, .34, .38, .32, 6] },
+  { say: t('он точно новый?', 'is it really the new one?'), at: [-.71, .54, -.28, 1.02, 3] },
+  { file: t('лого НОВЫЙ.png', 'logo NEW.png'), look: 'tall', at: [-.36, .73, -.36, .74, 5] },
+  { file: t('шаблон (3).pptx', 'template (3).pptx'), look: 'text', at: [.38, .72, .38, .74, -6] },
+  { say: t('а в векторе есть?', 'got it in vector?'), at: [.7, .56, .28, 1.14, -3] },
+  { say: t('спрошу у дизайнера', 'let me ask the designer'), me: true, at: [.66, .93, -.18, 1.29, 2] },
+];
+const looks = [
+  ['grey', t('серые', 'grey')], ['mint', t('зелёные на светлом', 'green on mint')],
+  ['green', t('белые на зелёном', 'white on green')], ['round', t('белые в круге', 'white in a circle')],
+];
+const icon = (s: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
+// Как разделы назывались в первой версии и как называются сейчас
+const names = [[t('ассеты', 'assets'), t('логотипы и элементы', 'logos and elements')], [t('шаблоны', 'templates'), t('материалы', 'materials')], [t('гайдлайн', 'guidelines'), t('брендбук', 'brand book')]];
+---
+<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="design-hub" ratio={1.86}>
+  <div class="monitor" slot="was" role="img" aria-label={t('Монитор, вокруг которого копятся файлы logo_final и вопросы, где последний логотип', 'A monitor surrounded by logo_final files and messages asking for the latest logo')}>
+    <div class="screen"></div>
+    <div class="stand"></div>
+    {bits.map(({ say, me, file, folder, look, at: [x, y, mx, my, a] }, i) => (
+      <div class="bit k" style={`--n:into;--a:${10 + i * 1.7};--b:${24 + i * 1.7};--i:${i};--dx:${x};--dy:${y};--mx:${mx};--my:${my};--t:${a}deg`}>
+        {say ? <p class:list={['say', { me }]}>{say}</p> : (
+          <div class="file">
+            <div class:list={['page', look, { folder }]}>{look && look !== 'text' && <img src={logo} width="323" height="56" alt="" />}</div>
+            <p>{file}</p>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+  <div class="monitor" slot="now">
+    <div class="screen k" style="--n:come-in;--a:40;--b:46">
+      <div class="zoom k" style="--n:zoom;--a:48;--b:82">
+      <Image src={home} alt="" widths={[640, 1080, 2000]} sizes="(min-width: 1000px) 1400px, 200vw" loading="eager" quality={86} />
+      <Image class="k" style="--n:found;--a:57;--b:70" src={found} alt={t('Поиск Design Hub по слову «лого» показывает логотипы, которые можно скачать', 'Design Hub search for “logo” lists the logos ready to download')} widths={[640, 1080, 2000]} sizes="(min-width: 1000px) 1400px, 200vw" loading="eager" quality={86} />
+        <span class="typed k" style="--n:typed;--a:58;--b:64;--e:steps(4)"></span>
+      </div>
+    </div>
+    <div class="stand"></div>
+    <div class="won k" style="--n:won;--a:82;--b:94"><img src={logo} width="323" height="56" alt={t('Логотип МИРЭКС', 'MIREX logo')} /></div>
+  </div>
+</Tale>
+
+<Why lang={lang} text={d.problem} />
+
+<Move move={d.moves[0]}>
+  <div class="pair">
+    <Image src={wordsOld} alt={t('Первая версия: «Всё необходимое дизайнеру МИРЭКС в одном месте»', 'First version: “Everything a MIREX designer needs, in one place”')} widths={[640, 1200]} sizes="(min-width: 760px) 48vw, 92vw" quality={88} loading="lazy" />
+    <Image src={wordsNew} alt={t('Новая версия: «Что вам нужно?»', 'New version: “What do you need?”')} widths={[640, 1440]} sizes="(min-width: 760px) 48vw, 92vw" quality={88} loading="lazy" />
+  </div>
+</Move>
+
+<Move move={d.moves[1]} class="plain">
+  <dl class="names">
+    {names.map(([was, now]) => <div><dt><s>{was}</s></dt><dd>{now}</dd></div>)}
+  </dl>
+</Move>
+
+<Move move={d.moves[2]} class="paint">
+  <div class="set" aria-hidden="true">{icons.map(([, s], i) => <span style={`--i:${(i % 8) + Math.floor(i / 8)};--m:${(i % 4) + Math.floor(i / 4)}`} set:html={icon(s)} />)}</div>
+  <fieldset>
+    <legend class="sr">{t('Цвет иконок', 'Icon colour')}</legend>
+    {looks.map(([id, name]) => <label><input type="radio" name="look" value={id} checked={id === 'green'} /><span class={id} set:html={icon(icons[0][1])} /><span class="sr">{name}</span></label>)}
+  </fieldset>
+</Move>
+
+<Move move={d.moves[3]}>
+  <Image class="shot-wide" src={formats} alt={t('Под каждым логотипом кнопки: скопировать картинку или SVG, скачать PNG, SVG или PDF', 'Buttons under every logo: copy a picture or SVG, download PNG, SVG or PDF')} widths={[720, 1500]} sizes="92vw" quality={90} loading="lazy" />
+</Move>
+
+<End data={d}>
+  <Image slot="sum" class="qr" src={qr} alt={t('QR-код, ведёт на design.mirex.site', 'QR code to design.mirex.site')} widths={[240, 480]} sizes="200px" loading="lazy" />
+  <div class="phone"><div class="glass"><Image src={phone} alt={t('Design Hub на телефоне', 'Design Hub on a phone')} widths={[450, 900]} sizes="(min-width: 760px) 400px, 72vw" quality={86} loading="lazy" /></div></div>
+</End>
+
+<script>
+  // Иконки сначала светлые, а когда становятся видны, сами перекрашиваются в фирменные. Дальше цвет выбирает человек
+  const paint = document.querySelector<HTMLElement>('.paint');
+  if (paint && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pick = (v: string) => { paint.querySelector<HTMLInputElement>(`[value=${v}]`)!.checked = true; };
+    let mine = false;
+    pick('mint');
+    paint.addEventListener('change', () => { mine = true; });
+    new IntersectionObserver(([x], me) => {
+      if (!x.isIntersecting) return;
+      me.disconnect();
+      setTimeout(() => mine || pick('green'), 450);
+    }, { threshold: .7 }).observe(paint.querySelector('.set')!);
+  }
+</script>

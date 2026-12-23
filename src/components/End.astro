@@ -1,0 +1,18 @@
+---
+// Итог: что изменилось, роль и ссылки. В слот можно поставить картинку
+import type { CollectionEntry } from 'astro:content';
+import { nb } from '../i18n';
+interface Props { data: CollectionEntry<'work'>['data']; class?: string }
+const { data: d, class: cls } = Astro.props;
+---
+<section class:list={['end', cls, { solo: !Astro.slots.has('default') }]}>
+  <div class="sum">
+    <h2 class="result">{nb(d.result)}</h2>
+    <p>{nb(d.after)}</p>
+    <p class="role">{nb(d.role)}</p>
+    {d.links.length > 0 && <p class="go-to">{d.links.map(([k, v]) => <a href={v}>{k}</a>)}</p>}
+    <slot name="sum" />
+  </div>
+  <slot />
+</section>
+{d.credit && <p class="credit">{nb(d.credit)}</p>}

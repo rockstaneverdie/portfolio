@@ -1,0 +1,71 @@
+---
+// Облёты: клиент получает скриншоты и просит ещё. Потом те же два кадра стоят в форме, кнопка нажата, и из неё вырастает видео
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Tale from '../Tale.astro';
+import Why from '../Why.astro';
+import Move from '../Move.astro';
+import End from '../End.astro';
+import Shot from '../Shot.astro';
+import type { Lang } from '../../i18n';
+import app from '../../assets/flythrough/app.webp';
+import frame1 from '../../assets/flythrough/frame-1.webp';
+import frame2 from '../../assets/flythrough/frame-2.webp';
+import fly from '../../assets/flythrough/fly.mp4?url';
+import formOld from '../../assets/flythrough/form-old.webp';
+import formNew from '../../assets/flythrough/form-new.webp';
+import formOldTall from '../../assets/flythrough/m-form-old.webp';
+import formNewTall from '../../assets/flythrough/m-form-new.webp';
+import waitTall from '../../assets/flythrough/m-wait.webp';
+import wait from '../../assets/flythrough/wait.webp';
+import login from '../../assets/flythrough/login.webp';
+
+interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
+const { data: d, lang } = Astro.props;
+const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+const half = { widths: [640, 1200], sizes: '(min-width: 760px) 48vw, 92vw', quality: 90, loading: 'lazy' as const };
+---
+<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="flythrough" ratio={1.7}>
+  <div class="talk" slot="was" role="img" aria-label={t('Переписка: дизайнер отправил два скриншота стенда, клиент просит ещё ракурсы', 'A chat: the designer sent two screenshots of the stand, the client asks for more angles')}>
+    <div class="snaps k" style="--n:leave;--a:38;--b:44">
+      <Image class="k flies" style="--n:pop-in;--a:2;--b:7" src={frame1} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 600px, 46vw" loading="eager" />
+      <Image class="k" style="--n:pop-in;--a:6;--b:11" src={frame2} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 600px, 46vw" loading="eager" />
+    </div>
+    <div class="asks k" style="--n:leave;--a:38;--b:44">
+      <p class="say k" style="--n:pop-in;--a:14;--b:18">{t('а как он сбоку?', 'what about the side?')}</p>
+      <p class="say k" style="--n:pop-in;--a:19;--b:23">{t('есть ещё ракурсы?', 'got more angles?')}</p>
+      <p class="say me k" style="--n:pop-in;--a:27;--b:31">{t('сейчас запишу экран', 'let me record my screen')}</p>
+    </div>
+  </div>
+  <div class="fly told" data-step="show" slot="now">
+    <div class="app k" style="--n:settle;--a:62;--b:72;--e:cubic-bezier(.3,.9,.3,1)"><div class="k" style="--n:come-in;--a:40;--b:46">
+      <Image src={app} alt={t('Сервис облётов: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The fly-through service: first frame, last frame and one button')} widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" loading="eager" quality={86} />
+      <svg class="cursor k" style="--n:reach;--a:47;--b:59;--e:cubic-bezier(.5,0,.2,1)" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
+    </div></div>
+    <div class="flight k" style="--n:launch;--a:62;--b:72;--e:cubic-bezier(.2,1.15,.35,1)">
+      <Image src={frame2} alt={t('Камера летит вдоль стенда с бордовой звёздочкой', 'The camera flies along a stand with a burgundy asterisk')} widths={[640, 1200]} sizes="(min-width: 1000px) 720px, 80vw" loading="eager" />
+      <video src={fly} poster={frame1.src} width="1200" height="800" muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+  </div>
+</Tale>
+
+<Why lang={lang} text={d.problem} />
+
+<Move move={d.moves[0]}>
+  <div class="pair forms">
+    <Shot wide={formOld} tall={formOldTall} alt={t('Старая форма: «Перетащите изображение» в обоих полях', 'Old form: both fields say “Drag an image here”')} sizes="48vw" />
+    <Shot wide={formNew} tall={formNewTall} alt={t('Новая форма: «Откуда стартует камера» и «Где камера остановится»', 'New form: “Where the camera starts” and “Where it stops”')} sizes="48vw" />
+  </div>
+</Move>
+
+<Move move={d.moves[1]}>
+  <Shot class="shot-wide" wide={wait} tall={waitTall} alt={t('Строка под полями: можно уйти со вкладки, по готовности прозвучит сигнал', 'A line under the fields: you can leave the tab, a sound will play when it’s ready')} />
+</Move>
+
+<Move move={d.moves[2]} side>
+  <Image class="shot-wide" src={login} alt={t('Вход в сервис с Мирончиком', 'The sign-in screen with Mironchik')} {...half} />
+</Move>
+
+<End data={d} class="big">
+  <video class="once" src={fly} poster={frame1.src} width="1200" height="800" muted playsinline controls preload="metadata" aria-label={t('Готовый облёт стенда', 'A finished fly-through')}></video>
+</End>

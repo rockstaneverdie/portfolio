@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Case from '../../components/Case.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('work', (w) => w.id.endsWith('/en') && w.data.page);
+  return works.map((work) => ({ params: { slug: work.id.split('/')[0] }, props: { work } }));
+}
+const { work } = Astro.props;
+---
+<Case work={work} lang="en" />

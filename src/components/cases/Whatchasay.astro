@@ -1,0 +1,85 @@
+---
+// WhatchaSay: телефон фотографирует субтитры и спрашивает у бота. Потом он уезжает, и слово объясняет сама карточка.
+// Кадры сняты с настоящего расширения поверх настоящих фильмов и ролика
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Tale from '../Tale.astro';
+import Why from '../Why.astro';
+import Move from '../Move.astro';
+import End from '../End.astro';
+import Shot from '../Shot.astro';
+import type { Lang } from '../../i18n';
+import still from '../../assets/whatchasay/film/poster.webp';
+import line from '../../assets/whatchasay/film/s-bisc.webp';
+
+interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
+const { data: d, lang } = Astro.props;
+const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+const pics = import.meta.glob<{ default: ImageMetadata }>(['../../assets/whatchasay/{real,repeat,m}-*.webp', '../../assets/whatchasay/film/c-bisc-*.webp'], { eager: true });
+const pic = (n: string) => pics[`../../assets/whatchasay/${n}-${lang}.webp`].default;
+const film = { widths: [640, 1080, 1920], sizes: '(min-width: 1000px) 1000px, 92vw', quality: 86, loading: 'eager' as const };
+// Лица маскота перерисованы из расширения: брови и глаза линиями со скруглёнными концами, глаза-точки это линии нулевой длины
+const faces: [string, string, string][] = [
+  [t('думает', 'thinks'), 'M28 45 52 47M74 46 98 41', 'M37 75h.01M83 75h.01'],
+  [t('понял', 'gets it'), 'M27 41 52 37M86 30V58', 'M40 78h.01M86 79h.01'],
+  [t('рад', 'happy'), 'M28 46Q40 39 52 44M74 44Q86 39 98 46M31 83Q40 68 49 83M77 83Q86 68 95 83', ''],
+  [t('не подглядывает', 'isn’t peeking'), 'M34 43 56 39M80 39 102 43M38 78Q46 83 54 78M84 78Q92 83 100 78', ''],
+];
+---
+<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="whatchasay" ratio={1.76}>
+  <div class="laptop" slot="was" role="img" aria-label={t('Фильм стоит на паузе, рядом телефон: фото субтитров отправлено чат-боту', 'The film is paused, and next to it a phone: a photo of the subtitles is sent to a chatbot')}>
+    <div class="screen film">
+      <Image src={still} alt="" {...film} />
+      <Image class="line on" src={line} alt="" {...film} />
+    </div>
+    <div class="deck"></div>
+    <div class="cell k" style="--n:drop-out;--a:38;--b:46;--e:cubic-bezier(.6,0,.9,.6)">
+      <div class="body k" style="--n:lift;--a:4;--b:14;--e:cubic-bezier(.2,.9,.3,1)">
+        <div class="snap k" style="--n:pop-in;--a:14;--b:18"><Image src={still} alt="" widths={[400]} loading="eager" /><b>Aah, biscuits.</b></div>
+        <p class="say me k" style="--n:pop-in;--a:20;--b:24">{t('что это значит?', 'what does this mean?')}</p>
+        <p class="say k" style="--n:pop-in;--a:30;--b:34">{t('«ах, печенье». пришлите больше контекста', '“oh, cookies”. can you send more context?')}</p>
+      </div>
+    </div>
+  </div>
+  <div class="laptop" slot="now">
+    <div class="screen film k" style="--n:come-in;--a:40;--b:46">
+      <div class="near k" style="--n:near;--a:74;--b:84;--e:cubic-bezier(.5,0,.15,1)">
+        <Image src={still} alt="" {...film} />
+        <Image class="line on k" style="--n:go-out;--a:64;--b:65" src={line} alt="" {...film} />
+        <Image class="line on k" style="--n:come-in;--a:64;--b:67" src={pic('film/c-bisc')} alt={t('Карточка под словом biscuits: «Вот блин!»', 'A card under the word “biscuits”: “Oh, darn!”')} {...film} />
+        <svg class="cursor k" style="--n:reach;--a:48;--b:62;--e:cubic-bezier(.5,0,.2,1)" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
+      </div>
+    </div>
+    <div class="deck"></div>
+  </div>
+</Tale>
+
+<Why lang={lang} text={d.problem} />
+
+<Move move={d.moves[0]}>
+  <Shot class="shot-wide" wide={pic('real-shrek')} tall={pic('m-shrek')} alt={t('«Шрек»: на фразе Do you know the muffin man? карточка объясняет, что это герой детской песенки', 'Shrek: on “Do you know the muffin man?” a card explains he is from a nursery rhyme')} />
+</Move>
+
+<Move move={d.moves[1]} side>
+  <Shot class="shot-wide" wide={pic('real-bttf')} tall={pic('m-bttf')} alt={t('«Назад в будущее»: карточка объясняет игру слов tab, счёт и газировка Tab', 'Back to the Future: a card explains the wordplay on tab, the bill, and Tab, the soda')} sizes="(min-width: 760px) 58vw, 92vw" />
+</Move>
+
+<Move move={d.moves[2]}>
+  <div class="pair">
+    <Shot wide={pic('real-beast')} tall={pic('m-beast')} alt={t('Ролик MrBeast: chicken out значит «струсить»', 'A MrBeast video: “chicken out” means to quit because you are scared')} sizes="(min-width: 760px) 48vw, 92vw" />
+    <Shot wide={pic('repeat')} tall={pic('m-repeat')} alt={t('Та же фраза на экране повторения, с репликой и моментом видео', 'The same phrase on the review screen, with its line and moment')} sizes="(min-width: 760px) 48vw, 92vw" />
+  </div>
+</Move>
+
+<Move move={d.moves[3]} class="plain">
+  <div class="faces">
+    {faces.map(([name, lines, dots]) => (
+      <figure>
+        <svg viewBox="12 14 104 84" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d={lines} stroke-width="8" />{dots && <path d={dots} stroke-width="16" />}</svg>
+        <figcaption>{name}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Move>
+
+<End data={d} />

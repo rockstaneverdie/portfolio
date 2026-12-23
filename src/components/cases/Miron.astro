@@ -1,0 +1,72 @@
+---
+// Мирончик: пять бобров, и все разные (это иллюстрация, ранние картинки искажены нарочно). Потом один эталон и стикеры вокруг него
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Tale from '../Tale.astro';
+import Why from '../Why.astro';
+import Move from '../Move.astro';
+import End from '../End.astro';
+import Shot from '../Shot.astro';
+import type { Lang } from '../../i18n';
+import figA from '../../assets/miron/figure-a.webp';
+import figB from '../../assets/miron/figure-b.webp';
+import figC from '../../assets/miron/figure-c.webp';
+import etalon from '../../assets/miron/etalon.webp';
+import serviceTall from '../../assets/miron/m-service.webp';
+import service from '../../assets/miron/service.webp';
+
+interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
+const { data: d, lang } = Astro.props;
+const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/miron/pack/*.webp', { eager: true });
+const pic = (n: string) => files[`../../assets/miron/pack/${n}.webp`].default;
+const small = { widths: [256, 384, 512], sizes: '(min-width: 1000px) 320px, 34vw', loading: 'eager' as const };
+// Место от середины и сверху, высота (всё в долях высоты сцены), искажение и цвет
+const crowd: [ImageMetadata, number, number, number, string, string][] = [
+  [figA, -.7, .52, .8, '1.18, .86', 'hue-rotate(-22deg) saturate(1.5)'],
+  [figB, -.34, .5, .86, '.8, 1.04', 'hue-rotate(70deg) saturate(.7)'],
+  [figA, .02, .52, .78, '1, 1', 'grayscale(.75) brightness(1.12)'],
+  [figB, .38, .5, .88, '1.12, .94', 'hue-rotate(150deg) saturate(1.3)'],
+  [figC, .72, .53, .72, '.86, 1.08', 'sepia(.7) saturate(1.8)'],
+];
+const around: [string, number, number, number, number][] = [
+  ['01-privet', -.74, .22, .4, -8], ['05-rabotayu', -.48, .5, .4, 6], ['08-soglasovano', -.76, .78, .42, -5], ['11-kofe', -.42, .84, .34, 8],
+  ['30-ideya', .46, .2, .38, 6], ['02-ok', .76, .3, .4, 8], ['15-rzhu', .5, .56, .38, -7], ['04-sdelano', .76, .78, .42, 6],
+];
+const work = ['06-deadline', '09-pravki', '08-soglasovano', '12-obed', '10-dumayu', '14-splyu'];
+---
+<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="miron" ratio={1.9}>
+  <div class="troupe" slot="was" role="img" aria-label={t('Пять бобров в каске, и все разные', 'Five beavers in hard hats, all different')}>
+    {crowd.map(([src, x, y, h, skew, tint], i) => (
+      <div class:list={['one-of k', { flies: i === 2 }]} style={`--x:${x};--y:${y};--h1:${h};--n:drop-out;--a:${36 + i};--b:${44 + i};--e:ease-in`}>
+        <Image class="k" style={`--n:pop-in;--a:${2 + i * 5};--b:${7 + i * 5};transform:scale(${skew});filter:${tint}`} src={src} alt="" widths={[400]} loading="eager" />
+      </div>
+    ))}
+  </div>
+  <div class="troupe" slot="now" role="img" aria-label={t('Один Мирончик в центре, вокруг стикеры с ним же', 'One Mironchik in the centre, stickers of him all around')}>
+    <div class="one-of" style="--x:0;--y:.52;--h1:.96"><Image class="k" style="--n:pop-in;--a:46;--b:54" src={figC} alt="" widths={[400]} loading="eager" /></div>
+    {around.map(([n, x, y, s, r], i) => <Image class="sticker k" style={`--x:${x};--y:${y};--s:${s};--a1:${r}deg;--n:burst;--a:${56 + i * 3};--b:${65 + i * 3};--e:cubic-bezier(.2,1.2,.35,1)`} src={pic(n)} alt="" {...small} />)}
+  </div>
+</Tale>
+
+<Why lang={lang} text={d.problem} />
+
+<Move move={d.moves[0]}>
+  <Image class="on-white" src={etalon} alt={t('Эталон: четыре ракурса, шесть эмоций и палитра', 'Character sheet: four angles, six emotions and a palette')} widths={[768, 1536]} sizes="(min-width: 1200px) 1100px, 92vw" quality={90} loading="lazy" />
+</Move>
+
+<Move move={d.moves[1]} class="plain">
+  <div class="figures">
+    {[figA, figB, figC].map((src, i) => <Image class="on-white" src={src} alt={[t('Первый вариант: карманы, строчка и молния', 'First version: pockets, stitching and a zip'), t('Второй вариант: карман и молния', 'Second version: a pocket and a zip'), t('Итоговый Мирончик: гладкий комбинезон', 'The final Mironchik: plain overalls')][i]} widths={[400]} loading="lazy" />)}
+  </div>
+</Move>
+
+<Move move={d.moves[2]}>
+  <div class="poses">{work.map((n) => <Image src={pic(n)} alt="" {...small} loading="lazy" />)}</div>
+</Move>
+
+<Move move={d.moves[3]}>
+  <Shot class="on-white" wide={service} tall={serviceTall} alt={t('Мирончик с пустой коробкой, лупой, галочкой, крестиком и без сети', 'Mironchik with an empty box, a magnifier, a tick, a cross and no signal')} />
+</Move>
+
+<End data={d} />
