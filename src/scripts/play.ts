@@ -5,70 +5,100 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Пока на входе показывается имя, сцены ждут
 if (document.documentElement.classList.contains('hello')) await new Promise((r) => addEventListener('hello', r, { once: true }));
 
-// Предмет оживает один раз, когда появляется. Видео идёт, только пока его видно
-const io = new IntersectionObserver((list) => list.forEach((x) => x.isIntersecting && (x.target.classList.add('seen'), io.unobserve(x.target))), { threshold: 0.45 });
-all('.obj').forEach((o) => io.observe(o));
-// Safari не умеет прозрачность в webm, там остаётся неподвижный кадр
-const alpha = !('GestureEvent' in window);
+// Сцена начинается, когда видна половина предмета: пока он доезжает до середины, всё уже движется. Пауза, когда осталось меньше трети.
+// WhatchaSay ждёт 85%: на широком экране половина видна сразу, и ролик прошёл бы до прокрутки.
+// В столбце на экран попадают сразу две работы, поэтому нижняя четверть экрана не считается
+const stage = (el: Element, on: () => void, off = () => {}) => {
+  let io: IntersectionObserver | undefined, was: boolean | undefined;
+  const enough = el.closest('.whatchasay') ? 0.85 : 0.5;
+  const watch = () => {
+    const run = !!el.closest('.run');
+    if (run === was) return;
+    was = run;
+    io?.disconnect();
+    io = new IntersectionObserver((list) => {
+      const r = list[list.length - 1].intersectionRatio;
+      if (r >= enough) on(); else if (r < 0.33) off();
+    }, { threshold: [0, 0.33, enough], rootMargin: run ? '0px' : '0px 0px -25% 0px' });
+    io.observe(el);
+  };
+  watch();
+  addEventListener('resize', watch);
+};
+all('.obj').forEach((o) => stage(o, () => { o.classList.add('seen'); o.classList.remove('off'); }, () => o.classList.add('off')));
+
+// Когда видна одна работа, картинки и ролик следующей уже грузятся. rootMargin тут не помогает: ленту обрезает .stage
+const ahead = new IntersectionObserver((list) => list.forEach((x) => {
+  if (!x.isIntersecting) return;
+  ahead.unobserve(x.target);
+  [x.target, x.target.nextElementSibling].forEach((i) => {
+    i?.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; if (m.offsetWidth) m.decode().catch(() => {}); });
+    if (!calm) i?.querySelectorAll('video').forEach((v) => { v.preload = 'auto'; });
+  });
+}));
+all('.item').forEach((i) => ahead.observe(i));
+
+// Зовёт fn на каждый показанный кадр ролика, а не на каждый кадр экрана: на 120 Гц это в четыре раза реже
+const frames = (v: HTMLVideoElement, fn: (sec: number) => void) => {
+  let run = 0;
+  v.addEventListener('playing', () => {
+    const me = ++run;
+    const step = () => {
+      if (me !== run || v.paused || v.ended) return;
+      fn(v.currentTime);
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(step); else requestAnimationFrame(step);
+    };
+    step();
+  });
+};
+
+// Мирончик на проводе двигается, только пока его видно
 const film = new IntersectionObserver((list) => list.forEach((x) => { const v = x.target as HTMLVideoElement; x.isIntersecting ? v.play().catch(() => {}) : v.pause(); }));
-if (alpha && !calm) all('.rope').forEach((v) => film.observe(v));
+if (!calm) all('.rope').forEach((v) => film.observe(v));
 
 // WhatchaSay: сцена идёт один раз с субтитрами. На последнем кадре курсор нажимает biscuits, открывается карточка, и всё застывает
 all('.film:not(.tale .film)').forEach((f) => {
   const v = f.querySelector('video')!, lines = [...f.querySelectorAll<HTMLElement>('.line')];
   // Реплики по времени ролика, в секундах
   const cues: [string, number, number][] = [['s-eat', 0, 3.04], ['s-bisc', 5.15, 99]];
-  const show = (id: string) => lines.forEach((l) => l.classList.toggle('on', l.dataset.line === id));
-  const tick = () => {
-    if (v.ended) return;
-    show(cues.find(([, a, b]) => v.currentTime >= a && v.currentTime < b)?.[0] ?? 's-none');
-    f.classList.toggle('aim', v.currentTime > 5.9);
-    if (!v.paused) requestAnimationFrame(tick);
+  let now = '';
+  const show = (id: string) => {
+    if (id === now) return;
+    now = id;
+    lines.forEach((l) => l.classList.toggle('on', l.dataset.line === id));
   };
-  v.addEventListener('playing', () => { f.classList.add('ready'); tick(); });
+  v.addEventListener('playing', () => f.classList.add('ready'));
+  frames(v, (sec) => {
+    show(cues.find(([, a, b]) => sec >= a && sec < b)?.[0] ?? 's-none');
+    f.classList.toggle('aim', sec > 5.9);
+  });
   v.addEventListener('ended', () => { f.classList.add('hit'); setTimeout(() => show('card'), 260); });
   if (calm) return;
-  let timer = 0;
-  new IntersectionObserver(([x]) => {
-    clearTimeout(timer);
-    if (v.ended) return;
-    if (!x.isIntersecting) return v.pause();
-    v.preload = 'auto';
-    timer = window.setTimeout(() => v.play().catch(() => {}), v.currentTime ? 0 : 400);
-  }, { threshold: 0.5 }).observe(f);
+  // Если браузер не даёт проиграть, показываем итог сразу
+  stage(f, () => { if (!v.ended) v.play().catch((e) => { if (e.name === 'NotAllowedError') { f.classList.add('ready', 'aim', 'hit'); show('card'); } }); }, () => v.pause());
 });
 
 // Design Hub: ролик идёт один раз, предметы с data-at выходят в свою секунду
 const finish = (m: HTMLElement) => m.classList.add('done');
 all('.tour').forEach((m) => {
-  const v = m.querySelector('video')!, items = [...m.querySelectorAll<HTMLElement>('[data-at]')];
+  const v = m.querySelector('video')!;
+  let items = [...m.querySelectorAll<HTMLElement>('[data-at]')];
   if (calm) return finish(m);
-  const tick = () => {
-    items.forEach((i) => { if (v.currentTime >= Number(i.dataset.at)) i.classList.add('out'); });
-    if (!v.paused) requestAnimationFrame(tick);
-  };
-  v.addEventListener('playing', () => { m.classList.add('ready'); tick(); });
+  v.addEventListener('playing', () => m.classList.add('ready'));
+  frames(v, (sec) => { items = items.filter((i) => sec < Number(i.dataset.at) || void i.classList.add('out')); });
   v.addEventListener('ended', () => finish(m));
-  let timer = 0;
-  new IntersectionObserver(([x], me) => {
-    clearTimeout(timer);
-    if (m.classList.contains('done')) return me.disconnect();
-    if (!x.isIntersecting) return v.pause();
-    v.preload = 'auto';
-    // Если браузер не даёт проиграть, показываем итог сразу
-    timer = window.setTimeout(() => v.play().catch((e) => { if (e.name === 'NotAllowedError') finish(m); }), v.currentTime ? 0 : 250);
-  }, { threshold: 0.6 }).observe(m);
+  v.defaultPlaybackRate = v.playbackRate = 1.25;
+  // Если браузер не даёт проиграть, показываем итог сразу
+  stage(m, () => { if (!m.classList.contains('done')) v.play().catch((e) => { if (e.name === 'NotAllowedError') finish(m); }); }, () => v.pause());
 });
 
 // Лендинги: показ начинается, когда картинки готовы. Сами шаги описаны в site.css
 all('.sites').forEach((s) => {
   if (calm) return;
-  new IntersectionObserver(([x], me) => {
-    if (!x.isIntersecting) return;
-    me.disconnect();
+  stage(s, () => {
     const ready = [...s.querySelectorAll('img')].filter((i) => i.offsetWidth).map((i) => i.decode().catch(() => {}));
     Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 2500))]).then(() => s.classList.add('go'));
-  }, { threshold: 0.6 }).observe(s);
+  });
 });
 
 // Облёты: два фото прилетают в форму, курсор нажимает кнопку, между ними встают недостающие кадры, и всё схлопывается в видео.
@@ -76,18 +106,22 @@ all('.sites').forEach((s) => {
 all('.fly:not(.told)').forEach((f) => {
   if (calm) return;
   const v = f.querySelector('video')!;
-  let seen = false, started = false;
+  let seen = false, timer = 0, since = 0, at = 0;
   const roll = () => { if (f.dataset.step === 'show' && seen && !v.ended) v.play().catch((e) => { if (e.name === 'NotAllowedError') f.classList.add('still'); }); };
-  const steps: [string, number][] = [['load', 450], ['go', 1450], ['fan', 1680], ['shut', 2530], ['show', 2750]];
-  new IntersectionObserver(([x]) => {
-    seen = x.isIntersecting;
-    if (!seen) return v.pause();
-    if (started) return roll();
-    started = true;
-    v.preload = 'auto';
-    v.defaultPlaybackRate = v.playbackRate = 1.6;
-    steps.forEach(([step, at]) => setTimeout(() => { f.dataset.step = step; roll(); }, at));
-  }, { threshold: 0.6 }).observe(f);
+  const steps: [string, number][] = [['load', 100], ['go', 1100], ['fan', 1330], ['shut', 2180], ['show', 2400]];
+  // at: сколько сцена уже прошла. Ушли с середины: время стоит, вернулись: идёт дальше
+  const walk = () => {
+    if (!steps.length) return roll();
+    since = performance.now();
+    timer = window.setTimeout(() => { const [step, ms] = steps.shift()!; at = ms; f.dataset.step = step; walk(); }, steps[0][1] - at);
+  };
+  // 24 кадра × 1.25 = ровно 30 в секунду: на экранах 60 и 120 Гц каждый кадр стоит одинаково долго
+  v.defaultPlaybackRate = v.playbackRate = 1.25;
+  stage(f, () => { if (!seen) { seen = true; walk(); } }, () => {
+    if (seen && steps.length) { clearTimeout(timer); at += performance.now() - since; }
+    seen = false;
+    v.pause();
+  });
 });
 
 // Страница работы: сцена «было → стало» проходит сама, когда картинки готовы. Если уйти вниз и вернуться, покажется снова
@@ -98,14 +132,16 @@ if (!calm) all('.tale').forEach((t) => {
     v.parentElement!.addEventListener('animationstart', (e) => { if (e.target === v.parentElement) { v.currentTime = 0; v.play().catch(() => {}); } });
   });
   const ready = [...t.querySelectorAll('img')].map((i) => i.decode().catch(() => {}));
+  // Только шаги сцены: пружинка нажатия на подпись тоже попадает в getAnimations
+  const acts = () => t.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation);
   // Нажатие на «было» показывает сцену сначала, на «стало» сразу переходит к решению. Если этот кадр уже идёт, нажатие ставит его на паузу
-  const go = (ms: number) => { t.classList.add('go'); t.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = ms; ms < Number(a.effect!.getComputedTiming().endTime) ? a.play() : a.finish(); }); };
+  const go = (ms: number) => { t.classList.add('go'); acts().forEach((a) => { a.currentTime = ms; ms < Number(a.effect!.getComputedTiming().endTime) ? a.play() : a.finish(); }); };
   if (matchMedia('(min-height: 560px)').matches) t.querySelectorAll('.foot b').forEach((b, i) => {
     const button = Object.assign(document.createElement('button'), { type: 'button', textContent: b.textContent });
     button.setAttribute('aria-label', `${b.textContent}: ${document.documentElement.lang === 'ru' ? 'показать или поставить на паузу' : 'show or pause'}`);
     b.replaceChildren(button);
     button.addEventListener('click', () => {
-      const turn = parseFloat(getComputedStyle(t).getPropertyValue('--hold')) * 1000 + 3200, list = t.getAnimations({ subtree: true });
+      const turn = parseFloat(getComputedStyle(t).getPropertyValue('--hold')) * 1000 + 3200, list = acts();
       const left = list.filter((a) => a.playState !== 'finished'), now = Number(left[0]?.currentTime ?? 0);
       if (!left.length || Number(now >= turn) !== i) return go(i ? turn : 0);
       const stop = left[0].playState === 'running';
@@ -129,28 +165,113 @@ if (!calm) all('video.once').forEach((v) => new IntersectionObserver(([x], me) =
   (v as HTMLVideoElement).play().catch(() => {});
 }, { threshold: 0.6 }).observe(v));
 
-// Соцсети: колода. Смахнуть, нажать или Enter
+// Соцсети: колода. Смахнуть, нажать или Enter. Карта идёт за пальцем, следующая подрастает вместе с ней (--p от 0 до 1)
 all('.stack').forEach((stack) => {
-  let cards = [...stack.children] as HTMLElement[], start: number | null = null, dx = 0, swiped = false;
-  const next = (side: number) => {
-    const [c, ...rest] = cards;
+  const order = [...stack.children] as HTMLElement[], dots = [...(stack.nextElementSibling?.children ?? [])];
+  let cards = order, finger: number | null = null, from = 0, dx = 0, moved = false, touched = false;
+  const mark = () => dots.forEach((d, i) => d.classList.toggle('on', order[i] === cards[0]));
+  mark();
+  let trail: [number, number][] = [];
+  const lean = (x: number) => Math.max(-12, Math.min(12, x * .035));
+  // speed в пикселях за миллисекунду. Карта улетает с той скоростью, с какой её бросили
+  const next = (side: number, x = 0, speed = 0, slow = 260) => {
+    const [c, ...rest] = cards, out = stack.offsetHeight * .8;
     cards = [...rest, c];
-    c.style.translate = '';
-    const flip = () => cards.forEach((k, i) => k.style.setProperty('--n', String(i)));
-    if (calm) return flip();
-    c.style.setProperty('--out', String(side));
-    c.classList.add('away');
-    setTimeout(() => { c.classList.remove('away'); flip(); }, 230);
+    stack.style.removeProperty('--p');
+    if (!calm) {
+      const ms = speed ? Math.max(130, Math.min(300, (out - Math.abs(x)) / speed)) : slow;
+      c.getAnimations().forEach((a) => { if (!(a instanceof CSSTransition)) a.cancel(); });
+      c.classList.add('away');
+      const flight = c.animate([{ translate: `${x}px 0`, rotate: `${lean(x)}deg`, opacity: 1 }, { opacity: 1, offset: .35 }, { translate: `${side * out}px 0`, rotate: `${side * 14}deg`, opacity: 0 }], { duration: ms, easing: speed ? 'cubic-bezier(.25, .25, .5, 1)' : 'cubic-bezier(.5, 0, .9, .7)' });
+      // Долетела: ложится под колоду и проступает уже там
+      flight.onfinish = () => { c.classList.remove('away'); c.animate([{ opacity: 0 }, { opacity: 1 }], 220); };
+    }
+    c.style.translate = c.style.rotate = '';
+    cards.forEach((k, i) => k.style.setProperty('--n', String(i)));
+    mark();
   };
-  stack.addEventListener('pointerdown', (e) => { if (e.button) return; start = e.clientX; dx = 0; swiped = false; stack.setPointerCapture(e.pointerId); stack.classList.add('drag'); });
-  stack.addEventListener('pointermove', (e) => { if (start === null) return; dx = e.clientX - start; cards[0].style.translate = `${dx}px 0`; });
-  stack.addEventListener('lostpointercapture', () => { stack.classList.remove('drag'); start = null; if (Math.abs(dx) > 50) { swiped = true; next(Math.sign(dx)); } else cards[0].style.translate = ''; });
-  stack.addEventListener('click', () => { if (swiped) swiped = false; else next(1); });
+  const drop = (e: PointerEvent, keep: boolean) => {
+    if (e.pointerId !== finger) return;
+    finger = null;
+    stack.classList.remove('drag');
+    // Скорость считаем по последним 80 мс: если палец остановился перед отпусканием, броска нет
+    const first = trail.find(([t]) => e.timeStamp - t < 80), speed = first && e.timeStamp > first[0] ? (e.clientX - first[1]) / (e.timeStamp - first[0]) : 0;
+    const thrown = Math.abs(speed) > .4 && Math.abs(dx) > 12 && Math.sign(speed) === Math.sign(dx);
+    if (keep && (thrown || Math.abs(dx) > cards[0].offsetWidth * .3)) return next(Math.sign(dx), dx, Math.max(1.2, Math.abs(speed)));
+    stack.style.removeProperty('--p');
+    cards[0].style.translate = cards[0].style.rotate = '';
+  };
+  stack.addEventListener('pointerdown', (e) => {
+    if (e.button || finger !== null) return;
+    touched = true;
+    finger = e.pointerId;
+    from = e.clientX;
+    dx = 0;
+    moved = false;
+    trail = [[e.timeStamp, from]];
+    stack.setPointerCapture(finger);
+    stack.classList.add('drag');
+  });
+  stack.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== finger) return;
+    dx = e.clientX - from;
+    if (Math.abs(dx) > 6) moved = true;
+    trail = [...trail.slice(-12), [e.timeStamp, e.clientX]];
+    cards[0].style.translate = `${dx}px 0`;
+    if (!calm) cards[0].style.rotate = `${lean(dx)}deg`;
+    stack.style.setProperty('--p', String(Math.min(1, Math.abs(dx) / (cards[0].offsetWidth * .5))));
+  });
+  stack.addEventListener('pointerup', (e) => drop(e, true));
+  stack.addEventListener('pointercancel', (e) => drop(e, false));
+  // detail 0: нажали с клавиатуры. После перетаскивания браузер тоже присылает click, его пропускаем
+  stack.addEventListener('click', (e) => { touched = true; if (!moved || !e.detail) next(1); });
+  // Колода раскрылась и один раз сама перелистнула карточку: видно, что листать можно и дальше
+  if (!calm) stage(stack.closest('.obj') ?? stack, () => setTimeout(() => { if (!touched) { touched = true; next(-1, 0, 0, 480); } }, 1000));
 });
 
-// KoKo машет, звёздочка на первом экране рассыпается и собирается
+// KoKo выныривает с раскрытой ладонью и показывает своё имя дактильной азбукой: к, о, к, о. В конце пальцы расходятся в peace.
+// Рядом крупно загорается буква, которую рука показывает сейчас. Идёт один раз, повтор только по нажатию
+all('.hand').forEach((h) => {
+  const v = h.querySelector('video')!, letters = [...(h.nextElementSibling?.children ?? [])];
+  // Секунды ролика: когда рука уже больше похожа на следующую букву, и откуда начинать, если появление не нужно
+  const signs = [0.33, 1, 1.74, 2.48, 3.22], ready = 0.77;
+  let lit = -2;
+  const light = (n: number) => {
+    if (n === lit) return;
+    lit = n;
+    letters.forEach((l, i) => { l.classList.toggle('wait', i > n); l.classList.toggle('now', i === n); });
+  };
+  const play = () => v.play().catch(() => light(4));
+  const up = () => { h.classList.remove('up', 'down'); void h.offsetWidth; h.classList.add('up'); };
+  // Повтор: рука ныряет вниз и выскакивает заново. В спокойном режиме остаётся на месте
+  const repeat = () => {
+    if (!v.paused || h.classList.contains('down')) return;
+    if (calm && (v.ended || !v.currentTime)) v.currentTime = ready;
+    if (calm || !v.ended) return void play();
+    h.classList.add('down');
+    h.addEventListener('animationend', play, { once: true });
+  };
+  frames(v, (sec) => light(signs.filter((t) => sec >= t).length - 1));
+  v.addEventListener('ended', () => light(4));
+  h.addEventListener('click', repeat);
+  if (calm) return;
+  light(-1);
+  // Рука поднимается вместе с первым кадром. Если ролик не успел загрузиться, поднимается неподвижный peace
+  let late = 0;
+  v.addEventListener('playing', () => { clearTimeout(late); if (!h.classList.contains('up') || h.classList.contains('down')) up(); });
+  // Смотрим на .obj: сама рука на появлении уходит вниз, и её видимость скачет
+  stage(h.closest('.obj') ?? h, () => {
+    if (v.ended) return;
+    if (!h.classList.contains('up')) late = window.setTimeout(() => { if (v.paused || v.readyState < 3) { v.currentTime = ready; up(); } }, 1500);
+    play();
+  }, () => v.pause());
+});
+
+// Звёздочка на первом экране рассыпается и собирается
 const replay = (el: HTMLElement, cls: string) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
-all('.hand').forEach((h) => h.addEventListener('click', () => replay(h, 'wave')));
 all('.star').forEach((s) => s.addEventListener('click', () => replay(s, 'again')));
+
+// Без этого Safari на телефоне не показывает :active
+addEventListener('touchstart', () => {}, { passive: true });
 
 export {};

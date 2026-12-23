@@ -1,9 +1,9 @@
 ---
 title: "WhatchaSay"
-line: "explains jokes and slang right in the film"
+line: "browser extension: explains slang and translates lines in films, series and on YouTube"
 order: 1
 page: true
-what: "A browser extension that explains words and phrases right in a film or on YouTube"
+what: "A browser extension that explains slang and translates lines right in films, series and on YouTube"
 was: "Pause, photograph the subtitles, ask a chatbot"
 now: "Click a word and read what it means"
 problem: "I watch films in English and keep running into slang. I used to pause, take a photo of the subtitles, send it to a chatbot and wait. A regular translator is faster, but it goes word for word: it doesn’t know which film is on or what the scene is about."

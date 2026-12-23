@@ -1,6 +1,6 @@
 ---
 title: "KoKo"
-line: "teaches Russian Sign Language. still in the works"
+line: "like Duolingo for fingerspelling: every letter is a hand sign. in progress"
 order: 7
 page: false
 links:

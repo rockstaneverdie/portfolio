@@ -1,9 +1,9 @@
 ---
 title: "AI fly-throughs"
-line: "the first and last frame turn into a video"
+line: "a tool that turns two views of an exhibition stand into a smooth fly-through video"
 order: 3
 page: true
-what: "A MIREX service that makes a video from two frames"
+what: "A MIREX tool that turns two views of a stand into a fly-through video"
 was: "Clients got screenshots of their stand"
 now: "Upload two frames and get a fly-through"
 problem: "Designers used to send clients screenshots of the future stand. They didn’t explain much, clients asked for more, and designers spent time recording their screens. There was already a fly-through service, but it was awkward to use and failed every other time. I rebuilt it from scratch."

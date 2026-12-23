@@ -171,5 +171,47 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
       });
     </script>
     <div class="ink" aria-hidden="true"></div>
+    <div class="spot" aria-hidden="true"><i></i><i></i></div>
+    <script is:inline>
+      // Точка вместо курсора. Идёт точно за мышью, без отставания. Над ссылкой раскрывается в кольцо, при нажатии сжимается.
+      // Системный курсор убираем после первого движения мыши: без скрипта, на тачскрине и при отключённых анимациях он остаётся
+      (() => {
+        const root = document.documentElement, spot = document.querySelector('.spot');
+        const ok = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+        // Айпад с трекпадом рисует свой курсор, спрятать его нельзя
+        if (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1) return;
+        let on = false, at = '', target = null;
+        const show = (yes) => { if (on !== yes) root.classList.toggle('spotted', on = yes); };
+        const put = (x, y) => { at = `${x},${y}`; spot.style.translate = `${x}px ${y}px`; };
+        const over = (el) => { target = el; spot.classList.toggle('ring', !!el?.closest?.('a, button:not(.stack), label, summary')); spot.classList.toggle('flip', !!el?.closest?.('.stack')); };
+        const press = (yes) => spot.classList.toggle('press', yes);
+        // Новая страница открылась по нажатию: точка уже там, где была мышь
+        try {
+          const was = sessionStorage.getItem('spot');
+          sessionStorage.removeItem('spot');
+          if (was && ok.matches) {
+            const [x, y] = was.split(',').map(Number);
+            put(x, y);
+            over(document.elementFromPoint(x, y));
+            show(true);
+          }
+        } catch {}
+        addEventListener('pointermove', (e) => {
+          // У ролика с кнопками браузера курсор прячет и показывает сам плеер
+          const yes = ok.matches && e.pointerType === 'mouse' && !e.target.closest?.('video[controls]');
+          if (yes) put(e.clientX, e.clientY);
+          if (e.target !== target) over(e.target);
+          show(yes);
+        }, { passive: true });
+        document.addEventListener('pointerover', (e) => over(e.target), { passive: true });
+        // Страница проехала под стоящей мышью: смотрим заново, что под точкой
+        addEventListener('scrollend', () => { if (on) over(document.elementFromPoint(...at.split(',').map(Number))); });
+        addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') press(!e.button); else show(false); }, { passive: true });
+        for (const t of ['pointerup', 'pointercancel', 'blur', 'dragend']) addEventListener(t, () => press(false), { passive: true });
+        root.addEventListener('pointerleave', () => show(false));
+        ok.addEventListener('change', () => { if (!ok.matches) show(false); });
+        addEventListener('pagehide', () => { try { if (on) sessionStorage.setItem('spot', at); } catch {} });
+      })();
+    </script>
   </body>
 </html>

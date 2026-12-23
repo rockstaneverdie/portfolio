@@ -15,7 +15,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
 <Base lang={lang}>
   <section class="reel" id="works" aria-labelledby="h1">
     <div class="stage">
-      <div class="strip">
+      <div class="swipe"><div class="still"><div class="strip">
         <div class="item intro">
           <h1 id="h1">{t.hero}<button class="star" type="button" aria-label={t.star}><Mark /></button></h1>
           <div class="cap">
@@ -36,37 +36,153 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
             </article>
           );
         })}
-      </div>
+      </div></div></div>
     </div>
   </section>
   <script is:inline>
-    // Лента: прокрутка вниз двигает работы вбок. Без поддержки, на узком экране и при отключённых анимациях остаётся обычный столбец
+    // Лента: прокрутка вниз двигает работы вбок. Без поддержки, на узком или вертикальном экране и при отключённых анимациях остаётся обычный столбец.
+    // 13/10: при меньшем отношении сторон первая работа не видна рядом с заголовком
     (() => {
-      const reel = document.querySelector('.reel'), strip = reel.querySelector('.strip');
+      const reel = document.querySelector('.reel'), strip = reel.querySelector('.strip'), swipe = reel.querySelector('.swipe'), still = reel.querySelector('.still');
       const root = document.documentElement;
-      const fits = matchMedia('(min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+      const fits = matchMedia('(min-width: 1000px) and (min-height: 560px) and (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference)');
       const can = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
-      let dist = 0;
-      const place = () => {
-        reel.classList.toggle('run', can && fits.matches);
-        if (!reel.classList.contains('run')) return;
-        dist = strip.scrollWidth - root.clientWidth;
-        reel.style.setProperty('--dist', dist + 'px');
+      let dist = 0, wide = root.clientWidth, here = null, part = .5, later, hold = 0, last = 0, rest, focus = 0;
+      const middle = () => { swipe.scrollLeft = (swipe.scrollWidth - swipe.clientWidth) / 2; last = swipe.scrollLeft; };
+      const inRun = (el) => reel.classList.contains('run') && strip.contains(el);
+      // part: какое место работы встаёт в середину экрана, от 0 до 1
+      const go = (item, part = .5) => scrollTo({ top: reel.offsetTop - parseFloat(getComputedStyle(root).getPropertyValue('--head')) + Math.min(dist, Math.max(0, item.offsetLeft + item.offsetWidth * part - innerWidth / 2)), behavior: 'instant' });
+      const stay = () => { if (here) inRun(here) ? go(here) : here.scrollIntoView({ block: 'center', behavior: 'instant' }); };
+      // Окно поменяло размер: в середине экрана остаётся та же работа и то же её место
+      const keep = () => {
+        if (!here) return;
+        if (inRun(here)) return go(here, part);
+        const r = here.getBoundingClientRect();
+        scrollBy({ top: r.top + r.height * part - innerHeight / 2, behavior: 'instant' });
+      };
+      const place = (e) => {
+        clearTimeout(later);
+        const run = can && fits.matches, turned = run !== reel.classList.contains('run'), was = dist;
+        if (turned) {
+          // Прокрутку после поворота ставим сами. Привязка к содержимому мешает, а Safari ещё и возвращает старое место, поэтому 700 мс держим своё
+          root.style.overflowAnchor = 'none';
+          if (here) hold = performance.now() + 700;
+          setTimeout(() => { root.style.overflowAnchor = ''; }, 700);
+        }
+        reel.classList.toggle('run', run);
+        if (run) {
+          dist = strip.scrollWidth - root.clientWidth;
+          reel.style.setProperty('--dist', dist + 'px');
+          middle();
+        }
+        // Панель браузера на телефоне меняет только высоту: столбец от этого не двигаем
+        const moved = run ? dist !== was : root.clientWidth !== wide;
+        wide = root.clientWidth;
+        if (turned) stay(); else if (moved && e?.type === 'resize') keep();
       };
       place();
       addEventListener('resize', place);
-      document.fonts?.ready.then(place);
-      const go = (x, behavior) => scrollTo({ top: reel.offsetTop - parseFloat(getComputedStyle(root).getPropertyValue('--head')) + x, behavior });
+      // Safari на айпаде присылает resize раньше, чем меняются пропорции экрана
+      fits.addEventListener('change', place);
+      document.fonts?.ready.then(() => place());
+      // Запоминаем, что сейчас в середине экрана. После поворота страница остаётся там же
+      const off = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - innerWidth / 2, r.top + r.height / 2 - innerHeight / 2); };
+      const look = () => {
+        here = scrollY > 0 ? [...strip.children, ...document.querySelectorAll('.resume, .contact')].reduce((a, b) => (off(b) < off(a) ? b : a)) : null;
+        if (!here) return;
+        const r = here.getBoundingClientRect();
+        part = inRun(here) ? (innerWidth / 2 - r.left) / r.width : (innerHeight / 2 - r.top) / r.height;
+      };
+      addEventListener('scroll', () => { if (performance.now() < hold) return stay(); clearTimeout(later); later = setTimeout(look, 150); }, { passive: true });
       // Работа, на которую перешли клавишей Tab, выезжает в центр
       strip.addEventListener('focusin', (e) => {
         const item = e.target.closest('.item');
-        if (dist && item && e.target.matches(':focus-visible')) go(Math.min(dist, Math.max(0, item.offsetLeft + item.offsetWidth / 2 - innerWidth / 2)), 'instant');
+        if (!reel.classList.contains('run') || !item) return;
+        focus = performance.now();
+        if (e.target.matches(':focus-visible')) go(item);
       });
-      reel.addEventListener('wheel', (e) => {
-        if (!reel.classList.contains('run') || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-        e.preventDefault();
-        scrollBy({ top: e.deltaX, behavior: 'instant' });
-      }, { passive: false });
+      // Жест вбок тоже листает ленту. Его ловит невидимый скроллер .swipe, а слушателя wheel на странице быть не должно, даже passive:
+      // с ним Safari прокручивает через главный поток, и лента идёт рывками
+      const ends = 'onscrollend' in window;
+      swipe.addEventListener('scroll', () => {
+        // При переходе клавишей Tab браузер сам двигает .swipe к ссылке, а лента уже приехала через go()
+        if (performance.now() - focus < 200) return middle();
+        const by = swipe.scrollLeft - last;
+        last = swipe.scrollLeft;
+        if (by && reel.classList.contains('run')) scrollBy({ top: by, behavior: 'instant' });
+        if (!ends) { clearTimeout(rest); rest = setTimeout(middle, 250); }
+      }, { passive: true });
+      if (ends) swipe.addEventListener('scrollend', middle);
+
+      // Ленту можно схватить мышью и бросить: дальше она катится сама и плавно останавливается. На краях пружинит.
+      // Колода соцсетей листается сама по себе, её не трогаем
+      let grab = null, coast = 0, spin = 0, skip = false;
+      const TAU = 450; // за столько мс скорость падает в e раз
+      const range = () => { const a = reel.offsetTop - parseFloat(getComputedStyle(root).getPropertyValue('--head')); return [a, a + dist]; };
+      const slide = (want, [a, b]) => { const y = Math.max(a, Math.min(b, want)); scrollTo({ top: y, behavior: 'instant' }); return y; };
+      const stop = () => { cancelAnimationFrame(coast); coast = spin = 0; };
+      const roll = (v) => {
+        const from = scrollY, ends = range(), born = performance.now();
+        if (from > ends[1]) return;
+        let set = from;
+        const step = (now) => {
+          // Человек крутанул колесо или нажал клавишу: уступаем
+          if (Math.abs(scrollY - set) > 2) return stop();
+          const left = Math.exp(-Math.max(0, now - born) / TAU), want = from + v * TAU * (1 - left);
+          spin = v * left;
+          set = slide(want, ends);
+          if (set !== want) {
+            if (Math.abs(spin) > .3) still.animate({ translate: ['0', `${-Math.sign(spin) * Math.min(56, Math.abs(spin) * 26)}px`, '0'] }, { duration: 460, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+            return stop();
+          }
+          if (Math.abs(spin * TAU) < .5) return stop();
+          coast = requestAnimationFrame(step);
+        };
+        coast = requestAnimationFrame(step);
+      };
+      swipe.addEventListener('pointerdown', (e) => {
+        skip = false;
+        if (e.pointerType !== 'mouse' || e.button || !reel.classList.contains('run') || e.target.closest('.stack')) return;
+        // Нажатие останавливает ленту на ходу, ссылка под курсором при этом не открывается
+        skip = Math.abs(spin) > .15;
+        stop();
+        const ends = range();
+        grab = { id: e.pointerId, x: e.clientX, from: e.clientX, want: scrollY, set: scrollY, ends: [ends[0], Math.max(ends[1], scrollY)], trail: [[e.timeStamp, e.clientX]], held: false };
+      });
+      swipe.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== grab?.id) return;
+        if (!grab.held) {
+          if (Math.abs(e.clientX - grab.from) < 5) return;
+          grab.held = skip = true;
+          grab.x = e.clientX;
+          swipe.setPointerCapture(grab.id);
+          reel.classList.add('held');
+        }
+        if (Math.abs(scrollY - grab.set) > 2) grab.want = scrollY;
+        grab.want += grab.x - e.clientX;
+        grab.x = e.clientX;
+        grab.trail = [...grab.trail.slice(-12), [e.timeStamp, e.clientX]];
+        grab.set = slide(grab.want, grab.ends);
+        const past = grab.want - grab.set;
+        still.style.translate = past ? `${-Math.sign(past) * 90 * (1 - Math.exp(-Math.abs(past) / 260))}px` : '';
+      });
+      const drop = (e) => {
+        if (e.pointerId !== grab?.id) return;
+        const { held, trail, want, set } = grab;
+        grab = null;
+        if (!held) return;
+        reel.classList.remove('held');
+        still.style.translate = '';
+        // Скорость по последним 80 мс: мышь остановилась перед отпусканием, значит, броска нет
+        const first = trail.find(([t]) => e.timeStamp - t < 80);
+        const v = first && e.timeStamp > first[0] ? (first[1] - e.clientX) / (e.timeStamp - first[0]) : 0;
+        if (e.type === 'pointerup' && want === set && Math.abs(v) > .08) roll(Math.max(-6, Math.min(6, v)));
+      };
+      swipe.addEventListener('pointerup', drop);
+      swipe.addEventListener('pointercancel', drop);
+      // После перетаскивания браузер присылает click: ссылку и кнопку под мышью не нажимаем. detail 0 означает клавиатуру
+      reel.addEventListener('click', (e) => { if (skip && e.detail) { e.preventDefault(); e.stopPropagation(); } skip = false; }, true);
+      strip.addEventListener('dragstart', (e) => { if (reel.classList.contains('run')) e.preventDefault(); });
     })();
   </script>
 

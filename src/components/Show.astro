@@ -4,8 +4,10 @@ import { Image } from 'astro:assets';
 import type { Lang } from '../i18n';
 import kick from '../assets/whatchasay/film/kick.mp4?url';
 import kickStill from '../assets/whatchasay/film/poster.webp';
+import kickFirst from '../assets/whatchasay/film/first.webp';
 import hubHome from '../assets/design-hub/home.webp';
 import tour from '../assets/design-hub/tour.mp4?url';
+import tourFirst from '../assets/design-hub/first.webp';
 import hubBeaver from '../assets/design-hub/pop/beaver.webp';
 import hubQr from '../assets/design-hub/pop/qr.webp';
 import hubLogo from '../assets/design-hub/pop/logo.svg?url';
@@ -17,9 +19,6 @@ import wall1 from '../assets/landings/wall-1.webp';
 import wall2 from '../assets/landings/wall-2.webp';
 import wall3 from '../assets/landings/wall-3.webp';
 import wall4 from '../assets/landings/wall-4.webp';
-import lpHome from '../assets/landings/home.webp';
-import lpSeminary from '../assets/landings/seminary.webp';
-import lpStreet from '../assets/landings/street.webp';
 import lpTemplate from '../assets/landings/template.webp';
 import lpExpo from '../assets/landings/prodexpo.webp';
 import appEmpty from '../assets/flythrough/app-empty.webp';
@@ -27,13 +26,16 @@ import app from '../assets/flythrough/app.webp';
 import frame1 from '../assets/flythrough/frame-1.webp';
 import frame2 from '../assets/flythrough/frame-2.webp';
 import fly from '../assets/flythrough/fly.mp4?url';
-import hand from '../assets/koko/hand.webp';
+import hand from '../assets/koko/hand.webm?url';
+import handSafari from '../assets/koko/hand.mov?url';
+import handStill from '../assets/koko/hand.webp';
 import calc from '../assets/social/calc1.webp';
 import dec from '../assets/social/dec.webp';
 import st20 from '../assets/social/st20.webp';
 import nov from '../assets/social/nov.webp';
 import oct from '../assets/social/oct.webp';
 import provod from '../assets/miron/provod.webm?url';
+import provodSafari from '../assets/miron/provod.mov?url';
 import provodStill from '../assets/miron/provod.webp';
 
 interface Props { slug: string; lang: Lang; eager?: boolean }
@@ -57,18 +59,21 @@ const pile: [string, number, number, number, number][] = [
 ];
 // Показ начинается неторопливо и разгоняется: сколько миллисекунд каждая поза стоит в центре
 const gaps = pile.map((_, i) => Math.round(Math.max(62, 330 * .83 ** i)));
+// Первые семь поз заметно стоят посередине крупно. Остальные мелькают меньше 0,1 с, им хватает картинки поменьше
 const beats = pile.map((_, i) => gaps.slice(0, i).reduce((a, b) => a + b, 150));
 // Что вылетает из экрана: секунда ролика, центр на столе, размер, поворот и точка на экране, откуда летит (всё в долях высоты)
 const tiles: [string, number, number, number, number, number, number][] = [[megaphone, 4.18, 1.58, .4, 9, .72, .56], [truck, 4.24, 1.76, .55, -8, 1.38, .67], [bulb, 4.3, 1.54, .66, -5, 1.03, .56], [rocket, 4.36, 1.73, .82, 7, 1.3, .84]];
 const from = (x: number, y: number, r: number, sx: number, sy: number) => `--x:${x};--y:${y};--a:${r}deg;--fx:${(sx - x).toFixed(2)};--fy:${(sy - y).toFixed(2)}`;
 const deck = [calc, dec, st20, nov, oct];
+const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 1000px) min(1540px, 140vh - 395px), 88vw', ...load };
 ---
 {slug === 'whatchasay' && (
   <div class="laptop">
     <div class="screen film">
-      <Image src={kickStill} alt={t('Сцена из «Кика Бутовски» с живыми английскими субтитрами. На фразе «Aah, biscuits» видео встаёт на паузу, и карточка объясняет: «Вот блин!»', 'A scene from Kick Buttowski with live subtitles. On “Aah, biscuits” the video pauses and a card explains: “Oh, darn!”')} widths={[640, 1080, 1920]} sizes="(min-width: 1000px) 1000px, 92vw" {...load} />
+      <Image src={kickStill} alt={t('Сцена из «Кика Бутовски» с живыми английскими субтитрами. На фразе «Aah, biscuits» видео встаёт на паузу, и карточка объясняет: «Вот блин!»', 'A scene from Kick Buttowski with live subtitles. On “Aah, biscuits” the video pauses and a card explains: “Oh, darn!”')} widths={[640, 1080, 1920]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />
+      <Image class="first" src={kickFirst} alt="" widths={[640, 1280]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />
       <video src={kick} width="1280" height="720" muted playsinline preload="none" aria-hidden="true"></video>
-      {lines.map(([id, file]) => <Image class:list={['line', id === 'card' && 'on']} data-line={id} src={layer(file)} alt="" widths={[640, 1080, 1920]} sizes="(min-width: 1000px) 1000px, 92vw" {...load} />)}
+      {lines.map(([id, file]) => <Image class:list={['line', id === 'card' && 'on']} data-line={id} src={layer(file)} alt="" widths={[640, 1080, 1920]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />)}
       <svg class="cursor" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
     </div>
     <div class="deck"></div>
@@ -77,54 +82,73 @@ const deck = [calc, dec, st20, nov, oct];
 {slug === 'design-hub' && (
   <div class="monitor tour">
     <div class="screen">
-      <Image src={hubHome} alt={t('Design Hub с вопросом «Что вам нужно?»', 'Design Hub asking “What do you need?”')} widths={[640, 1080, 2000]} sizes="(min-width: 1000px) 860px, 84vw" {...load} />
+      <Image src={hubHome} alt={t('Design Hub с вопросом «Что вам нужно?»', 'Design Hub asking “What do you need?”')} widths={[640, 1080, 2000]} sizes="(min-width: 1000px) min(1227px, 112vh - 314px), 84vw" {...load} />
+      <Image class="first" src={tourFirst} alt="" widths={[640, 1080, 1440]} sizes="(min-width: 1000px) min(1227px, 112vh - 314px), 84vw" {...load} />
       <video src={tour} width="1440" height="900" muted playsinline preload="none" aria-hidden="true"></video>
     </div>
     <div class="stand"></div>
-    <Image class="beaver" data-at="8.15" src={hubBeaver} alt="" widths={[220, 440]} sizes="(min-width: 1000px) 220px, 22vw" {...load} />
+    <Image class="beaver" data-at="8.15" src={hubBeaver} alt="" widths={[220, 440]} sizes="(min-width: 1000px) min(286px, 26vh - 73px), 22vw" {...load} />
     <div class="pop card" data-at="1.93" style={from(.24, .36, -7, 1.28, .56)}><img src={hubLogo} width="323" height="56" alt="" loading="lazy" /></div>
     {tiles.map(([src, at, x, y, r, sx, sy]) => <img class="pop tile" data-at={at} src={src} width="96" height="96" alt="" loading="lazy" style={from(x, y, r, sx, sy)} />)}
-    <Image class="pop qr" data-at="7.88" src={hubQr} alt={t('QR-код из генератора Design Hub, ведёт на design.mirex.site', 'QR code from the Design Hub generator, leads to design.mirex.site')} widths={[360, 720]} sizes="(min-width: 1000px) 260px, 30vw" {...load} style={from(.24, .76, 6, .79, .62)} />
+    <Image class="pop qr" data-at="7.88" src={hubQr} alt={t('QR-код из генератора Design Hub, ведёт на design.mirex.site', 'QR code from the Design Hub generator, leads to design.mirex.site')} widths={[360, 720]} sizes="(min-width: 1000px) min(352px, 32vh - 90px), 30vw" {...load} style={from(.24, .76, 6, .79, .62)} />
   </div>
 )}
 {slug === 'landings' && (
   <div class="sites">
-    <div class="wall" role="img" aria-label={t('Больше ста страниц в одном стиле: главная МИРЭКС, конференция, уличные стенды и страницы выставок', 'Over a hundred pages in one style: the MIREX home page, a conference, outdoor stands and trade show pages')}>
-      {[wall1, wall2, wall3, wall4].map((src, i) => <Image class:list={['col', i % 2 ? 'down' : 'up']} src={src} alt="" widths={[440, 662]} sizes="(min-width: 1000px) 300px, 45vw" {...load} />)}
-    </div>
+    <div class="crop"><div class="wall" role="img" aria-label={t('Больше ста страниц в одном стиле: главная МИРЭКС, конференция, уличные стенды и страницы выставок', 'Over a hundred pages in one style: the MIREX home page, a conference, outdoor stands and trade show pages')}>
+      {[wall1, wall2, wall3, wall4].map((src, i) => <Image class:list={['col', i % 2 ? 'down' : 'up']} src={src} alt="" widths={[440, 662]} sizes="(min-width: 1000px) min(476px, 44vh - 122px), 45vw" {...load} />)}
+    </div></div>
     <div class="lead" aria-hidden="true">
-      {[lpHome, lpSeminary, lpStreet, lpTemplate, lpExpo].map((src, i) => <Image class={`page p${i + 1}`} src={src} alt="" widths={[720, 1280]} sizes="(min-width: 1000px) 900px, 88vw" {...load} />)}
+      {/* Ширина на экране 1.4 высоты предмета, см. --lw. Готовая страница лежит в .fresh: он выезжает сверху, а сама она стоит на месте */}
+      <div class="sheet">
+        <Image class="page" src={lpTemplate} {...lead} />
+        <div class="fresh"><Image class="page" src={lpExpo} {...lead} /></div>
+      </div>
     </div>
   </div>
 )}
 {slug === 'flythrough' && (
   <div class="fly">
     <div class="app">
-      <Image src={app} alt={t('Сервис «Облёт стенда из двух кадров»: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The service interface: first frame, last frame and a button that generates the fly-through')} widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" {...load} />
-      <Image class="empty" src={appEmpty} alt="" widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" {...load} />
+      <Image src={app} alt={t('Сервис «Облёт стенда из двух кадров»: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The service interface: first frame, last frame and a button that generates the fly-through')} widths={[1080, 1440, 1800, 2400]} sizes="(min-width: 1000px) min(1650px, 150vh - 423px), 92vw" {...load} />
+      <Image class="empty" src={appEmpty} alt="" widths={[1080, 1440, 1800, 2400]} sizes="(min-width: 1000px) min(1650px, 150vh - 423px), 92vw" {...load} />
     </div>
     {mids.map((src, i) => <Image class="mid" src={src} alt="" {...load} style={`--i:${i};--t:${(((i + 1) / 7) * 2 - 1).toFixed(3)}`} />)}
     <div class="flight">
-      <Image src={frame2} alt={t('Пролёт камеры вдоль выставочного стенда с бордовой звёздочкой', 'Camera flight along an exhibition stand with a burgundy asterisk')} widths={[640, 1200]} sizes="(min-width: 1000px) 720px, 80vw" {...load} />
-      <video src={fly} poster={frame1.src} width="1200" height="800" muted playsinline preload="none" aria-hidden="true"></video>
+      <Image src={frame2} alt={t('Пролёт камеры вдоль выставочного стенда с бордовой звёздочкой', 'Camera flight along an exhibition stand with a burgundy asterisk')} widths={[640, 1200]} sizes="(min-width: 1000px) min(1100px, 100vh - 282px), 80vw" {...load} />
+      <Image class="first" src={frame1} alt="" widths={[640, 1200]} sizes="(min-width: 1000px) min(1100px, 100vh - 282px), 80vw" {...load} />
+      <video src={fly} width="1200" height="800" muted playsinline preload="none" aria-hidden="true"></video>
     </div>
-    <div class="shot a"><Image src={frame1} alt="" widths={[480, 800]} sizes="(min-width: 1000px) 400px, 45vw" {...load} /></div>
-    <div class="shot b"><Image src={frame2} alt="" widths={[480, 800]} sizes="(min-width: 1000px) 400px, 45vw" {...load} /></div>
+    <div class="shot a"><Image src={frame1} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1000px) min(704px, 64vh - 180px), 45vw" {...load} /></div>
+    <div class="shot b"><Image src={frame2} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1000px) min(704px, 64vh - 180px), 45vw" {...load} /></div>
     <svg class="cursor" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
   </div>
 )}
 {slug === 'miron' && (
   <div class="pile" role="img" aria-label={t('Стикеры с бобром Мирончиком', 'Stickers of Mironchik the beaver')}>
-    <video class="rope" src={provod} poster={provodStill.src} width="345" height="674" muted loop playsinline preload="none"></video>
-    {pile.map(([n, x, y, size, r], i) => <Image class="sticker" src={pic(n)} alt="" widths={[256, 384, 512]} sizes="(min-width: 1000px) 380px, 40vw" draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms`} />)}
+    {pile.map(([n, x, y, size, r], i) => <Image class="sticker" src={pic(n)} alt="" widths={[384, 512, 768, 1024].filter((w) => w <= pic(n).width)} sizes={i < 7 ? '(min-width: 1000px) min(946px, 86vh - 242px), 42vw' : '(min-width: 1000px) min(624px, 66vh - 185px), 32vw'} draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms`} />)}
+    {/* Safari не умеет прозрачность в webm, для него тот же ролик в HEVC. Остальные браузеры quicktime пропускают */}
+    <video class="rope" poster={provodStill.src} width="870" height="1400" muted loop playsinline preload="none">
+      <source src={provodSafari} type='video/quicktime; codecs="hvc1"' />
+      <source src={provod} type="video/webm" />
+    </video>
   </div>
 )}
-{slug === 'social' && (
+{slug === 'social' && (<>
   <button class="stack" type="button" aria-label={t('Следующая карточка', 'Next card')}>
-    {deck.map((src, i) => <Image src={src} alt="" widths={[480, 800, 1080]} sizes="(min-width: 1000px) 520px, 70vw" draggable="false" {...load} style={`--n:${i}`} />)}
+    {deck.map((src, i) => <Image src={src} alt="" widths={[480, 800, 1080, 1280, 1660]} sizes="(min-width: 1000px) and (min-resolution: 1.26dppx) min(602px, 76vh - 212px), (min-width: 1000px) min(827px, 76vh - 212px), 70vw" draggable="false" {...load} style={`--n:${i}`} />)}
   </button>
-)}
-{slug === 'koko' && <button class="hand" type="button" aria-label={t('Помахать', 'Wave')}><Image src={hand} alt={t('Рука обезьянки KoKo показывает два пальца', 'KoKo the monkey’s hand showing two fingers')} widths={[370, 737]} sizes="380px" {...load} /></button>}
+  <div class="dots" aria-hidden="true">{deck.map(() => <i></i>)}</div>
+</>)}
+{slug === 'koko' && (<>
+  <button class="hand" type="button" aria-label={t('Рука обезьянки KoKo показывает своё имя по буквам. Повторить', 'KoKo the monkey’s hand spells its name letter by letter. Play again')}>
+    <video poster={handStill.src} width="552" height="768" muted playsinline preload="none" aria-hidden="true">
+      <source src={handSafari} type='video/quicktime; codecs="hvc1"' />
+      <source src={hand} type="video/webm" />
+    </video>
+  </button>
+  <div class="letters" aria-hidden="true">{[...'коко'].map((l) => <b>{l}</b>)}</div>
+</>)}
 
 <script>
   import '../scripts/play';

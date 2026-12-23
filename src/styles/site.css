@@ -2,11 +2,15 @@
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 24px); }
 /* Отсвет закреплён за окном, поэтому шапка и страница под ним без шва */
-body { font: 500 var(--step-0)/1.45 var(--font); text-transform: lowercase; color: var(--ink); background: var(--glow) fixed no-repeat var(--paper); overflow-x: clip; }
+body { font: 500 var(--step-0)/1.45 var(--font); text-transform: lowercase; color: var(--ink); background: var(--paper); overflow-x: clip; }
+/* Отсвет стоит на месте при прокрутке. background-attachment: fixed не подходит: iOS его не умеет, и отсвет обрывается под шапкой */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--glow) no-repeat; pointer-events: none; }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .06em; }
-a:hover { text-decoration-thickness: .14em; }
+@media (hover: hover) { a:hover { text-decoration-thickness: .14em; } }
+a:active { text-decoration-thickness: .2em; }
+a, button, label { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 ul, dl { padding: 0; list-style: none; }
@@ -32,10 +36,11 @@ h1 .mark, h2 .mark, .next .mark { display: inline-block; width: .55em; height: .
 figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 400; }
 
 /* Шапка */
-.site-head { position: sticky; top: 0; z-index: 3; background: var(--glow) fixed no-repeat var(--paper); view-transition-name: head; }
+.site-head { position: sticky; top: 0; z-index: 3; background: var(--glow) no-repeat var(--paper); view-transition-name: head; }
 .site-head .wrap { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); height: var(--head); max-width: none; }
 .site-head a { text-decoration: none; padding-block: 10px; }
-.site-head a:hover { text-decoration: underline; }
+@media (hover: hover) { .site-head a:hover { text-decoration: underline; } }
+.site-head nav a:active { text-decoration: underline; }
 .site-head nav { display: flex; gap: inherit; margin-left: auto; }
 .logo { display: inline-flex; align-items: center; gap: .12em; font-family: var(--font-mark); font-size: 1.5rem; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
 .logo .mark { width: 1.02em; height: .93em; }
@@ -46,7 +51,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .name i { translate: 0 1.35em; }
 .logo.open > .roll .nick i { translate: 0 -1.35em; }
 .logo.open > .roll .name i { translate: 0; }
-@media (min-width: 600px) {
+@media (min-width: 600px) and (hover: hover) {
   .logo:is(:hover, :focus-visible) .nick i { translate: 0 -1.35em; }
   .logo:is(:hover, :focus-visible) .name i { translate: 0; }
 }
@@ -59,7 +64,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .switch { position: relative; flex: none; width: 1.95em; height: 1.1em; border-radius: 1em; background: #cfc9ca; }
 .switch::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--burgundy); }
 .logo .switch .mark, .switch .mark { position: absolute; right: .13em; top: .13em; width: .84em; height: .84em; padding: .1em; border-radius: 50%; background: #fff; }
-@media (min-width: 600px) {
+@media (min-width: 600px) and (hover: hover) {
   .status:is(:hover, :focus-visible) .nick i { translate: 0 -1.35em; }
   .status:is(:hover, :focus-visible) .name i { translate: 0; }
 }
@@ -67,7 +72,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 /* Заставка на входе */
 .door { display: none; }
 :is(.hello, .landing) .door { display: block; position: fixed; inset: 0; z-index: 9; overflow: clip; }
-.door::before { content: ''; position: absolute; inset: 0; background: var(--glow) fixed no-repeat var(--paper); }
+.door::before { content: ''; position: absolute; inset: 0; background: var(--glow) no-repeat var(--paper); }
 .door .logo { position: absolute; left: 0; top: 0; font-size: min(8vw, 5rem); transform-origin: 0 0; }
 .door:not(.in) .logo { visibility: hidden; }
 .landing .door { pointer-events: none; }
@@ -80,23 +85,40 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .cap { padding-top: 20px; max-width: 24rem; }
 .cap h2 { font-size: 1.75rem; line-height: 1.1; margin-bottom: .3em; }
 .cap h2 a { text-decoration-thickness: .055em; text-underline-offset: .16em; }
-.cap h2 a:hover { text-decoration-thickness: .11em; }
-.intro h1 { font-size: clamp(3.3rem, 16.2vw, 9rem); white-space: nowrap; }
+@media (hover: hover) { .cap h2 a:hover { text-decoration-thickness: .11em; } }
+.cap h2 a:active { text-decoration-thickness: .15em; }
+.intro h1 { font-size: clamp(3.3rem, 16.2vw, 11rem); white-space: nowrap; }
 .star { position: relative; }
 .star .mark { display: block; width: .62em; height: .565em; margin-left: .04em; }
 .star { vertical-align: .2em; }
 .intro .foot { font-size: clamp(1.5rem, 6.4vw, 2.3rem); font-weight: 700; letter-spacing: var(--track); line-height: 1.05; margin-bottom: .55em; }
 .intro .cap { max-width: none; }
 
-.run { --o: clamp(330px, calc(100svh - var(--head) - 206px), 800px); height: calc(var(--dist) + 100svh - var(--head)); view-timeline: --reel block; view-timeline-inset: var(--head) 0px; --tl: --reel; }
+/* 1000vw: запас, пока скрипт не измерил длину. Без него страница на миг становится короткой и прокрутка сбивается */
+/* --top: до какой высоты растут работы. На больших экранах с обычной плотностью (2K, 4K при 100%) крупнее, на плотных 800px: роликам не хватит пикселей */
+.run { --top: 800px; --o: clamp(330px, calc(100svh - var(--head) - 206px), var(--top)); height: calc(var(--dist, 1000vw) + 100svh - var(--head)); view-timeline: --reel block; view-timeline-inset: var(--head) 0px; --tl: --reel; }
 /* --tl через переменную: иначе сборщик вклеит timeline в animation, а Chrome такую запись отбрасывает */
 .run .stage { position: sticky; top: var(--head); height: calc(100svh - var(--head)); overflow: clip; }
+@media (max-resolution: 1.25dppx) { .run { --top: 1100px; } }
+/* .swipe ловит жест вбок: внутри него есть запас ширины, а .still держит ленту на месте. Сдвиг в прокрутку страницы переводит Home.astro */
+.run .swipe { height: 100%; overflow: scroll hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.run .swipe::-webkit-scrollbar { display: none; }
+.run .swipe::after { content: ''; display: block; width: 14000px; height: 1px; margin-top: -1px; }
+.run .still { position: sticky; left: 0; width: 100%; height: 100%; overflow: clip; }
 .run .strip { display: flex; width: max-content; height: 100%; align-items: flex-end; gap: calc(var(--o) * .32); padding: 0 calc(var(--o) * .4) 0 var(--side); animation: run linear both; animation-timeline: var(--tl); animation-range: contain 0% contain 100%; }
 .run .item { --o: inherit; flex: none; width: calc(var(--o) * var(--r)); }
-.run .cap { height: 172px; }
-.run .koko { width: 21rem; }
+.run .cap { height: 172px; max-width: 29rem; }
+.run .koko { width: calc(var(--o) * 1.72); }
 .run .intro { width: max-content; margin-right: calc(var(--o) * -.16); }
 .run .intro h1 { font-size: calc(var(--o) * .265); }
+/* Ленту таскают мышью: текст не выделяется, на краю она оттягивается и возвращается пружиной */
+.run .strip { -webkit-user-select: none; user-select: none; }
+.run .still { transition: translate .5s var(--spring); }
+.run.held .still { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .run .swipe { cursor: grab; }
+  .run.held, .run.held * { cursor: grabbing !important; }
+}
 @keyframes run { to { transform: translateX(calc(var(--dist) * -1)); } }
 .run .star .mark { animation: roll linear both; animation-timeline: var(--tl); animation-range: contain 0% contain 22%; }
 @keyframes roll { to { rotate: -300deg; } }
@@ -108,6 +130,8 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .laptop .screen { width: calc(var(--o) * 1.6); height: calc(var(--o) * .93); margin-inline: auto; border: calc(var(--o) * .019) solid #0c0c0d; border-radius: calc(var(--o) * .038) calc(var(--o) * .038) 0 0; }
 .deck { height: calc(var(--o) * .046); background: linear-gradient(#f0f0f2, #c9cace 34%, #a4a5aa); border-radius: 2px 2px calc(var(--o) * .04) calc(var(--o) * .04); position: relative; }
 .deck::before { content: ''; position: absolute; left: 50%; translate: -50%; width: 15%; height: 34%; background: #b2b3b8; border-radius: 0 0 99px 99px; }
+/* Первый кадр ролика. Пока сцена идёт, он лежит под роликом: браузер рисует видео не сразу, и в зазор иначе проступает картинка конца */
+.first { visibility: hidden; }
 .film > img, .near img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .film video { opacity: 0; }
 .film.ready video { opacity: 1; }
@@ -128,6 +152,9 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .pop.tile { width: calc(var(--o) * .15); height: auto; filter: drop-shadow(0 8px 12px rgb(22 6 9 / .2)); }
 /* Лежит лапой на верхней кромке: 85% роста над ней */
 .beaver { position: absolute; left: calc(var(--o) * (var(--c) + .2)); top: calc(var(--o) * -.033); width: calc(var(--o) * .26); height: auto; pointer-events: none; }
+/* Ролик лежит поверх снимка главной. По умолчанию виден итог: снимок и все предметы вокруг */
+.tour :is(.first, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tour video { opacity: 0; }
 @media (max-width: 999px) {
   .design-hub { --r: 1.5 !important; }
   .monitor { --k: .76; --c: .75; }
@@ -136,11 +163,16 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 /* Лендинги. Здесь итог: стена из семи рядов, четыре страницы крупнее. Размеры в долях высоты, 1532 = семь рядов в пикселях картинки.
    .lead: большая страница для показа, в конце садится на своё место в третьей полосе */
 .sites { --gap: calc(var(--o) * 22 / 1532); --lw: 1.4; --col: 2; --cols: 4; position: relative; height: var(--o); width: calc(var(--o) * (var(--cols) * 662 + (var(--cols) - 1) * 22) / 1532); }
-.wall { display: flex; gap: var(--gap); height: 100%; overflow: hidden; }
+.crop { height: 100%; overflow: hidden; }
+.wall { display: flex; gap: var(--gap); height: 100%; }
 .col { flex: none; align-self: flex-start; width: calc(var(--o) * 662 / 1532); height: auto; }
 .col.up { align-self: flex-end; }
-.lead { --lh: calc(var(--o) * var(--lw) * 422 / 662); position: absolute; left: calc(50% - var(--o) * var(--lw) / 2); top: calc((var(--o) - var(--lh)) / 2); width: calc(var(--o) * var(--lw)); height: var(--lh); overflow: hidden; border-radius: calc(var(--o) * .024); background: #fff; box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 14px 34px rgb(22 6 9 / .16); visibility: hidden; }
-.page { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.lead { --lh: calc(var(--o) * var(--lw) * 422 / 662); position: absolute; left: calc(50% - var(--o) * var(--lw) / 2); top: calc((var(--o) - var(--lh)) / 2); width: calc(var(--o) * var(--lw)); height: var(--lh); border-radius: calc(var(--o) * .024); box-shadow: 0 0 0 1px rgb(22 6 9 / .12); visibility: hidden; }
+/* Тень отдельным слоем: гаснет прозрачностью, без перерисовки */
+.lead::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 34px rgb(22 6 9 / .16); }
+.sheet { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #fff; }
+.fresh { position: absolute; inset: 0; overflow: hidden; }
+.page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 @media (max-width: 999px) {
   .landings { --r: .879 !important; }
   .sites { --lw: .86; --col: 1; --cols: 2; }
@@ -172,26 +204,42 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 /* Мирончик: стикеры вокруг, посередине место для него самого */
 .pile { --w: 1.9; position: relative; width: calc(var(--o) * var(--w)); height: var(--o); }
 .sticker { position: absolute; left: calc(var(--o) * (var(--x) - var(--s) / 2)); top: calc(var(--o) * (var(--y) - var(--s) / 2)); width: calc(var(--o) * var(--s)); height: auto; rotate: var(--a); filter: drop-shadow(0 1px 1px rgb(22 6 9 / .2)) drop-shadow(0 5px 8px rgb(22 6 9 / .12)); }
+/* Поза свёрстана крупной, как стоит посередине, а на своём месте уменьшена: так она чёткая и там, и там */
+.pile .sticker { --k: calc(var(--s) / .86); left: calc(var(--o) * (var(--x) - .43)); top: calc(var(--o) * (var(--y) - .43)); width: calc(var(--o) * .86); scale: var(--k); filter: drop-shadow(0 calc(1px / var(--k)) calc(1px / var(--k)) rgb(22 6 9 / .2)) drop-shadow(0 calc(5px / var(--k)) calc(8px / var(--k)) rgb(22 6 9 / .12)); }
 .rope { position: absolute; z-index: 2; left: 50%; translate: -50% 0; top: -40px; mask: linear-gradient(transparent, #000 9%); height: calc(var(--o) * .86); width: auto; pointer-events: none; }
 .run .rope { top: calc(var(--o) + var(--head) + 172px - 100svh); height: calc(100svh - var(--head) - 172px - var(--o) * .1); mask: none; }
 
-.stack { position: relative; width: calc(var(--o) * 1.02); height: var(--o); touch-action: pan-y; cursor: grab; }
+/* isolation: иначе карты с их z-index проезжают поверх шапки */
+.stack { position: relative; isolation: isolate; width: calc(var(--o) * 1.02); height: var(--o); touch-action: pan-y; cursor: grab; }
 .stack.drag { cursor: grabbing; }
-.stack img { position: absolute; left: 0; bottom: 0; height: calc(var(--o) * .94); width: calc(var(--o) * .752); max-width: none; border-radius: calc(var(--o) * .03); z-index: calc(9 - var(--n)); transform-origin: 50% 100%; transform: translateX(calc(var(--n) * var(--o) * .055)) rotate(calc(var(--n) * 2.4deg)) scale(calc(1 - var(--n) * .035)); box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 10px 26px rgb(22 6 9 / .14); }
-.stack .away { transform: translateX(calc(var(--out) * var(--o) * .8)) rotate(calc(var(--out) * 14deg)); opacity: 0; }
+.stack img { position: absolute; left: 0; bottom: 0; height: calc(var(--o) * .94); width: calc(var(--o) * .752); max-width: none; border-radius: calc(var(--o) * .03); --m: max(0, var(--n) - var(--p, 0)); z-index: calc(9 - var(--n)); transform-origin: 50% 100%; transform: translateX(calc(var(--m) * var(--o) * .055)) rotate(calc(var(--m) * 2.4deg)) scale(calc(1 - var(--m) * .035)); box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 10px 26px rgb(22 6 9 / .14); }
+/* Карта в полёте лежит сверху как первая, хотя в колоде она уже последняя */
+.stack .away { --m: 0; z-index: 10; }
 
-.hand { display: block; height: 100%; transform-origin: 50% 100%; }
-/* Запястье уходит ниже края, поэтому при взмахе не видно среза */
-.hand img { height: 108%; width: auto; max-width: none; }
+/* Точки под верхней карточкой, как у карусели в соцсетях */
+.social .obj { position: relative; }
+.social .cap { padding-top: 34px; }
+.dots { position: absolute; left: 0; top: calc(100% + 13px); width: calc(var(--o) * .752); display: flex; justify-content: center; gap: 7px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 25%, var(--paper)); }
+.dots .on { background: var(--ink); }
+
+.hand { display: block; height: 100%; flex: none; }
+/* Запястье уходит ниже края, поэтому при наклоне не видно среза. Слева в ролике запас под пальцы, отступ его убирает */
+.hand video { height: 106%; width: auto; max-width: none; margin-left: calc(var(--o) * -.09); }
 .koko .obj, .obj.koko { clip-path: inset(-20% -60% 0 -60%); }
 .koko { --o: min(74svh, 380px); }
+/* Буквы рядом с рукой: ещё не показанные бледные, текущая крупнее остальных. На телефоне стоят по две */
+.letters { align-self: center; display: grid; grid-template-columns: auto auto; column-gap: .04em; font-size: min(calc(var(--o) * .42), calc((100vw - 2 * var(--side) - var(--o) * .6) / 1.35)); line-height: .92; letter-spacing: 0; margin-left: calc(var(--o) * -.06); }
+.letters .wait { color: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
+.letters .now { scale: 1.16; }
+@media (min-width: 700px) { .letters { display: flex; font-size: calc(var(--o) * .44); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .intro .star path, .case h1 .mark path { animation: lock .9s cubic-bezier(.2, .85, .2, 1) backwards .15s; }
   .hello .intro .star path { animation-play-state: paused; }
   :is(.logo, .status) .mark { transition: rotate .75s cubic-bezier(.3, 1.25, .4, 1); }
   .logo.open > .mark { rotate: 360deg; }
-  .status:is(:hover, :focus-visible) .switch .mark { rotate: 360deg; }
+  @media (hover: hover) { .status:is(:hover, :focus-visible) .switch .mark { rotate: 360deg; } }
   .door .status { opacity: 0; transition: opacity .25s; }
   .door .open .status, .landing .door .status { opacity: 1; }
   .door .open .status { transition-delay: .45s; }
@@ -206,44 +254,53 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
   .hello .door.in .logo { transition: translate .5s cubic-bezier(.3, .9, .3, 1); }
   .landing .door .logo { transition: translate .7s cubic-bezier(.6, 0, .15, 1), scale .7s cubic-bezier(.6, 0, .15, 1); }
   .landing .door::before { opacity: 0; transition: opacity .4s .3s; }
-  @media (min-width: 600px) { .logo:is(:hover, :focus-visible) .mark { rotate: 360deg; } }
+  @media (min-width: 600px) and (hover: hover) { .logo:is(:hover, :focus-visible) .mark { rotate: 360deg; } }
   .star path { transition: translate .7s var(--spring); }
-  .star:hover path { translate: var(--burst); }
+  @media (hover: hover) { .star:hover path { translate: var(--burst); } }
   .star.again path { animation: again .9s cubic-bezier(.2, .85, .2, 1); }
   /* Звёздочка у названия собирается, когда работа выезжает */
   .cap h2 .mark path { transition: translate .8s var(--spring) .2s, opacity .2s .2s; }
   .js .obj:not(.seen) + .cap h2 .mark path { translate: var(--from); opacity: 0; }
 
+  /* До показа стоит первый кадр со своим субтитром. В конце вместо ролика чёткий снимок того же кадра */
+  .js .strip .film:not(.hit) .first, .js .tour:not(.done) .first, .js .fly:not(.told, .still) .first { visibility: visible; }
+  .js .strip .film:not(.ready) .line { visibility: hidden; }
+  .js .strip .film:not(.ready) .line[data-line='s-eat'] { visibility: visible; }
+  .js .strip .film:not(.ready) .cursor { opacity: 0; }
+  .strip .film.hit video { opacity: 0; }
   .film.aim .cursor { transition: translate 1.1s cubic-bezier(.5, 0, .2, 1), opacity .2s; }
   .film.hit .cursor { animation: press .25s; }
   @keyframes press { 45% { scale: .8; } }
 
-  /* Лендинги: главная, конференция, уличные стенды, потом пустой шаблон. Он заполняется, садится в стену, и мимо едут все остальные */
+  /* Ушли с середины сцены: она ждёт на том же месте */
+  .obj.seen.off * { animation-play-state: paused !important; }
+
+  /* Design Hub: предметы вылетают из той точки экрана, где их только что скачали, бобёр выглядывает из-за кромки */
+  .tour.ready:not(.done) video { opacity: 1; }
+  .tour .pop { transition: translate .7s var(--spring), scale .7s var(--spring), rotate .7s var(--spring), opacity .12s; }
+  .js .tour:not(.done) .pop:not(.out) { translate: calc(-50% + var(--o) * var(--fx) * var(--k)) calc(-50% + var(--o) * var(--fy)); scale: .3; rotate: 0deg; opacity: 0; }
+  .tour .beaver { transform-origin: 50% 88%; transition: scale .7s var(--spring), opacity .12s; }
+  .js .tour:not(.done) .beaver:not(.out) { scale: .2; opacity: 0; }
+
+  /* Лендинги: пустой шаблон стоит, заполняется, и камера отъезжает. Страница и её плитка в стене уменьшаются по одной кривой
+     вокруг одной точки, поэтому совпадают в каждом кадре. Крупная страница свёрстана большой и только уменьшается, иначе Safari её размоет */
+  .js .sites { --t: 2.35s; --pull: 1.6s var(--t) cubic-bezier(.6, 0, .15, 1); --big: calc(var(--lw) * 1532 / 662); }
+  .js .sites .lead { visibility: visible; transform-origin: 0 0; }
   .js .sites:not(.go) .wall { visibility: hidden; }
-  .js .sites:not(.go) .lead { visibility: visible; }
-  .js .sites:not(.go) .page:not(.p1) { translate: 0 var(--lh); }
-  .go .wall { animation: appear .25s 3.65s backwards; }
-  .go .up { animation: up 1.7s 3.6s cubic-bezier(.2, .7, .15, 1) backwards; }
-  .go .down { animation: down 1.7s 3.6s cubic-bezier(.2, .7, .15, 1) backwards; }
+  .js .sites:not(.go) .fresh { visibility: hidden; }
+  /* Окно едет вниз, страница в нём с той же скоростью вверх: она открывается сверху и не двигается. Анимируются только сдвиг, масштаб и прозрачность */
+  .go .fresh { animation: open 1.15s .3s cubic-bezier(.45, 0, .3, 1) backwards; }
+  .go .fresh .page { animation: stand 1.15s .3s cubic-bezier(.45, 0, .3, 1) backwards; }
+  @keyframes open { from { translate: 0 -100%; } }
+  @keyframes stand { from { translate: 0 100%; } }
+  .go .crop { animation: appear .45s calc(var(--t) + .15s) backwards; }
+  .go .wall { transform-origin: calc(var(--o) * (var(--col) * 684 + 331) / 1532) calc(var(--o) * 1099 / 1532); animation: pull var(--pull) backwards; }
   @keyframes appear { from { opacity: 0; } }
-  @keyframes up { from { transform: translateY(calc(100% - var(--o))); } }
-  @keyframes down { from { transform: translateY(calc(var(--o) - 100%)); } }
-  .lead { transform-origin: 0 0; }
-  .go .lead { animation: seat .6s 3.7s cubic-bezier(.5, 0, .15, 1) both, shown 5.4s step-end; }
-  @keyframes seat { to { translate: calc(var(--o) * (var(--col) * 684 / 1532 - ((var(--cols) * 684 - 22) / 1532 - var(--lw)) / 2)) calc(var(--o) * 888 / 1532 - (var(--o) - var(--lh)) / 2); scale: calc(662 / 1532 / var(--lw)); box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 0 0 rgb(22 6 9 / 0); } }
-  @keyframes shown { from { visibility: visible; } }
-  .go .p1 { animation: read .5s .3s var(--read) forwards; }
-  .go .p2 { animation: next .32s .72s var(--next) backwards, read .5s .98s var(--read) forwards; }
-  .go .p3 { animation: next .32s 1.4s var(--next) backwards, read .5s 1.66s var(--read) forwards; }
-  .go .p4 { animation: next .32s 2.08s var(--next) backwards, visit 1.4s 2.7s forwards; }
-  .go .p5 { animation: fill 1.05s 2.5s both, visit 1.4s 2.7s forwards; }
-  .page { --read: cubic-bezier(.6, 0, .2, 1); --next: cubic-bezier(.2, .8, .2, 1); }
-  @keyframes next { from { translate: 0 var(--lh); } }
-  @keyframes read { to { transform: translateY(calc(var(--lh) * -1.25)); } }
-  /* Вниз до фото и обратно к первому экрану */
-  @keyframes visit { 0% { animation-timing-function: cubic-bezier(.5, 0, .2, 1); } 36%, 71% { transform: translateY(calc(var(--lh) * -3.2)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } }
-  /* Настоящая страница проявляется поверх шаблона сверху вниз */
-  @keyframes fill { from { clip-path: inset(0 0 100%); } 25% { clip-path: inset(0 0 80%); } 55% { clip-path: inset(0 0 34%); } to { clip-path: inset(0); } }
+  @keyframes pull { from { translate: calc(var(--o) * ((var(--cols) * 684 - 22) / 2 - var(--col) * 684 - 331) / 1532) calc(var(--o) * (766 - 1099) / 1532); scale: var(--big); } }
+  .go .lead { animation: seat var(--pull) forwards; }
+  @keyframes seat { to { translate: calc(var(--o) * (var(--col) * 684 / 1532 - ((var(--cols) * 684 - 22) / 1532 - var(--lw)) / 2)) calc(var(--o) * 888 / 1532 - (var(--o) - var(--lh)) / 2); scale: calc(1 / var(--big)); } }
+  .go .lead::before { animation: fade var(--pull) forwards; }
+  @keyframes fade { to { opacity: 0; } }
 
   /* Облёт по шагам: пусто, load, go, fan, shut, show. Пока форма на месте, она стоит посередине в полный рост */
   .app { transition: translate .6s cubic-bezier(.3, .9, .3, 1), scale .6s cubic-bezier(.3, .9, .3, 1); }
@@ -274,26 +331,50 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
   .fly[data-step='go'] .cursor { opacity: 1; animation: press .2s; }
   /* Мирончик меняет позы посередине, каждая улетает на своё место. Потом спускается он сам */
   .js .obj:not(.seen) .sticker { opacity: 0; }
-  .js .seen .sticker { animation: pose 1ms var(--at) both, deal .5s calc(var(--at) + var(--hold)) cubic-bezier(.2, 1.1, .35, 1) both; }
+  /* Первая поза ждёт посередине ещё до показа */
+  .js .obj:not(.seen) .sticker:first-of-type { opacity: 1; translate: calc(var(--o) * (var(--w) / 2 - var(--x))) calc(var(--o) * (.52 - var(--y))); scale: 1; rotate: 0deg; }
+  .js .seen .sticker { animation: pose 1ms var(--at) backwards, deal .5s calc(var(--at) + var(--hold)) cubic-bezier(.2, 1.1, .35, 1) backwards; }
+  .js .seen .sticker:first-of-type { animation: deal .5s calc(var(--at) + var(--hold)) cubic-bezier(.2, 1.1, .35, 1) backwards; }
   @keyframes pose { from { opacity: 0; } }
-  @keyframes deal { from { translate: calc(var(--o) * (var(--w) / 2 - var(--x))) calc(var(--o) * (.52 - var(--y))); scale: calc(.86 / var(--s)); rotate: 0deg; z-index: 1; } }
+  @keyframes deal { from { translate: calc(var(--o) * (var(--w) / 2 - var(--x))) calc(var(--o) * (.52 - var(--y))); scale: 1; rotate: 0deg; z-index: 1; } }
   .js .obj:not(.seen) .rope { opacity: 0; }
   .js .seen .rope { animation: drop 1s 1.95s var(--spring) backwards; }
   @keyframes drop { from { translate: -50% -45%; opacity: 0; } 12% { opacity: 1; } }
   .run .seen .rope { animation-name: drop-in; }
   @keyframes drop-in { from { translate: -50% -115%; } }
 
-  .stack img { transition: transform .45s var(--spring), translate .3s, opacity .22s; }
-  .stack .away { transition-duration: .23s; transition-timing-function: ease-in; }
-  .stack.drag img:not(.away) { transition: transform .45s var(--spring); }
+  .stack img { transition: transform .45s var(--spring), translate .45s var(--spring), rotate .45s var(--spring); }
+  .stack.drag img { transition: transform .1s ease-out; }
+  .dots i { transition: background-color .2s; }
+  .letters b { transform-origin: 50% 80%; transition: scale .4s var(--spring), color .15s; }
+  .stack .away { transition: none !important; }
+
+  /* Нажатие: сжимается сразу, отпускает на пружине */
+  .star, .stack, .hand video, .status .switch, .tale .foot, .paint label { transition: scale .4s var(--spring); }
+  .star:active { scale: .9; }
+  .stack:active { scale: .985; }
+  .hand video { transform-origin: 40% 100%; }
+  .hand:active video { scale: .97; }
+  .status:active .switch { scale: .9; }
+  .paint label:active { scale: .96; }
+  /* Сжимается вся подпись: у самой кнопки зона нажатия растянута на неё и сузилась бы */
+  .tale .foot { transform-origin: 0 50%; }
+  .tale .foot:has(button:active) { scale: .98; }
+  :is(.star, .stack, .paint label):active, .tale .foot:has(button:active), .hand:active video, .status:active .switch { transition: scale .09s ease-out; }
   .js .obj:not(.seen) .stack img { transform: translateX(0) rotate(0); }
 
-  .hand { transition: translate .9s var(--spring); }
-  .js .obj:not(.seen) .hand { translate: 0 102%; }
-  .seen .hand img { transform-origin: 50% 100%; animation: wave 1.2s ease-in-out .8s; }
-  .hand:hover img, .hand.wave img { animation: wave2 1.2s ease-in-out; }
-  @keyframes wave { 20%, 60% { rotate: -9deg; } 40%, 80% { rotate: 8deg; } }
-  @keyframes wave2 { 20%, 60% { rotate: -9deg; } 40%, 80% { rotate: 8deg; } }
+  /* Рука выныривает снизу по дуге: с разгона проскакивает своё место, вытягивается и оседает. Кисть и пальцы двигаются в самом ролике */
+  .hand { transform-origin: calc(var(--o) * .25) 130%; }
+  .js .hand:not(.up) { visibility: hidden; }
+  .hand.up { animation: emerge .85s both; }
+  .hand.down { animation: duck .3s cubic-bezier(.5, 0, .8, .4) both; }
+  @keyframes duck { 30% { translate: 0 -1.5%; scale: .985 1.02; } to { translate: 0 108%; rotate: 9deg; } }
+  @keyframes emerge {
+    0% { translate: 0 108%; rotate: 13deg; scale: .96 1.05; animation-timing-function: cubic-bezier(.2, .65, .35, 1); }
+    45% { translate: 0 -1%; rotate: -3deg; scale: .985 1.03; animation-timing-function: ease-in-out; }
+    72% { translate: 0 .8%; rotate: 1.2deg; scale: 1.01 .985; animation-timing-function: ease-in-out; }
+    100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  }
 }
 @keyframes again { 0% { translate: 0; } 35% { translate: var(--from); } 100% { translate: 0; } }
 
@@ -313,7 +394,8 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .contact .foot .mark { color: #fff; }
 .contact-mark { position: absolute; width: 64vw; height: 58.4vw; max-width: none; right: -16vw; top: -12vw; color: var(--ink); }
 .contact-main { display: inline-block; font-size: clamp(2.6rem, 9vw, 9.6rem); font-weight: 700; letter-spacing: var(--track); line-height: 1; text-decoration-thickness: .045em; text-underline-offset: .14em; }
-.contact-main:hover { text-decoration-thickness: .075em; }
+@media (hover: hover) { .contact-main:hover { text-decoration-thickness: .075em; } }
+.contact-main:active { text-decoration-thickness: .1em; }
 .contact .foot { font-size: var(--step-3); margin-top: 1.4em; }
 .contact ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: clamp(56px, 8vw, 130px); }
 .contact li a { display: block; padding-block: 8px; }
@@ -428,7 +510,8 @@ figcaption { color: var(--soft); text-align: center; }
 .ph.a { clip-path: inset(26.6% 34.6% 17% 1.4% round 1.2%); }
 .ph.b { clip-path: inset(26.6% 1.6% 17% 67% round 1.2%); }
 /* Все лендинги на одном листе, см. Hundred.astro */
-.hundred { --g: clamp(2px, .3vw, 5px); --cols: 13; --rows: 9; margin-top: clamp(28px, 3.4vw, 56px); }
+/* Пока камера близко, лист увеличен в восемь раз. overflow-y не даёт ему удлинить страницу, а 12px сверху оставляют место тени под курсором */
+.hundred { --g: clamp(2px, .3vw, 5px); --cols: 13; --rows: 9; margin-top: calc(clamp(28px, 3.4vw, 56px) - 12px); padding-top: 12px; overflow-y: clip; }
 .hundred p { color: var(--soft); margin-top: 18px; text-wrap: pretty; }
 .view-of { position: relative; }
 .field { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: var(--g); }
@@ -456,7 +539,7 @@ figcaption { color: var(--soft); text-align: center; }
 /* Экран приближается к поиску: --zx и --zy точка приближения, --z1 на вводе слова, --z2 на списке */
 .zoom { --zx: 50%; --z1: 2; --z2: 1.38; position: absolute; inset: 0; transform-origin: var(--zx) 25%; transform: scale(var(--z2)); }
 .now .screen img { position: absolute; inset: 0; }
-.typed { position: absolute; left: 31%; top: 23.2%; width: 3.6%; height: 4.4%; background: #fff; transform-origin: right; transform: scaleX(0); }
+.typed { position: absolute; left: 31%; top: 23.2%; width: 16%; height: 4.4%; background: #fff; transform-origin: right; transform: scaleX(0); }
 .bit { position: absolute; z-index: 3; left: calc(var(--o) * (var(--c) + var(--dx))); top: calc(var(--o) * var(--dy)); translate: -50% -50%; font-size: max(calc(var(--o) * .034), 13px); line-height: 1.25; }
 .bit > * { rotate: var(--t); }
 .say { width: max-content; max-width: 17em; padding: .6em .95em .65em; border-radius: 1.2em 1.2em 1.2em .3em; background: #ecebed; box-shadow: 0 0 0 2px #fff; }
@@ -492,7 +575,7 @@ figcaption { color: var(--soft); text-align: center; }
 .set svg { width: 50%; }
 .paint fieldset { display: flex; gap: 12px; border: 0; padding: 0; margin: clamp(20px, 2.4vw, 36px) 0 0; }
 .paint label { position: relative; cursor: pointer; border-radius: 16px; padding: 5px; box-shadow: 0 0 0 1px #c9c3c5; }
-.paint label:hover { box-shadow: 0 0 0 1px var(--ink); }
+@media (hover: hover) { .paint label:hover { box-shadow: 0 0 0 1px var(--ink); } }
 .paint label:has(:checked) { box-shadow: 0 0 0 3px var(--ink); }
 .paint label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; }
 .paint input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -557,6 +640,13 @@ figcaption { color: var(--soft); text-align: center; }
   .now .scene { position: static; }
   @media (min-width: 1000px) { .tale { --rest: 236px; } .tale:is(.flythrough, .miron) { --rest: 200px; } .tale.whatchasay { --rest: 228px; } }
   @media (min-width: 1000px) { .tale.design-hub .scene { margin-top: calc(var(--o) * -.11); } }
+  /* Заголовок и описание занимают разное число строк, поэтому здесь предмет меряется по месту, которое осталось между ними и подписями */
+  .tale.landings .scene { container-type: size; }
+  .tale.landings .scene > * { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc(100cqh - 20px)); }
+  @media (max-width: 999px) {
+    .tale.whatchasay .scene { container-type: size; }
+    .tale.whatchasay .scene > * { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100cqh - 16px) / 1.12)); }
+  }
   .now .monitor > * { z-index: 2; }
   .now .won { z-index: 4; }
   .now .scene > * { z-index: 2; }
@@ -581,8 +671,10 @@ figcaption { color: var(--soft); text-align: center; }
   @keyframes burst { from { translate: calc(var(--o) * var(--x) * var(--k) * -1) calc(var(--o) * (.5 - var(--y))); scale: .2; opacity: 0; } 30% { opacity: 1; } }
   @keyframes zoom { from { transform: scale(1); } 30%, 62% { transform: scale(var(--z1)); } }
   /* Сначала меняется только строка поиска, потом весь экран */
-  @keyframes found { from { opacity: 0; clip-path: inset(23% 28% 71.8% 28.2%); } 1%, 80% { opacity: 1; clip-path: inset(23% 28% 71.8% 28.2%); } to { clip-path: inset(0); } }
-  @keyframes typed { from { transform: scaleX(1); } }
+  @keyframes found { from { opacity: 0; clip-path: inset(23% 28% 71.8% 28.2%); } .1%, 80% { opacity: 1; clip-path: inset(23% 28% 71.8% 28.2%); } to { clip-path: inset(0); } }
+  /* Заслонка закрывает всю подсказку «Лого, КП…» и только в момент набора: картинка со словом может нарисоваться на кадр позже. Шаги стоят на просветах между буквами */
+  .k.typed { animation-fill-mode: none; }
+  @keyframes typed { from { transform: scaleX(1); } 22% { transform: scaleX(.944); } 46% { transform: scaleX(.889); } 70% { transform: scaleX(.851); } to { transform: scaleX(0); } }
   .bit { --e: cubic-bezier(.55, 0, .8, .5); --sx: var(--dx); --sy: var(--dy); }
   @keyframes into { 88% { opacity: 1; } to { transform: translate(calc(var(--o) * var(--sx) * -1), calc(var(--o) * (.37 - var(--sy)))) scale(.12); opacity: 0; } }
   .won { --e: cubic-bezier(.2, .9, .3, 1); }
@@ -593,6 +685,8 @@ figcaption { color: var(--soft); text-align: center; }
     /* Сообщения стоят над монитором и под ним, поэтому вся сцена выше его почти вдвое */
     .tale.design-hub { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100svh - var(--head) - var(--h) - var(--peek) - 232px) / 1.57)); }
     .tale { --rest: 260px; }
+    /* На самых узких телефонах подписи занимают на строку больше */
+    @media (max-width: 374px) { .tale { --rest: 276px; } .tale.design-hub { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100svh - var(--head) - var(--h) - var(--peek) - 262px) / 1.57)); } }
     .bit { --sx: var(--mx); --sy: var(--my); }
     @keyframes won { from { transform: translate(calc(var(--o) * .45), calc(var(--o) * -.36)) scale(.09); opacity: 0; } 8% { opacity: 1; } }
   }
@@ -609,6 +703,27 @@ figcaption { color: var(--soft); text-align: center; }
 @keyframes star-out { from { --star-out: .0008; } to { --star-out: 1.5; } }
 @keyframes star-in { from { --star-in: 0; } to { --star-in: .8; } }
 @keyframes turn { from { --turn: -80deg; } to { --turn: 0deg; } }
+/* Курсор-точка, его ставит скрипт из Base.astro. Первый слой точка, второй кольцо для ссылок. Тонкий белый край держит их видимыми на тёмном */
+.spot { position: fixed; left: 0; top: 0; z-index: 20; width: 0; height: 0; pointer-events: none; visibility: hidden; }
+.spot i { position: absolute; border-radius: 50%; }
+.spot i:first-child { inset: -6px; background: var(--burgundy); box-shadow: 0 0 0 1.5px #fff; }
+.spot i:last-child { inset: -20px; border: 1.5px solid var(--burgundy); box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff; scale: .3; opacity: 0; }
+.spot.ring i:first-child { scale: .3; opacity: 0; }
+.spot.ring i:last-child { scale: 1; opacity: 1; }
+.spot.press i:first-child { scale: .7; }
+.spot.press.ring i:last-child { scale: .8; }
+/* Над колодой по бокам точки две галочки: её листают в обе стороны */
+.spot::before, .spot::after { content: ''; position: absolute; top: -5px; width: 10px; height: 10px; border: solid var(--burgundy); border-width: 2.5px 0 0 2.5px; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); opacity: 0; }
+.spot::before { left: -14px; rotate: -45deg; }
+.spot::after { left: 4px; rotate: 135deg; }
+.spot.flip::before { translate: -14px 0; opacity: 1; }
+.spot.flip::after { translate: 14px 0; opacity: 1; }
+.spotted, .spotted * { cursor: none !important; }
+.spotted .spot { visibility: visible; will-change: translate; view-transition-name: spot; }
+@media (prefers-reduced-motion: no-preference) {
+  .spot i { transition: scale .2s cubic-bezier(.2, .7, .3, 1), opacity .12s; }
+  .spot::before, .spot::after { transition: translate .2s cubic-bezier(.2, .7, .3, 1), opacity .12s; }
+}
 .ink { position: fixed; inset: 0; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* Сам переход разрешён в Base.astro */
@@ -618,6 +733,9 @@ figcaption { color: var(--soft); text-align: center; }
   ::view-transition-group(ink) { z-index: 1; background: var(--burgundy); clip-path: polygon(evenodd, calc(var(--x, 50vw) + (-127 * var(--c) - -539 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -539 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (95 * var(--c) - -539 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (95 * var(--s) + -539 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (95 * var(--c) - -190 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (95 * var(--s) + -190 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (308 * var(--c) - -402 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (308 * var(--s) + -402 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (588 * var(--c) - -402 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (588 * var(--s) + -402 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (191 * var(--c) - -7 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (191 * var(--s) + -7 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (180 * var(--c) - 29 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (180 * var(--s) + 29 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (543 * var(--c) - 29 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (543 * var(--s) + 29 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (418 * var(--c) - 295 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (418 * var(--s) + 295 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (119 * var(--c) - 155 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (119 * var(--s) + 155 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (119 * var(--c) - 524 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (119 * var(--s) + 524 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-105 * var(--c) - 524 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-105 * var(--s) + 524 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-105 * var(--c) - 213 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-105 * var(--s) + 213 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-275 * var(--c) - 389 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-275 * var(--s) + 389 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-578 * var(--c) - 389 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-578 * var(--s) + 389 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-229 * var(--c) - 29 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-229 * var(--s) + 29 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-229 * var(--c) - -12 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-229 * var(--s) + -12 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-440 * var(--c) - -12 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-440 * var(--s) + -12 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-566 * var(--c) - -83 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-566 * var(--s) + -83 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-440 * var(--c) - -288 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-440 * var(--s) + -288 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-127 * var(--c) - -118 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -118 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-127 * var(--c) - -539 * var(--s)) * var(--star-out) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -539 * var(--c)) * var(--star-out) * 1vmax), calc(var(--x, 50vw) + (-127 * var(--c) - -539 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -539 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (95 * var(--c) - -539 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (95 * var(--s) + -539 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (95 * var(--c) - -190 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (95 * var(--s) + -190 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (308 * var(--c) - -402 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (308 * var(--s) + -402 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (588 * var(--c) - -402 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (588 * var(--s) + -402 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (191 * var(--c) - -7 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (191 * var(--s) + -7 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (180 * var(--c) - 29 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (180 * var(--s) + 29 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (543 * var(--c) - 29 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (543 * var(--s) + 29 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (418 * var(--c) - 295 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (418 * var(--s) + 295 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (119 * var(--c) - 155 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (119 * var(--s) + 155 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (119 * var(--c) - 524 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (119 * var(--s) + 524 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-105 * var(--c) - 524 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-105 * var(--s) + 524 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-105 * var(--c) - 213 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-105 * var(--s) + 213 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-275 * var(--c) - 389 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-275 * var(--s) + 389 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-578 * var(--c) - 389 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-578 * var(--s) + 389 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-229 * var(--c) - 29 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-229 * var(--s) + 29 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-229 * var(--c) - -12 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-229 * var(--s) + -12 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-440 * var(--c) - -12 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-440 * var(--s) + -12 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-566 * var(--c) - -83 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-566 * var(--s) + -83 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-440 * var(--c) - -288 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-440 * var(--s) + -288 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-127 * var(--c) - -118 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -118 * var(--c)) * var(--star-in) * 1vmax), calc(var(--x, 50vw) + (-127 * var(--c) - -539 * var(--s)) * var(--star-in) * 1vmax) calc(var(--y, 50vh) + (-127 * var(--s) + -539 * var(--c)) * var(--star-in) * 1vmax)); }
   ::view-transition-group(product) { z-index: 2; animation-duration: .85s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
   ::view-transition-group(head) { z-index: 3; }
+  ::view-transition-group(spot) { z-index: 4; animation: none; }
+  ::view-transition-old(spot) { display: none; }
+  ::view-transition-new(spot) { animation: none; }
 }
 
 

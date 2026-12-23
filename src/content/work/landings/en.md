@@ -1,6 +1,6 @@
 ---
 title: "Mirex landing pages"
-line: "one template, over a hundred pages on Tilda"
+line: "Tilda templates for putting together standard landing pages"
 order: 4
 page: true
 what: "A branded Tilda template behind more than a hundred pages"
