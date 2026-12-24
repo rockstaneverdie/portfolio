@@ -1,24 +1,24 @@
 ---
 title: "Design Hub"
-line: "logos, templates and icons in one place"
+line: "a site with the MIREX logos, templates and icons"
 order: 2
 page: true
-what: "A site for MIREX staff: logos, templates and icons"
+what: "A site with logos, templates and icons for MIREX staff"
 was: "People looked for the logo in folders and chats"
 now: "Type “logo” and download it"
-problem: "Everyone who makes content needs logos, templates and icons, and those sat in folders and chats. To find out which version was the latest, you had to ask. In September I put everything on one site, but the first version wasn’t very easy to use, so I redid it."
+problem: "Files used to lie around on a drive, in folders and in chats, and nobody knew where the latest logo was. In September I put everything on one site. The first version wasn’t very easy to use, so I redid it."
 moves:
-  - title: "A new first screen"
-    text: "The first version opened with “Everything a MIREX designer needs”, though the site is for everyone. The search sat below that, and the sections were just cards with names. Now the site asks what you need, the cursor is already in the search, and the cards show what’s inside."
+  - title: "A new home page"
+    text: "The old home page said “Everything a MIREX designer needs”, though it isn’t only designers who use the site. Now it asks “What do you need?” and the search is right there. The cards show what’s in each section, before they only had names."
   - title: "Ordinary names"
-    text: "Designers know what “assets” and “guidelines” are, but everyone uses this site. I renamed the sections so nobody has to ask."
+    text: "Designers know what “assets” and “guidelines” are, everyone else had to ask. I gave the sections simpler names."
   - title: "Icons your way"
-    text: "A post needs one kind of icon, a deck needs quite another. So everyone picks the colour, backing, line weight and size themselves, and all 1,780 change at once. You can change the colour here too."
-  - title: "Every format under the logo"
-    text: "PNG, SVG and PDF download in one click. For a chat or a deck you can just copy the logo and paste it. You no longer have to ask a designer for the vector file."
+    text: "You can change the colour, backing, line weight and size, and all 1,780 icons change at once. Try the colour right here."
+  - title: "Any logo format"
+    text: "You can download a PNG, SVG or PDF. Or just copy the logo and paste it into a chat or a deck."
 result: "The whole company brand in one place"
 after: "Everyone who makes content at MIREX uses it."
-role: "My role: idea, design and code"
+role: "I came up with it, designed it and built it"
 links:
   - ["design.mirex.site", "https://design.mirex.site"]
 ---

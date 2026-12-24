@@ -6,11 +6,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (document.documentElement.classList.contains('hello')) await new Promise((r) => addEventListener('hello', r, { once: true }));
 
 // Сцена начинается, когда видна половина предмета: пока он доезжает до середины, всё уже движется. Пауза, когда осталось меньше трети.
-// WhatchaSay ждёт 85%: на широком экране половина видна сразу, и ролик прошёл бы до прокрутки.
-// В столбце на экран попадают сразу две работы, поэтому нижняя четверть экрана не считается
+// WhatchaSay на широком экране ждёт 85%: половина там видна сразу, и ролик прошёл бы до прокрутки.
+// В столбце на экран попадают сразу две работы, поэтому нижняя четверть экрана не считается. На телефоне работа видна почти одна, там хватает десятой части
 const stage = (el: Element, on: () => void, off = () => {}) => {
   let io: IntersectionObserver | undefined, was: boolean | undefined;
-  const enough = el.closest('.whatchasay') ? 0.85 : 0.5;
+  const enough = el.closest('.whatchasay') && innerWidth > 760 ? 0.85 : 0.5;
   const watch = () => {
     const run = !!el.closest('.run');
     if (run === was) return;
@@ -19,7 +19,7 @@ const stage = (el: Element, on: () => void, off = () => {}) => {
     io = new IntersectionObserver((list) => {
       const r = list[list.length - 1].intersectionRatio;
       if (r >= enough) on(); else if (r < 0.33) off();
-    }, { threshold: [0, 0.33, enough], rootMargin: run ? '0px' : '0px 0px -25% 0px' });
+    }, { threshold: [0, 0.33, enough], rootMargin: run ? '0px' : `0px 0px ${innerWidth > 760 ? -25 : -10}% 0px` });
     io.observe(el);
   };
   watch();
@@ -33,7 +33,7 @@ const ahead = new IntersectionObserver((list) => list.forEach((x) => {
   ahead.unobserve(x.target);
   [x.target, x.target.nextElementSibling].forEach((i) => {
     i?.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; if (m.offsetWidth) m.decode().catch(() => {}); });
-    if (!calm) i?.querySelectorAll('video').forEach((v) => { v.preload = 'auto'; });
+    if (!calm) i?.querySelectorAll('video').forEach((v) => { if (v.offsetWidth) v.preload = 'auto'; });
   });
 }));
 all('.item').forEach((i) => ahead.observe(i));
@@ -81,6 +81,15 @@ all('.film:not(.tale .film)').forEach((f) => {
 // Design Hub: ролик идёт один раз, предметы с data-at выходят в свою секунду
 const finish = (m: HTMLElement) => m.classList.add('done');
 all('.tour').forEach((m) => {
+  // На телефоне вместо ролика с монитором настоящая мобильная версия: в поиск пишут «лого», и файлы вылетают. Шаги в phone.css
+  const pocket = m.querySelector<HTMLElement>('.pocket');
+  if (pocket?.offsetWidth) {
+    if (calm) return finish(m);
+    stage(m, () => {
+      Promise.race([Promise.all([...pocket.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]).then(() => m.classList.add('go', 'done'));
+    });
+    return;
+  }
   const v = m.querySelector('video')!;
   let items = [...m.querySelectorAll<HTMLElement>('[data-at]')];
   if (calm) return finish(m);
@@ -109,7 +118,7 @@ all('.fly:not(.told)').forEach((f) => {
   let seen = false, timer = 0, since = 0, at = 0;
   const roll = () => { if (f.dataset.step === 'show' && seen && !v.ended) v.play().catch((e) => { if (e.name === 'NotAllowedError') f.classList.add('still'); }); };
   const steps: [string, number][] = [['load', 100], ['go', 1100], ['fan', 1330], ['shut', 2180], ['show', 2400]];
-  // at: сколько сцена уже прошла. Ушли с середины: время стоит, вернулись: идёт дальше
+  // at: сколько сцена уже прошла, since: когда пошла, 0 значит стоит. Ушли с середины: время стоит, вернулись: идёт дальше
   const walk = () => {
     if (!steps.length) return roll();
     since = performance.now();
@@ -117,8 +126,21 @@ all('.fly:not(.told)').forEach((f) => {
   };
   // 24 кадра × 1.25 = ровно 30 в секунду: на экранах 60 и 120 Гц каждый кадр стоит одинаково долго
   v.defaultPlaybackRate = v.playbackRate = 1.25;
-  stage(f, () => { if (!seen) { seen = true; walk(); } }, () => {
-    if (seen && steps.length) { clearTimeout(timer); at += performance.now() - since; }
+  // Сцена идёт по таймеру, поэтому сначала ждёт, пока картинки распакованы, а ролик готов показать первый кадр.
+  // .set заранее кладёт фото на свои слои: иначе видеокарта получает их все разом, и первые кадры пропадают
+  let ready: Promise<unknown> | undefined;
+  const load = () => ready ??= Promise.race([
+    Promise.all([
+      ...[...f.querySelectorAll('img')].filter((i) => i.offsetWidth).map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); }),
+      // До видео ещё две секунды сцены, а айфон может не грузить его заранее, поэтому долго не ждём
+      new Promise<void>((r) => { if (v.readyState > 2) return r(); v.preload = 'auto'; v.addEventListener('canplay', () => r(), { once: true }); setTimeout(r, 900); }),
+    ]),
+    new Promise((r) => setTimeout(r, 3500)),
+  ]).then(() => { f.classList.add('set'); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
+  v.addEventListener('ended', () => f.classList.remove('set'));
+  stage(f, () => { if (!seen) { seen = true; load().then(() => { if (seen && !since) walk(); }); } }, () => {
+    if (since && steps.length) { clearTimeout(timer); at += performance.now() - since; }
+    since = 0;
     seen = false;
     v.pause();
   });

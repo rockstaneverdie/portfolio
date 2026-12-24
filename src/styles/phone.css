@@ -1,7 +1,7 @@
 /* Телефон. Отдельная вёрстка страниц работ: сцены собраны под вертикальный экран, решения листаются вбок по одному.
    Подключается после site.css, поэтому здесь можно просто переписывать */
 .bars, .onward, .tabs, .pocket, .mini, .note, .next small { display: none; }
-.flip { display: contents; }
+.flip, .say-why { display: contents; }
 
 @media (max-width: 760px) {
   /* Отсвет у верхнего края сходит на нет: строка состояния айфона белая, и иначе под ней видна граница */
@@ -46,7 +46,7 @@
   .pocket > div { position: absolute; inset: 0 0 auto; transform: translateY(calc(var(--wide) * -.225)); }
   .pocket img { width: 100%; }
   .pocket img + img { position: absolute; inset: 0; }
-  .pocket .typed { left: 15.500%; top: 8%; width: 18%; height: 7.600%; }
+  .pocket .typed { left: 16.200%; top: 17.500%; width: 57%; height: 7.200%; }
   .tale.design-hub .won { left: 50%; top: calc(var(--o) * .9); width: 60%; padding: 22px 20px; border-radius: 16px; }
 
   /* Облёты: та же форма, но собранная крупно */
@@ -59,6 +59,76 @@
   .mini b { position: absolute; left: 7px; top: 7px; padding: .45em .6em; border-radius: 6px; background: rgb(30 26 27 / .86); }
   .mini strong { grid-column: 1 / -1; padding: 1.15em; border-radius: 12px; background: #06693a; font-size: .84rem; text-align: center; }
   .told .app .cursor { left: 62%; top: 88%; width: 6%; }
+
+  /* ——— Главная. Каждый предмет во всю ширину, внутри всё читается без приближения */
+  .strip { gap: 84px; padding-top: 22px; }
+  .strip .cap { padding-top: 22px; }
+  .strip .cap h2 { font-size: 2rem; }
+  .strip .cap .foot { font-size: 1.1rem; line-height: 1.35; }
+  .strip .intro { margin-bottom: -32px; }
+  .strip .intro .cap { padding-top: 14px; }
+  .strip .intro .foot { font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.05; }
+
+  /* WhatchaSay: сам фильм без ноутбука. В конце кадр наезжает на карточку */
+  .strip .whatchasay { --o: calc(var(--wide) * .77); }
+  .strip .laptop, .strip .laptop .screen { width: var(--wide); height: var(--o); margin: 0; }
+  .strip .laptop .screen { border: 0; border-radius: 20px; }
+  .strip .deck { display: none; }
+  .strip .film > :is(img, video) { object-position: 50% 0; transform-origin: 57% 3%; }
+  .strip .film .cursor { left: 56.800%; width: 6%; }
+  .strip .film .line[data-line='card'], .strip .film > img:first-child { scale: 2.08; }
+
+  /* Design Hub: его мобильная версия */
+  .strip .design-hub { --o: calc(var(--wide) * 1.06); }
+  .strip .monitor { width: var(--wide); }
+  .strip .monitor :is(.screen, .stand), .strip .beaver { display: none; }
+  .strip .pocket { inset: 0 4% 5%; }
+  .strip .pop { left: calc(var(--wide) * var(--px)); top: calc(var(--o) * var(--py)); rotate: var(--pa); }
+  .strip .pop.card { width: 56%; padding: 20px 18px; border-radius: 16px; }
+  .strip .pop.qr { width: 27%; border-radius: 14px; }
+  .strip .pop.tile { width: 14%; }
+  .strip .pop.tile:nth-of-type(odd) { display: none; }
+
+  /* Облёты: форма, в которую прилетают два кадра. --sw ширина кадра в ней, --sh высота, 50px кнопка */
+  .strip .flythrough { --o: var(--wide); }
+  .strip .fly { --sw: calc((var(--wide) - 34px) / 2); --sh: calc(var(--wide) * .5); --fan: .6; --vx: .04; --vy: .195; --vw: .92; width: var(--wide); }
+  .strip .app { --s: .8; --x: -.1; --y: -.21; width: var(--wide); height: calc(var(--sh) + 84px); aspect-ratio: auto; border-radius: 20px; }
+  .strip .app > img { display: none; }
+  .strip .app::after { inset: auto 12px 12px; width: auto; height: 50px; border-radius: 12px; }
+  .strip .mini { grid-template-rows: var(--sh) 50px; }
+  .strip .mini > div { background: #eef3f0; }
+  .strip .mini strong { display: grid; place-items: center; padding: 0; }
+  .strip :is(.shot, .mid) { --s: .72; width: var(--sw); border-radius: 12px; }
+  .strip .shot { height: var(--sh); aspect-ratio: auto; }
+  .strip .shot img { object-fit: cover; }
+  .strip .flight { border-radius: 16px; }
+  .strip .fly .cursor { --x: .1; --y: calc((var(--w) - 1) * .73); width: 7%; }
+
+  /* Лендинги: страница ровно той же ширины, что и текст */
+  .strip .landings { --r: .8786 !important; }
+  .strip .sites { --lw: .8786; }
+  .strip .crop { border-radius: 14px; }
+
+  /* Мирончик: стикеров меньше, но каждый крупнее */
+  .strip .miron { --o: calc(var(--wide) * 1.02); }
+  .strip .pile { --w: .98; width: var(--wide); }
+  .strip .pile .sticker { --x: calc(var(--px) * .98) !important; --y: var(--py) !important; --s: calc(var(--ps) * .98) !important; }
+  .strip .extra { display: none; }
+  .strip .rope { height: calc(var(--o) * .86); }
+
+  .strip .social { --o: calc(var(--wide) * 1.05); }
+  .strip .stack { width: var(--wide); }
+  .strip .social .cap { padding-top: 40px; }
+
+  .strip .koko { --o: min(var(--wide), 380px); }
+  /* Рука в ролике стоит левее середины кадра */
+  .strip .koko .obj { width: max-content; margin-inline: auto; translate: calc(var(--o) * .086); }
+
+  /* Резюме */
+  .resume { gap: 34px; }
+  .resume .me { width: 100%; border-radius: 20px; }
+  .resume dl { gap: 0; }
+  .resume dl div { grid-template-columns: 6rem minmax(0, 1fr); gap: 12px; padding-block: 14px; border-top: 1px solid #e6e1e2; font-size: 1.06rem; }
 
   /* ——— Рассказ. Проблема: первая фраза крупно, остальное обычным текстом */
   .why { gap: 14px; }
@@ -75,7 +145,7 @@
   .bars a::after { background: var(--burgundy); scale: 0 1; transform-origin: 0 50%; }
   .bars :is([data-past], [aria-current])::after { scale: 1; }
   /* Ряды общие на все шаги: заголовки, картинки и «дальше» стоят на одной высоте, сколько бы ни было текста */
-  .track { display: grid; grid: auto auto 1fr auto / auto-flow var(--step); gap: 0 16px; margin-inline: calc(var(--side) * -1); padding: 2px var(--side) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none; }
+  .track { display: grid; grid: auto auto auto / auto-flow var(--step); gap: 0 16px; margin-inline: calc(var(--side) * -1); padding: 2px var(--side) 6px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none; }
   .track::-webkit-scrollbar { display: none; }
   .steps .move, .steps .move.side, .did + .steps > .track > :first-child { display: grid; grid-row: 1 / -1; grid-template: subgrid / minmax(0, 1fr); gap: 0; align-items: start; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 20px; }
   /* От следующего шага справа видна только картинка: обрезки слов там мешают читать */
@@ -83,8 +153,9 @@
   .steps .move .row { display: contents; }
   .move h3 { order: 0; align-self: end; font-size: clamp(1.15rem, 5.3vw, 1.7rem); line-height: 1.12; padding-block: 2px 14px; outline: 0; }
   .move .view { order: 1; position: relative; display: grid; align-items: center; width: 100%; height: calc(var(--step) * var(--box, 1)); }
-  .move .row p { order: 2; margin-top: 18px; font-size: 1.06rem; line-height: 1.48; }
-  .onward { order: 3; display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e6e1e2; min-height: 62px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; text-decoration: none; }
+  .say-why { order: 2; display: block; }
+  .move .row p { margin-top: 18px; font-size: 1.06rem; line-height: 1.48; }
+  .onward { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e6e1e2; min-height: 62px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; text-decoration: none; }
   .onward small { grid-column: 1; font: 400 .9rem/1.2 var(--font-mark); letter-spacing: 0; color: var(--soft); }
   .onward span { grid-column: 1; font-size: 1.12rem; }
   .onward svg { grid-area: 1 / 2 / 3; width: 28px; color: var(--burgundy); }
@@ -164,12 +235,39 @@
   .tale .scene, .tale.design-hub .was .scene { container-type: size; padding: 0; }
   .tale { --tall: min(100cqh, 420px); }
   .tale .scene > * { --tall: min(100cqh, 420px); }
+  .strip .film.hit > :is(img, video) { transition: scale .9s .7s cubic-bezier(.5, 0, .15, 1); }
+  .js .strip .film:not(.hit) > :is(img, video) { scale: 1; }
+  /* Наезд начинается, когда карточка уже открылась */
+  .strip .film.hit video { scale: 2.08; }
+
+  .js .strip .tour:not(.go) .found { opacity: 0; }
+  .js .strip .tour:not(.go) .pocket > div { transform: none; }
+  .strip .go .found { animation: found-tall 1.45s .45s both; }
+  .strip .go .pocket > div { animation: lift-up .7s 1.95s cubic-bezier(.5, 0, .2, 1) backwards; }
+  .strip .go .typed { animation: typed .8s .45s step-end; }
+  .js .strip .tour:not(.go) .pop { opacity: 0; }
+  .strip .go .pop { animation: fly-out .7s var(--pt) var(--spring) backwards; }
+  @keyframes fly-out { from { translate: calc(-50% + var(--wide) * (.35 - var(--px))) calc(-50% + var(--o) * (.62 - var(--py))); scale: .2; rotate: 0deg; opacity: 0; } 15% { opacity: 1; } }
+
+  .js .strip .fly:is(:not([data-step]), [data-step='load'], [data-step='go']) .mini img { visibility: hidden; }
+  .js .strip .fly:not([data-step]) .shot { --s: 1; --y: .6; }
+  .strip .fly:is([data-step='load'], [data-step='go']) .shot { --s: 1; translate: calc(-50% + var(--to) * (var(--sw) + 10px) / 2) calc(-50% - 30px); }
+  .strip .fly .a { --to: -1; }
+  .strip .fly .b { --to: 1; }
+  .strip .fly[data-step='fan'] :is(.shot, .mid) { --s: .72; --y: .16; }
+  .strip .fly[data-step='fan'] .mid { --y: calc(.16 - (1 - var(--t) * var(--t)) * .16); }
+
+  /* Стена вокруг страницы видна с самого начала, поэтому над ней и под ней не пусто */
+  .js .strip .sites:not(.go) .wall { visibility: visible; transform-origin: calc(var(--o) * (var(--col) * 684 + 331) / 1532) calc(var(--o) * 1099 / 1532); translate: calc(var(--o) * ((var(--cols) * 684 - 22) / 2 - var(--col) * 684 - 331) / 1532) calc(var(--o) * (766 - 1099) / 1532); scale: var(--big); }
+  .strip .go .crop { animation: none; }
+
+  .track { transition: height .3s cubic-bezier(.3, .9, .3, 1); }
   .bit { --sx: var(--px); --sy: var(--py); }
   @keyframes into { 88% { opacity: 1; } to { transform: translate(calc(var(--wide) * var(--sx) * -1), calc(var(--o) * (.3 - var(--sy)))) scale(.12); opacity: 0; } }
   @keyframes won { from { transform: translate(calc(var(--wide) * -.26), calc(var(--o) * -.12)) scale(.2); opacity: 0; } 10% { opacity: 1; } }
   @keyframes lift-up { from { transform: none; } }
   /* Сначала меняется только строка поиска, потом весь экран */
-  @keyframes found-tall { from { opacity: 0; clip-path: inset(6.500% 4% 83% 4%); } .1%, 78% { opacity: 1; clip-path: inset(6.500% 4% 83% 4%); } to { clip-path: inset(0); } }
+  @keyframes found-tall { from { opacity: 0; clip-path: inset(15.600% 4.300% 73.600% 4.800%); } .1%, 78% { opacity: 1; clip-path: inset(15.600% 4.300% 73.600% 4.800%); } to { clip-path: inset(0); } }
   .bars a::after { transition: scale .35s cubic-bezier(.3, .9, .3, 1); }
   .bars [data-past]::after { transition: none; }
   .move :is(h3, .names, .row p, .onward) { transition: opacity .25s; }
@@ -180,4 +278,9 @@
   .site-head .wrap { gap: 10px; font-size: .8rem; }
   .logo, .brand { font-size: 1.1rem; }
   .tale.whatchasay .cell { bottom: -16px; }
+}
+
+/* На самых узких подпись встаёт над значением: длинные слова рядом не помещаются */
+@media (max-width: 374px) {
+  .resume dl div { grid-template-columns: 1fr; gap: 2px; }
 }

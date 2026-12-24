@@ -8,6 +8,8 @@ import kickFirst from '../assets/whatchasay/film/first.webp';
 import hubHome from '../assets/design-hub/home.webp';
 import tour from '../assets/design-hub/tour.mp4?url';
 import tourFirst from '../assets/design-hub/first.webp';
+import homeTall from '../assets/design-hub/m-home.webp';
+import foundTall from '../assets/design-hub/m-found.webp';
 import hubBeaver from '../assets/design-hub/pop/beaver.webp';
 import hubQr from '../assets/design-hub/pop/qr.webp';
 import hubLogo from '../assets/design-hub/pop/logo.svg?url';
@@ -57,6 +59,8 @@ const pile: [string, number, number, number, number][] = [
   ['12-obed', .19, .79, .4, -5], ['11-kofe', 1.72, .8, .37, 9], ['04-sdelano', .49, .79, .4, 8], ['08-soglasovano', 1.41, .8, .41, -8],
   ['15-rzhu', .72, .74, .37, -9], ['14-splyu', 1.18, .76, .36, 6], ['ny-03-shampanskoe', .36, .37, .34, 10], ['ny-07-zastryal-v-elke', 1.55, .37, .36, -4],
 ];
+// Те же стикеры на телефоне: центр в долях ширины и размер. Их меньше, зато они крупнее. Кого тут нет, тот на телефоне не показан
+const small: [number, number, number][] = [[.15, .13, .29], [.85, .12, .28], [.14, .38, .27], [.86, .37, .28], [.15, .63, .29], [.85, .62, .29], [.17, .88, .28], [.84, .88, .28], [.4, .87, .27], [.62, .89, .25]];
 // Показ начинается неторопливо и разгоняется: сколько миллисекунд каждая поза стоит в центре
 const gaps = pile.map((_, i) => Math.round(Math.max(62, 330 * .83 ** i)));
 // Первые семь поз заметно стоят посередине крупно. Остальные мелькают меньше 0,1 с, им хватает картинки поменьше
@@ -64,16 +68,19 @@ const beats = pile.map((_, i) => gaps.slice(0, i).reduce((a, b) => a + b, 150));
 // Что вылетает из экрана: секунда ролика, центр на столе, размер, поворот и точка на экране, откуда летит (всё в долях высоты)
 const tiles: [string, number, number, number, number, number, number][] = [[megaphone, 4.18, 1.58, .4, 9, .72, .56], [truck, 4.24, 1.76, .55, -8, 1.38, .67], [bulb, 4.3, 1.54, .66, -5, 1.03, .56], [rocket, 4.36, 1.73, .82, 7, 1.3, .84]];
 const from = (x: number, y: number, r: number, sx: number, sy: number) => `--x:${x};--y:${y};--a:${r}deg;--fx:${(sx - x).toFixed(2)};--fy:${(sy - y).toFixed(2)}`;
+// Что вылетает из окна на телефоне: миг в секундах, центр и поворот
+const phonePops = { card: [2.55, .63, .93, -4], qr: [2.75, .17, .86, 6], tiles: [[2.9, .95, .33, 9], [2.98, .04, .42, -8], [3.06, .94, .6, -6], [3.14, .05, .62, 7]] } as const;
+const onPhone = ([at, x, y, a]: readonly [number, number, number, number]) => `;--pt:${at}s;--px:${x};--py:${y};--pa:${a}deg`;
 const deck = [calc, dec, st20, nov, oct];
 const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 1000px) min(1540px, 140vh - 395px), 88vw', ...load };
 ---
 {slug === 'whatchasay' && (
   <div class="laptop">
     <div class="screen film">
-      <Image src={kickStill} alt={t('Сцена из «Кика Бутовски» с живыми английскими субтитрами. На фразе «Aah, biscuits» видео встаёт на паузу, и карточка объясняет: «Вот блин!»', 'A scene from Kick Buttowski with live subtitles. On “Aah, biscuits” the video pauses and a card explains: “Oh, darn!”')} widths={[640, 1080, 1920]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />
-      <Image class="first" src={kickFirst} alt="" widths={[640, 1280]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />
+      <Image src={kickStill} alt={t('Сцена из «Кика Бутовски» с живыми английскими субтитрами. На фразе «Aah, biscuits» видео встаёт на паузу, и карточка объясняет: «Вот блин!»', 'A scene from Kick Buttowski with live subtitles. On “Aah, biscuits” the video pauses and a card explains: “Oh, darn!”')} widths={[640, 1080, 1920]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), (min-width: 761px) 92vw, 270vw" {...load} />
+      <Image class="first" src={kickFirst} alt="" widths={[640, 1280]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), (min-width: 761px) 92vw, 128vw" {...load} />
       <video src={kick} width="1280" height="720" muted playsinline preload="none" aria-hidden="true"></video>
-      {lines.map(([id, file]) => <Image class:list={['line', id === 'card' && 'on']} data-line={id} src={layer(file)} alt="" widths={[640, 1080, 1920]} sizes="(min-width: 1000px) min(1719px, 157vh - 441px), 92vw" {...load} />)}
+      {lines.map(([id, file]) => <Image class:list={['line', id === 'card' && 'on']} data-line={id} src={layer(file)} alt="" widths={[640, 1080, 1920]} sizes={`(min-width: 1000px) min(1719px, 157vh - 441px), (min-width: 761px) 92vw, ${id === 'card' ? 270 : 128}vw`} {...load} />)}
       <svg class="cursor" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
     </div>
     <div class="deck"></div>
@@ -87,10 +94,15 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
       <video src={tour} width="1440" height="900" muted playsinline preload="none" aria-hidden="true"></video>
     </div>
     <div class="stand"></div>
+    <div class="pocket"><div>
+      <Image src={homeTall} alt="" widths={[780, 1170]} sizes="92vw" {...load} />
+      <Image class="found" src={foundTall} alt="" widths={[780, 1170]} sizes="92vw" {...load} />
+      <span class="typed"></span>
+    </div></div>
     <Image class="beaver" data-at="8.15" src={hubBeaver} alt="" widths={[220, 440]} sizes="(min-width: 1000px) min(286px, 26vh - 73px), 22vw" {...load} />
-    <div class="pop card" data-at="1.93" style={from(.24, .36, -7, 1.28, .56)}><img src={hubLogo} width="323" height="56" alt="" loading="lazy" /></div>
-    {tiles.map(([src, at, x, y, r, sx, sy]) => <img class="pop tile" data-at={at} src={src} width="96" height="96" alt="" loading="lazy" style={from(x, y, r, sx, sy)} />)}
-    <Image class="pop qr" data-at="7.88" src={hubQr} alt={t('QR-код из генератора Design Hub, ведёт на design.mirex.site', 'QR code from the Design Hub generator, leads to design.mirex.site')} widths={[360, 720]} sizes="(min-width: 1000px) min(352px, 32vh - 90px), 30vw" {...load} style={from(.24, .76, 6, .79, .62)} />
+    <div class="pop card" data-at="1.93" style={from(.24, .36, -7, 1.28, .56) + onPhone(phonePops.card)}><img src={hubLogo} width="323" height="56" alt="" loading="lazy" /></div>
+    {tiles.map(([src, at, x, y, r, sx, sy], i) => <img class="pop tile" data-at={at} src={src} width="96" height="96" alt="" loading="lazy" style={from(x, y, r, sx, sy) + onPhone(phonePops.tiles[i])} />)}
+    <Image class="pop qr" data-at="7.88" src={hubQr} alt={t('QR-код из генератора Design Hub, ведёт на design.mirex.site', 'QR code from the Design Hub generator, leads to design.mirex.site')} widths={[360, 720]} sizes="(min-width: 1000px) min(352px, 32vh - 90px), 30vw" {...load} style={from(.24, .76, 6, .79, .62) + onPhone(phonePops.qr)} />
   </div>
 )}
 {slug === 'landings' && (
@@ -112,6 +124,10 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
     <div class="app">
       <Image src={app} alt={t('Сервис «Облёт стенда из двух кадров»: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The service interface: first frame, last frame and a button that generates the fly-through')} widths={[1080, 1440, 1800, 2400]} sizes="(min-width: 1000px) min(1650px, 150vh - 423px), 92vw" {...load} />
       <Image class="empty" src={appEmpty} alt="" widths={[1080, 1440, 1800, 2400]} sizes="(min-width: 1000px) min(1650px, 150vh - 423px), 92vw" {...load} />
+      <div class="mini" aria-hidden="true">
+        {[[frame1, t('первый кадр', 'first frame')], [frame2, t('последний кадр', 'last frame')]].map(([src, name]) => <div><Image src={src as ImageMetadata} alt="" widths={[480, 800]} sizes="45vw" {...load} /><b>{name}</b></div>)}
+        <strong>{t('сгенерировать облёт', 'generate fly-through')}</strong>
+      </div>
     </div>
     {mids.map((src, i) => <Image class="mid" src={src} alt="" {...load} style={`--i:${i};--t:${(((i + 1) / 7) * 2 - 1).toFixed(3)}`} />)}
     <div class="flight">
@@ -126,7 +142,7 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
 )}
 {slug === 'miron' && (
   <div class="pile" role="img" aria-label={t('Стикеры с бобром Мирончиком', 'Stickers of Mironchik the beaver')}>
-    {pile.map(([n, x, y, size, r], i) => <Image class="sticker" src={pic(n)} alt="" widths={[384, 512, 768, 1024].filter((w) => w <= pic(n).width)} sizes={i < 7 ? '(min-width: 1000px) min(946px, 86vh - 242px), 42vw' : '(min-width: 1000px) min(624px, 66vh - 185px), 32vw'} draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms`} />)}
+    {pile.map(([n, x, y, size, r], i) => <Image class:list={['sticker', { extra: !small[i] }]} src={pic(n)} alt="" widths={[384, 512, 768, 1024].filter((w) => w <= pic(n).width)} sizes={i < 7 ? '(min-width: 1000px) min(946px, 86vh - 242px), 42vw' : '(min-width: 1000px) min(624px, 66vh - 185px), 32vw'} draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms${small[i] ? `;--px:${small[i][0]};--py:${small[i][1]};--ps:${small[i][2]}` : ''}`} />)}
     {/* Safari не умеет прозрачность в webm, для него тот же ролик в HEVC. Остальные браузеры quicktime пропускают */}
     <video class="rope" poster={provodStill.src} width="870" height="1400" muted loop playsinline preload="none">
       <source src={provodSafari} type='video/quicktime; codecs="hvc1"' />

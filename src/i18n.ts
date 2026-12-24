@@ -37,7 +37,7 @@ export const ui = {
     me: 'Это я',
     photo: 'Владимир Вижунов показывает peace на фоне гор и елей',
     rows: [
-      ['Ищу', 'работу дизайнера с сильной технической базой, формат любой'],
+      ['Ищу', 'работу дизайнера с хорошей технической базой, формат любой'],
       ['Опыт', 'МИРЭКС, дизайнер-программист, с апреля 2026'],
       ['Учёба', 'Центральноазиатский технико-экономический колледж, разработчик программного обеспечения, с 2023 по 2027'],
       ['Языки', 'русский, английский B1'],
@@ -48,7 +48,7 @@ export const ui = {
     time: 'в Алматы',
     release: (v: string, d: string) => `WhatchaSay ${v}, ${d}`,
     contact: 'Напишите мне',
-    contactNote: 'в Telegram отвечаю быстрее всего',
+    contactNote: 'проще всего в Telegram',
   },
   en: {
     title: 'vladimir vizhunov: I design and build it in code',
@@ -66,7 +66,7 @@ export const ui = {
     me: 'That’s me',
     photo: 'Vladimir Vizhunov making a peace sign in front of mountains and spruces',
     rows: [
-      ['Looking for', 'a design role that needs strong technical skills, any format'],
+      ['Looking for', 'a design job where technical skills come in handy, any format'],
       ['Experience', 'MIREX, designer and developer, since April 2026'],
       ['Education', 'Central Asian Technical Economic College, software developer, 2023 to 2027'],
       ['Languages', 'Russian, English B1'],
@@ -77,7 +77,7 @@ export const ui = {
     time: 'in Almaty',
     release: (v: string, d: string) => `WhatchaSay ${v}, ${d}`,
     contact: 'Write to me',
-    contactNote: 'Telegram gets the fastest reply',
+    contactNote: 'Telegram is easiest',
   },
 } as const;
 

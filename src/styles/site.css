@@ -328,6 +328,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
   .fly[data-step='shut'] :is(.shot, .mid) { opacity: 1; transition: translate .2s ease-in, scale .2s ease-in, rotate .2s ease-in; }
   .fly[data-step='show'] :is(.shot, .mid) { transition: opacity .1s .1s; }
   .flight { transition: scale .5s cubic-bezier(.2, 1.25, .35, 1); }
+  .fly.set :is(.shot, .mid), .fly.set .flight { will-change: translate, scale, opacity; }
   .js .fly:not([data-step='show']) .flight { opacity: 0; --s: .32; }
   .js .fly:not([data-step]) .cursor { --x: .62; --y: .62; }
   .fly[data-step='load'] .cursor { opacity: 1; transition: opacity .1s .4s, translate .45s .42s cubic-bezier(.4, 0, .15, 1); }

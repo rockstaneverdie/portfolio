@@ -25,8 +25,14 @@ const { moves, lang } = Astro.props;
     moves[at].classList.remove('on');
     at = next;
     moves[at].classList.add('on');
+    fit();
     bars.forEach((b, i) => { b.toggleAttribute('data-past', i < at); if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   };
+  // Высота ленты по открытому шагу: под коротким не остаётся пустоты
+  const fit = () => { track.style.height = phone.matches ? `${moves[at].querySelector('.say-why')!.getBoundingClientRect().bottom - track.getBoundingClientRect().top + 6}px` : ''; };
+  const ro = new ResizeObserver(fit);
+  moves.forEach((m) => ro.observe(m.querySelector('.say-why')!));
+  phone.addEventListener('change', fit);
   track.addEventListener('scroll', mark, { passive: true });
   steps.addEventListener('click', (e) => {
     const to = moves.findIndex((m) => `#${m.id}` === (e.target as Element).closest('a')?.getAttribute('href'));
