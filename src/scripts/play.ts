@@ -136,7 +136,7 @@ if (!calm) all('.tale').forEach((t) => {
   const acts = () => t.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation);
   // Нажатие на «было» показывает сцену сначала, на «стало» сразу переходит к решению. Если этот кадр уже идёт, нажатие ставит его на паузу
   const go = (ms: number) => { t.classList.add('go'); acts().forEach((a) => { a.currentTime = ms; ms < Number(a.effect!.getComputedTiming().endTime) ? a.play() : a.finish(); }); };
-  if (matchMedia('(min-height: 560px)').matches) t.querySelectorAll('.foot b').forEach((b, i) => {
+  if (matchMedia('(min-height: 560px), (max-width: 760px) and (orientation: portrait)').matches) t.querySelectorAll('.foot b').forEach((b, i) => {
     const button = Object.assign(document.createElement('button'), { type: 'button', textContent: b.textContent });
     button.setAttribute('aria-label', `${b.textContent}: ${document.documentElement.lang === 'ru' ? 'показать или поставить на паузу' : 'show or pause'}`);
     b.replaceChildren(button);

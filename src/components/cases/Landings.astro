@@ -5,7 +5,9 @@ import type { CollectionEntry } from 'astro:content';
 import Tale from '../Tale.astro';
 import Why from '../Why.astro';
 import Move from '../Move.astro';
+import Steps from '../Steps.astro';
 import End from '../End.astro';
+import Flip from '../Flip.astro';
 import Hundred from '../Hundred.astro';
 import type { Lang } from '../../i18n';
 import slots from '../../assets/landings/slots.webp';
@@ -41,7 +43,8 @@ const sites = [[home, 0], [seminary, 1], [street, 2]] as const;
 
 <Why lang={lang} text={d.problem} />
 
-<Move move={d.moves[0]}>
+<Steps moves={d.moves} lang={lang}>
+<Move moves={d.moves} n={0} lang={lang}>
   <div class="pair covers">
     <Image src={dairy} alt={t('Страница выставки DairyTech', 'DairyTech page')} {...half} />
     <Image src={clip} alt={t('Страница выставки «Скрепка Экспо»', 'Skrepka Expo page')} {...half} />
@@ -50,18 +53,19 @@ const sites = [[home, 0], [seminary, 1], [street, 2]] as const;
   </div>
 </Move>
 
-<Move move={d.moves[1]}>
-  <div class="pair">
+<Move moves={d.moves} n={1} lang={lang}>
+  <Flip lang={lang} name="kit" labels={[t('шаблон', 'template'), t('готовая', 'finished')]}>
     <Image src={slots} alt={t('Шаблон: серые поля и подсказка «название компании»', 'The template: grey fields and a “company name” prompt')} {...half} />
     <Image src={filled} alt={t('Та же страница с фотографиями стенда', 'The same page with photos of the stand')} {...half} />
-  </div>
+  </Flip>
 </Move>
 
-<Move move={d.moves[2]}>
+<Move moves={d.moves} n={2} lang={lang}>
   <div class="doors">
     {sites.map(([src, i]) => <a href={d.links[i][1]}><span><Image src={src} alt="" widths={[640, 1280]} sizes="(min-width: 760px) 31vw, 92vw" quality={86} loading="lazy" /></span>{d.links[i][0]}</a>)}
   </div>
 </Move>
+</Steps>
 
 <End data={{ ...d, links: [] }} />
 

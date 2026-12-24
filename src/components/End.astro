@@ -5,7 +5,7 @@ import { nb } from '../i18n';
 interface Props { data: CollectionEntry<'work'>['data']; class?: string }
 const { data: d, class: cls } = Astro.props;
 ---
-<section class:list={['end', cls, { solo: !Astro.slots.has('default') }]}>
+<section id="result" class:list={['end', cls, { solo: !Astro.slots.has('default') }]}>
   <div class="sum">
     <h2 class="result">{nb(d.result)}</h2>
     <p>{nb(d.after)}</p>

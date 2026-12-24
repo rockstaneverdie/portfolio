@@ -1,0 +1,28 @@
+---
+// Два кадра для сравнения. На широком экране стоят рядом, на телефоне лежат друг на друге: сначала старый, потом сам сменяется новым.
+// Дальше их переключает человек
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; labels: [string, string]; name: string; class?: string }
+const { lang, labels, name, class: cls } = Astro.props;
+---
+<div class="flip">
+  <div class:list={['pair', cls]}><slot /></div>
+  <fieldset class="tabs">
+    <legend class="sr">{lang === 'ru' ? 'Что показать' : 'What to show'}</legend>
+    {labels.map((l, i) => <label><input type="radio" name={name} value={i} checked={i === 1} /><span>{l}</span></label>)}
+  </fieldset>
+</div>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll<HTMLElement>('.flip').forEach((f) => {
+    const [old, now] = f.querySelectorAll<HTMLInputElement>('.tabs input');
+    let mine = false;
+    old.checked = true;
+    f.addEventListener('change', () => { mine = true; });
+    new IntersectionObserver(([x], me) => {
+      if (!x.isIntersecting) return;
+      me.disconnect();
+      setTimeout(() => { if (!mine) now.checked = true; }, 2200);
+    }, { threshold: .7 }).observe(f);
+  });
+</script>

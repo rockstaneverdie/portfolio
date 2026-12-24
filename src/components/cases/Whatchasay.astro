@@ -6,6 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import Tale from '../Tale.astro';
 import Why from '../Why.astro';
 import Move from '../Move.astro';
+import Steps from '../Steps.astro';
 import End from '../End.astro';
 import Shot from '../Shot.astro';
 import type { Lang } from '../../i18n';
@@ -17,7 +18,7 @@ const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
 const pics = import.meta.glob<{ default: ImageMetadata }>(['../../assets/whatchasay/{real,repeat,m}-*.webp', '../../assets/whatchasay/film/c-bisc-*.webp'], { eager: true });
 const pic = (n: string) => pics[`../../assets/whatchasay/${n}-${lang}.webp`].default;
-const film = { widths: [640, 1080, 1920], sizes: '(min-width: 1000px) 1000px, 92vw', quality: 86, loading: 'eager' as const };
+const film = { widths: [640, 1080, 1920], sizes: '(min-width: 1000px) 1000px, (min-width: 761px) 92vw, 270vw', quality: 86, loading: 'eager' as const };
 // Лица маскота перерисованы из расширения: брови и глаза линиями со скруглёнными концами, глаза-точки это линии нулевой длины
 const faces: [string, string, string][] = [
   [t('думает', 'thinks'), 'M28 45 52 47M74 46 98 41', 'M37 75h.01M83 75h.01'],
@@ -56,22 +57,23 @@ const faces: [string, string, string][] = [
 
 <Why lang={lang} text={d.problem} />
 
-<Move move={d.moves[0]}>
+<Steps moves={d.moves} lang={lang}>
+<Move moves={d.moves} n={0} lang={lang}>
   <Shot class="shot-wide" wide={pic('real-shrek')} tall={pic('m-shrek')} alt={t('«Шрек»: на фразе Do you know the muffin man? карточка объясняет, что это герой детской песенки', 'Shrek: on “Do you know the muffin man?” a card explains he is from a nursery rhyme')} />
 </Move>
 
-<Move move={d.moves[1]} side>
+<Move moves={d.moves} n={1} lang={lang} side>
   <Shot class="shot-wide" wide={pic('real-bttf')} tall={pic('m-bttf')} alt={t('«Назад в будущее»: карточка объясняет игру слов tab, счёт и газировка Tab', 'Back to the Future: a card explains the wordplay on tab, the bill, and Tab, the soda')} sizes="(min-width: 760px) 58vw, 92vw" />
 </Move>
 
-<Move move={d.moves[2]}>
+<Move moves={d.moves} n={2} lang={lang}>
   <div class="pair">
     <Shot wide={pic('real-beast')} tall={pic('m-beast')} alt={t('Ролик MrBeast: chicken out значит «струсить»', 'A MrBeast video: “chicken out” means to quit because you are scared')} sizes="(min-width: 760px) 48vw, 92vw" />
     <Shot wide={pic('repeat')} tall={pic('m-repeat')} alt={t('Та же фраза на экране повторения, с репликой и моментом видео', 'The same phrase on the review screen, with its line and moment')} sizes="(min-width: 760px) 48vw, 92vw" />
   </div>
 </Move>
 
-<Move move={d.moves[3]} class="plain">
+<Move moves={d.moves} n={3} lang={lang} class="plain">
   <div class="faces">
     {faces.map(([name, lines, dots]) => (
       <figure>
@@ -81,5 +83,6 @@ const faces: [string, string, string][] = [
     ))}
   </div>
 </Move>
+</Steps>
 
 <End data={d} />

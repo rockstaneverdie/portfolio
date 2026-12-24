@@ -445,7 +445,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .why h2, .did { font-size: var(--step-2); }
 .why p { font-size: var(--step-3); }
 .did { margin-top: var(--room); }
-.did + .move { margin-top: clamp(28px, 3vw, 48px); }
+.did + .steps > .track > :first-child { margin-top: clamp(28px, 3vw, 48px); }
 .move { margin-top: var(--room); }
 .move h3 { font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
 .move .row { margin-top: clamp(20px, 2.4vw, 40px); }
@@ -550,7 +550,7 @@ figcaption { color: var(--soft); text-align: center; }
 .one-of img { width: 100%; }
 .troupe .sticker { left: calc(50% + var(--o) * (var(--x) * var(--k) - var(--s) / 2)); rotate: var(--a1); }
 .on-white { width: 100%; mix-blend-mode: multiply; }
-.miron ~ .move .view .on-white { max-width: 1240px; margin-inline: auto; }
+.miron ~ .steps .view .on-white { max-width: 1240px; margin-inline: auto; }
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 1000px; margin-inline: auto; }
 .poses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 28px); }
 
@@ -626,7 +626,7 @@ figcaption { color: var(--soft); text-align: center; }
   @keyframes show-up { from { opacity: 0; } }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px), (prefers-reduced-motion: no-preference) and (max-width: 760px) and (orientation: portrait) {
   /* Два кадра лежат друг на друге. Сцена проходит сама за десять секунд, класс go ставит play.ts.
      --hold: пауза, чтобы успеть прочитать «было». Её получают все шаги позже --from. --change: когда «было» сменяется на «стало».
     

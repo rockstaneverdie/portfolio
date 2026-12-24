@@ -3,9 +3,11 @@
 import { nb, type Lang } from '../i18n';
 interface Props { lang: Lang; text: string }
 const { lang, text } = Astro.props;
+// Первая фраза на телефоне крупнее остальных: из неё уже ясно, в чём дело
+const lead = text.match(/^.+?[.!?](?=\s)/)?.[0] ?? '';
 ---
 <section class="why row">
   <h2>{lang === 'ru' ? 'Проблема' : 'The problem'}</h2>
-  <p>{nb(text)}</p>
+  <p>{lead && <span class="opener">{nb(lead)}</span>}{' '}{nb(text.slice(lead.length).trim())}</p>
 </section>
 <h2 class="did">{nb(lang === 'ru' ? 'Что я сделал и почему' : 'What I did and why')}</h2>

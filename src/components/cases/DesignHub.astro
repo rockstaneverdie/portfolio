@@ -7,14 +7,21 @@ import type { CollectionEntry } from 'astro:content';
 import Tale from '../Tale.astro';
 import Why from '../Why.astro';
 import Move from '../Move.astro';
+import Steps from '../Steps.astro';
 import End from '../End.astro';
+import Flip from '../Flip.astro';
+import Shot from '../Shot.astro';
 import { type Lang } from '../../i18n';
 import home from '../../assets/design-hub/search.webp';
 import found from '../../assets/design-hub/found.webp';
 import phone from '../../assets/design-hub/phone.webp';
 import wordsOld from '../../assets/design-hub/words-old.webp';
+import wordsOldTall from '../../assets/design-hub/m-words-old.webp';
 import wordsNew from '../../assets/design-hub/words-new.webp';
 import formats from '../../assets/design-hub/formats.webp';
+import homeTall from '../../assets/design-hub/m-home.webp';
+import foundTall from '../../assets/design-hub/m-found.webp';
+import formatsTall from '../../assets/design-hub/m-formats.webp';
 import qr from '../../assets/design-hub/pop/qr.webp';
 import logo from '../../assets/design-hub/pop/logo.svg?url';
 import icons from '../../assets/design-hub/icons.json';
@@ -22,19 +29,20 @@ import icons from '../../assets/design-hub/icons.json';
 interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
 const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-// Кто что пишет и какие файлы лежат: место на широком экране, место на узком, поворот. Всё от середины монитора в долях его высоты
-type Bit = { say?: string; me?: boolean; file?: string; folder?: boolean; look?: string; at: [number, number, number, number, number] };
+// Кто что пишет и какие файлы лежат: место на широком экране, место на узком, поворот. Всё от середины монитора в долях его высоты.
+// on: место на телефоне, от середины в долях ширины и от верха в долях высоты
+type Bit = { say?: string; me?: boolean; file?: string; folder?: boolean; look?: string; at: [number, number, number, number, number]; on: [number, number] };
 const bits: Bit[] = [
-  { say: t('где последний логотип?', 'where’s the latest logo?'), at: [-.7, .26, -.26, -.17, -3] },
-  { file: 'logo_final.png', look: 'gray', at: [-.3, .36, -.4, .34, -5] },
-  { say: t('вроде этот', 'this one, I think'), me: true, at: [.69, .2, .32, .05, 2] },
-  { file: 'logo_final_2.png', look: 'wide', at: [.04, .62, 0, .54, 4] },
-  { file: t('Новая папка (7)', 'New folder (7)'), folder: true, at: [.34, .34, .38, .32, 6] },
-  { say: t('он точно новый?', 'is it really the new one?'), at: [-.71, .54, -.28, 1.02, 3] },
-  { file: t('лого НОВЫЙ.png', 'logo NEW.png'), look: 'tall', at: [-.36, .73, -.36, .74, 5] },
-  { file: t('шаблон (3).pptx', 'template (3).pptx'), look: 'text', at: [.38, .72, .38, .74, -6] },
-  { say: t('а в векторе есть?', 'got it in vector?'), at: [.7, .56, .28, 1.14, -3] },
-  { say: t('спрошу у дизайнера', 'let me ask the designer'), me: true, at: [.66, .93, -.18, 1.29, 2] },
+  { say: t('где последний логотип?', 'where’s the latest logo?'), at: [-.7, .26, -.26, -.17, -3], on: [-.17, .07] },
+  { file: 'logo_final.png', look: 'gray', at: [-.3, .36, -.4, .34, -5], on: [-.33, .335] },
+  { say: t('вроде этот', 'this one, I think'), me: true, at: [.69, .2, .32, .05, 2], on: [.27, .155] },
+  { file: 'logo_final_2.png', look: 'wide', at: [.04, .62, 0, .54, 4], on: [.0, .35] },
+  { file: t('Новая папка (7)', 'New folder (7)'), folder: true, at: [.34, .34, .38, .32, 6], on: [.33, .335] },
+  { say: t('он точно новый?', 'is it really the new one?'), at: [-.71, .54, -.28, 1.02, 3], on: [-.23, .525] },
+  { file: t('лого НОВЫЙ.png', 'logo NEW.png'), look: 'tall', at: [-.36, .73, -.36, .74, 5], on: [-.3, .74] },
+  { file: t('шаблон (3).pptx', 'template (3).pptx'), look: 'text', at: [.38, .72, .38, .74, -6], on: [.3, .74] },
+  { say: t('а в векторе есть?', 'got it in vector?'), at: [.7, .56, .28, 1.14, -3], on: [.23, .54] },
+  { say: t('спрошу у дизайнера', 'let me ask the designer'), me: true, at: [.66, .93, -.18, 1.29, 2], on: [.2, .955] },
 ];
 const looks = [
   ['grey', t('серые', 'grey')], ['mint', t('зелёные на светлом', 'green on mint')],
@@ -48,8 +56,8 @@ const names = [[t('ассеты', 'assets'), t('логотипы и элемен
   <div class="monitor" slot="was" role="img" aria-label={t('Монитор, вокруг которого копятся файлы logo_final и вопросы, где последний логотип', 'A monitor surrounded by logo_final files and messages asking for the latest logo')}>
     <div class="screen"></div>
     <div class="stand"></div>
-    {bits.map(({ say, me, file, folder, look, at: [x, y, mx, my, a] }, i) => (
-      <div class="bit k" style={`--n:into;--a:${10 + i * 1.7};--b:${24 + i * 1.7};--i:${i};--dx:${x};--dy:${y};--mx:${mx};--my:${my};--t:${a}deg`}>
+    {bits.map(({ say, me, file, folder, look, at: [x, y, mx, my, a], on: [px, py] }, i) => (
+      <div class="bit k" style={`--n:into;--a:${10 + i * 1.7};--b:${24 + i * 1.7};--i:${i};--dx:${x};--dy:${y};--mx:${mx};--my:${my};--px:${px};--py:${py};--t:${a}deg`}>
         {say ? <p class:list={['say', { me }]}>{say}</p> : (
           <div class="file">
             <div class:list={['page', look, { folder }]}>{look && look !== 'text' && <img src={logo} width="323" height="56" alt="" />}</div>
@@ -68,26 +76,32 @@ const names = [[t('ассеты', 'assets'), t('логотипы и элемен
       </div>
     </div>
     <div class="stand"></div>
+    <div class="pocket k" style="--n:come-in;--a:40;--b:46"><div class="k" style="--n:lift-up;--a:72;--b:80;--e:cubic-bezier(.5,0,.2,1)">
+      <Image src={homeTall} alt="" widths={[780, 1170]} sizes="92vw" loading="eager" quality={88} />
+      <Image class="k" style="--n:found-tall;--a:52;--b:68" src={foundTall} alt={t('Поиск Design Hub на телефоне: по слову «лого» нашлись логотипы', 'Design Hub search on a phone: “logo” finds the logos')} widths={[780, 1170]} sizes="92vw" loading="eager" quality={88} />
+      <span class="typed k" style="--n:typed;--a:52;--b:61;--e:step-end"></span>
+    </div></div>
     <div class="won k" style="--n:won;--a:82;--b:94"><img src={logo} width="323" height="56" alt={t('Логотип МИРЭКС', 'MIREX logo')} /></div>
   </div>
 </Tale>
 
 <Why lang={lang} text={d.problem} />
 
-<Move move={d.moves[0]}>
-  <div class="pair">
-    <Image src={wordsOld} alt={t('Первая версия: «Всё необходимое дизайнеру МИРЭКС в одном месте»', 'First version: “Everything a MIREX designer needs, in one place”')} widths={[640, 1200]} sizes="(min-width: 760px) 48vw, 92vw" quality={88} loading="lazy" />
-    <Image src={wordsNew} alt={t('Новая версия: «Что вам нужно?»', 'New version: “What do you need?”')} widths={[640, 1440]} sizes="(min-width: 760px) 48vw, 92vw" quality={88} loading="lazy" />
-  </div>
+<Steps moves={d.moves} lang={lang}>
+<Move moves={d.moves} n={0} lang={lang}>
+  <Flip lang={lang} name="words" labels={[t('первая версия', 'first version'), t('сейчас', 'now')]}>
+    <Shot wide={wordsOld} tall={wordsOldTall} alt={t('Первая версия: «Всё необходимое дизайнеру МИРЭКС в одном месте»', 'First version: “Everything a MIREX designer needs, in one place”')} sizes="(min-width: 760px) 48vw, 92vw" />
+    <Shot wide={wordsNew} tall={homeTall} alt={t('Новая версия: «Что вам нужно?»', 'New version: “What do you need?”')} sizes="(min-width: 760px) 48vw, 92vw" />
+  </Flip>
 </Move>
 
-<Move move={d.moves[1]} class="plain">
+<Move moves={d.moves} n={1} lang={lang} class="plain">
   <dl class="names">
     {names.map(([was, now]) => <div><dt><s>{was}</s></dt><dd>{now}</dd></div>)}
   </dl>
 </Move>
 
-<Move move={d.moves[2]} class="paint">
+<Move moves={d.moves} n={2} lang={lang} class="paint">
   <div class="set" aria-hidden="true">{icons.map(([, s], i) => <span style={`--i:${(i % 8) + Math.floor(i / 8)};--m:${(i % 4) + Math.floor(i / 4)}`} set:html={icon(s)} />)}</div>
   <fieldset>
     <legend class="sr">{t('Цвет иконок', 'Icon colour')}</legend>
@@ -95,9 +109,10 @@ const names = [[t('ассеты', 'assets'), t('логотипы и элемен
   </fieldset>
 </Move>
 
-<Move move={d.moves[3]}>
-  <Image class="shot-wide" src={formats} alt={t('Под каждым логотипом кнопки: скопировать картинку или SVG, скачать PNG, SVG или PDF', 'Buttons under every logo: copy a picture or SVG, download PNG, SVG or PDF')} widths={[720, 1500]} sizes="92vw" quality={90} loading="lazy" />
+<Move moves={d.moves} n={3} lang={lang}>
+  <Shot class="shot-wide" wide={formats} tall={formatsTall} alt={t('Под каждым логотипом кнопки: скопировать картинку или SVG, скачать PNG, SVG или PDF', 'Buttons under every logo: copy a picture or SVG, download PNG, SVG or PDF')} />
 </Move>
+</Steps>
 
 <End data={d}>
   <Image slot="sum" class="qr" src={qr} alt={t('QR-код, ведёт на design.mirex.site', 'QR code to design.mirex.site')} widths={[240, 480]} sizes="200px" loading="lazy" />

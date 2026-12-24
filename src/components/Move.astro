@@ -1,10 +1,14 @@
 ---
-// Одно решение: картинка, что сделано и почему. side ставит текст рядом с картинкой
-import { nb } from '../i18n';
-interface Props { move: { title: string; text: string }; side?: boolean; class?: string }
-const { move, side, class: cls } = Astro.props;
+// Одно решение: картинка, что сделано и почему. side ставит текст рядом с картинкой.
+// На телефоне это один шаг из Steps.astro, внизу у него ссылка на следующий
+import { nb, type Lang } from '../i18n';
+interface Props { moves: { title: string; text: string }[]; n: number; lang: Lang; side?: boolean; class?: string }
+const { moves, n, lang, side, class: cls } = Astro.props;
+const move = moves[n], next = moves[n + 1];
+const ru = lang === 'ru';
 ---
-<section class:list={['move', { side }, cls]}>
+<section class:list={['move', { side }, cls]} id={`step-${n + 1}`}>
   <div class="view"><slot /></div>
   <div class="row"><h3>{nb(move.title)}</h3><p>{nb(move.text)}</p></div>
+  <a class="onward" href={next ? `#step-${n + 2}` : '#result'}><small>{next ? (ru ? 'дальше' : 'next') : (ru ? 'что вышло' : 'how it turned out')}</small><span>{nb(next?.title ?? (ru ? 'Итог' : 'The result'))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={next ? 'M4 12h15M13 6l6 6-6 6' : 'M12 4v15M6 13l6 6 6-6'} fill="none" stroke="currentColor" stroke-width="2.4" /></svg></a>
 </section>

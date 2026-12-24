@@ -20,6 +20,6 @@ const next = all[(all.findIndex((w) => w.id === work.id) + 1) % all.length];
 <Base lang={lang} title={d.title} description={`${d.what}.`} rest={`work/${slug}/`}>
   <article class="wrap case">
     <Told data={d} lang={lang} />
-    <p class="next"><Title text={next.data.title} href={path(lang, `work/${next.id.split('/')[0]}/`)} /></p>
+    <p class="next"><small>{lang === 'ru' ? 'следующая работа' : 'next project'}</small><Title text={next.data.title} href={path(lang, `work/${next.id.split('/')[0]}/`)} /></p>
   </article>
 </Base>

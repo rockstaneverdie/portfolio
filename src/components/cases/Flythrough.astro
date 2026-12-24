@@ -5,7 +5,9 @@ import type { CollectionEntry } from 'astro:content';
 import Tale from '../Tale.astro';
 import Why from '../Why.astro';
 import Move from '../Move.astro';
+import Steps from '../Steps.astro';
 import End from '../End.astro';
+import Flip from '../Flip.astro';
 import Shot from '../Shot.astro';
 import type { Lang } from '../../i18n';
 import app from '../../assets/flythrough/app.webp';
@@ -14,9 +16,6 @@ import frame2 from '../../assets/flythrough/frame-2.webp';
 import fly from '../../assets/flythrough/fly.mp4?url';
 import formOld from '../../assets/flythrough/form-old.webp';
 import formNew from '../../assets/flythrough/form-new.webp';
-import formOldTall from '../../assets/flythrough/m-form-old.webp';
-import formNewTall from '../../assets/flythrough/m-form-new.webp';
-import waitTall from '../../assets/flythrough/m-wait.webp';
 import wait from '../../assets/flythrough/wait.webp';
 import v1App from '../../assets/flythrough/v1-app.webp';
 import v1AppTall from '../../assets/flythrough/m-v1-app.webp';
@@ -46,6 +45,11 @@ const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   <div class="fly told" data-step="show" slot="now">
     <div class="app k" style="--n:settle;--a:62;--b:72;--e:cubic-bezier(.3,.9,.3,1)"><div class="k" style="--n:come-in;--a:40;--b:46">
       <Image src={app} alt={t('Сервис облётов: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The fly-through service: first frame, last frame and one button')} widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" loading="eager" quality={86} />
+      <div class="mini" aria-hidden="true">
+        <div><Image src={frame1} alt="" widths={[600]} loading="eager" /><b>{t('первый кадр', 'first frame')}</b></div>
+        <div><Image src={frame2} alt="" widths={[600]} loading="eager" /><b>{t('последний кадр', 'last frame')}</b></div>
+        <strong>{t('сгенерировать облёт', 'generate fly-through')}</strong>
+      </div>
       <svg class="cursor k" style="--n:reach;--a:47;--b:59;--e:cubic-bezier(.5,0,.2,1)" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
     </div></div>
     <div class="flight k" style="--n:launch;--a:62;--b:72;--e:cubic-bezier(.2,1.15,.35,1)">
@@ -57,8 +61,9 @@ const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
 
 <Why lang={lang} text={d.problem} />
 
-<Move move={d.moves[0]}>
-  <div class="pair redo">
+<Steps moves={d.moves} lang={lang}>
+<Move moves={d.moves} n={0} lang={lang}>
+  <Flip lang={lang} name="redo" class="redo" labels={[t('первая версия', 'first version'), t('сейчас', 'now')]}>
     <figure>
       <figcaption>{t('первая версия', 'first version')}</figcaption>
       <Shot wide={v1App} tall={v1AppTall} alt={t('Первая версия: белая карточка с двумя полями и кнопкой с градиентом', 'First version: a white card with two fields and a gradient button')} sizes="48vw" />
@@ -69,19 +74,21 @@ const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
       <Shot wide={nowApp} tall={nowAppTall} alt={t('Новый сервис: крупный заголовок на фотографии стенда и форма с подписанными кадрами', 'The new service: a large headline over a photo of a stand and a form with labelled frames')} sizes="48vw" />
       <Shot wide={nowLogin} tall={nowLoginTall} alt={t('Новый вход: из-за карточки выглядывает Мирончик', 'New sign-in: Mironchik looks out from behind the card')} sizes="48vw" />
     </figure>
-  </div>
+  </Flip>
 </Move>
 
-<Move move={d.moves[1]}>
-  <div class="pair forms">
-    <Shot wide={formOld} tall={formOldTall} alt={t('Старая форма: «Перетащите изображение» в обоих полях', 'Old form: both fields say “Drag an image here”')} sizes="48vw" />
-    <Shot wide={formNew} tall={formNewTall} alt={t('Новая форма: «Откуда стартует камера» и «Где камера остановится»', 'New form: “Where the camera starts” and “Where it stops”')} sizes="48vw" />
-  </div>
+<Move moves={d.moves} n={1} lang={lang}>
+  <Flip lang={lang} name="forms" class="forms" labels={[t('первая версия', 'first version'), t('сейчас', 'now')]}>
+    <Shot wide={formOld} tall={v1AppTall} alt={t('Старая форма: «Перетащите изображение» в обоих полях', 'Old form: both fields say “Drag an image here”')} sizes="48vw" />
+    <Shot wide={formNew} tall={nowAppTall} alt={t('Новая форма: «Откуда стартует камера» и «Где камера остановится»', 'New form: “Where the camera starts” and “Where it stops”')} sizes="48vw" />
+  </Flip>
 </Move>
 
-<Move move={d.moves[2]}>
-  <Shot class="shot-wide" wide={wait} tall={waitTall} alt={t('Строка под полями: можно уйти со вкладки, по готовности прозвучит сигнал', 'A line under the fields: you can leave the tab, a sound will play when it’s ready')} />
+<Move moves={d.moves} n={2} lang={lang} class="time">
+  <Shot class="shot-wide" wide={wait} tall={nowAppTall} alt={t('Строка под полями: можно уйти со вкладки, по готовности прозвучит сигнал', 'A line under the fields: you can leave the tab, a sound will play when it’s ready')} />
+  <p class="note">{t('можно уйти со вкладки, по готовности прозвучит сигнал', 'you can leave the tab, a sound will play when it’s ready')}</p>
 </Move>
+</Steps>
 
 <End data={d} class="big">
   <video class="once" src={fly} poster={frame1.src} width="1200" height="800" muted playsinline controls preload="metadata" aria-label={t('Готовый облёт стенда', 'A finished fly-through')}></video>
