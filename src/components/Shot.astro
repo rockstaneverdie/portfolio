@@ -9,6 +9,6 @@ const [w, n] = await Promise.all([
 ]);
 ---
 <picture>
-  <source media="(max-width: 760px)" srcset={n.srcSet.attribute} sizes="92vw" width={tall.width} height={tall.height} />
+  <source media="(max-width: 760px) and (orientation: portrait)" srcset={n.srcSet.attribute} sizes="92vw" width={tall.width} height={tall.height} />
   <img class={cls} src={w.src} srcset={w.srcSet.attribute} sizes={sizes} width={wide.width} height={wide.height} alt={alt} loading="lazy" decoding="async" />
 </picture>

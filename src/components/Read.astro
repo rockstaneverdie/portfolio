@@ -1,0 +1,30 @@
+---
+// Текст под историей: проблема, решения, итог. Картинок здесь нет, они выше. Название решения возвращает к своему кадру.
+// first: номер кадра, с которого начинаются решения
+import type { CollectionEntry } from 'astro:content';
+import { nb, type Lang } from '../i18n';
+interface Props { data: CollectionEntry<'work'>['data']; lang: Lang; first?: number }
+const { data: d, lang, first = 2 } = Astro.props;
+const lead = d.problem.match(/^.+?[.!?](?=\s)/)?.[0] ?? '';
+const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+// Число не отрывается от своего слова: «20 иллюстраций». Длинное слово на телефоне всё же уходит на новую строку, иначе не влезет
+const whole = nb(d.result).replace(/(?<![.\d])(\d+)[ \u00a0](\p{L}[\p{L}-]*)/gu, (_, n, w) => `<span class="whole${w.length > 9 ? ' long' : ''}">${n} <span class="whole">${w}</span></span>`);
+---
+<div class="read" id="text">
+  <section class="trouble">
+    <h2>{t('Проблема', 'The problem')}</h2>
+    <p class="opening">{nb(lead)}</p>
+    <p class="rest">{nb(d.problem.slice(lead.length).trim())}</p>
+  </section>
+  <section class="deeds">
+    <h2>{nb(t('Что я сделал и почему', 'What I did and why'))}</h2>
+    {d.moves.map((m, i) => <div class="deed"><h3><a href={`#frame-${first + i}`}>{nb(m.title)}</a></h3><p>{nb(m.text)}</p></div>)}
+  </section>
+  <section class="outcome" id="result">
+    <h2 set:html={whole} />
+    <p>{nb(d.after)}</p>
+    <p class="role">{nb(d.role)}</p>
+    {d.links.length > 0 && <p class="go-to">{d.links.map(([k, v]) => <a href={v}>{k}</a>)}</p>}
+  </section>
+</div>
+{d.credit && <p class="credit">{nb(d.credit)}</p>}

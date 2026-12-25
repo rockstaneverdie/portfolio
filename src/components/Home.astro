@@ -31,7 +31,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
           const href = w.data.page ? path(lang, `work/${slug}/`) : w.data.links[0]?.[1];
           return (
             <article class:list={['item', slug]} style={`--r:${ratio[slug]}`}>
-              <div class="obj"><Show slug={slug} lang={lang} eager={i < 2} /></div>
+              <div class="obj"><Show slug={slug} lang={lang} eager={i < 1} /></div>
               <div class="cap">
                 <h2><Title text={w.data.title} href={href} /></h2>
                 <p class="foot"><Mark /><span>{nb(w.data.line)}</span></p>
@@ -196,7 +196,7 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
     <div>
       <h2 id="h-resume">{t.resume}<Mark /></h2>
       <div class="me">
-        {[back, front].map((src, i) => <Image {src} alt={i ? t.photo : ''} widths={[390, 700, 1040]} sizes="(min-width: 761px) min(36vw, 26rem), min(83vw, 22rem)" quality={86} loading="lazy" />)}
+        {[back, front].map((src, i) => <Image {src} alt={i ? t.photo : ''} widths={[390, 700, 1040]} sizes="(min-width: 761px) min(36vw, 26rem), min(92vw, 26rem)" quality={86} loading="lazy" />)}
       </div>
       <p class="foot"><Mark />{t.me}</p>
     </div>

@@ -1,22 +1,30 @@
 ---
-// Облёты: клиент получает скриншоты и просит ещё. Потом те же два кадра стоят в форме, кнопка нажата, и из неё вырастает видео
+// Облёты: вся работа одной историей на первом экране, под ней только текст.
+// Клиент получает скриншоты и просит ещё → те же два кадра стоят в форме, и из кнопки вырастает видео →
+// старые экраны переворачиваются на новые → одна нейросеть не справилась, облёт доделала другая → ролик развернули в плеере.
+// Экраны сервиса сняты с его собственной разметки и показаны целиком
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Tale from '../Tale.astro';
-import Why from '../Why.astro';
-import Move from '../Move.astro';
-import Steps from '../Steps.astro';
-import End from '../End.astro';
-import Flip from '../Flip.astro';
+import Story from '../Story.astro';
+import Frame from '../Frame.astro';
 import Shot from '../Shot.astro';
+import Read from '../Read.astro';
+import Cursor from '../Cursor.astro';
+import Way from '../Way.astro';
 import type { Lang } from '../../i18n';
 import app from '../../assets/flythrough/app.webp';
 import frame1 from '../../assets/flythrough/frame-1.webp';
 import frame2 from '../../assets/flythrough/frame-2.webp';
 import fly from '../../assets/flythrough/fly.mp4?url';
-import formOld from '../../assets/flythrough/form-old.webp';
-import formNew from '../../assets/flythrough/form-new.webp';
-import wait from '../../assets/flythrough/wait.webp';
+import even from '../../assets/flythrough/fly-even.mp4?url';
+import uiLoad from '../../assets/flythrough/ui-load.webp';
+import uiLoadTall from '../../assets/flythrough/m-ui-load.webp';
+import uiDone from '../../assets/flythrough/ui-short.webp';
+import uiDoneTall from '../../assets/flythrough/m-ui-short.webp';
+import uiPlayer from '../../assets/flythrough/ui-player.webp';
+import uiPlayerTall from '../../assets/flythrough/m-ui-player.webp';
+import uiBack from '../../assets/flythrough/ui-player-rev.webp';
+import uiBackTall from '../../assets/flythrough/m-ui-player-rev.webp';
 import v1App from '../../assets/flythrough/v1-app.webp';
 import v1AppTall from '../../assets/flythrough/m-v1-app.webp';
 import v1Login from '../../assets/flythrough/v1-login.webp';
@@ -29,67 +37,92 @@ import nowLoginTall from '../../assets/flythrough/m-now-login.webp';
 interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
 const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+const stay = [6000, 6000, 6800, 6400];
+const parts = [
+  { name: t('Зачем', 'Why'), line: d.why, ms: 5200 },
+  ...d.moves.map((m, i) => ({ name: m.title, line: m.short, ms: stay[i] })),
+];
+const screens = [
+  { cls: 'desk', was: v1App, wasTall: v1AppTall, now: nowApp, nowTall: nowAppTall, a: t('Первая версия: белая карточка с двумя полями и кнопкой с градиентом', 'First version: a white card with two fields and a gradient button'), b: t('Сейчас: крупный заголовок на фотографии выставочного зала и форма для двух кадров', 'Now: a large headline over a photo of an exhibition hall and a form for two frames') },
+  { cls: 'gate', was: v1Login, wasTall: v1LoginTall, now: nowLogin, nowTall: nowLoginTall, a: t('Вход в первой версии: логотип и форма на пустом фоне', 'First version sign-in: a logo and a form on an empty background'), b: t('Вход сейчас: из-за карточки выглядывает Мирончик', 'Sign-in now: Mironchik looks out from behind the card') },
+];
 ---
-<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="flythrough" ratio={1.7}>
-  <div class="talk" slot="was" role="img" aria-label={t('Переписка: дизайнер отправил два скриншота стенда, клиент просит ещё ракурсы', 'A chat: the designer sent two screenshots of the stand, the client asks for more angles')}>
-    <div class="snaps k" style="--n:leave;--a:38;--b:44">
-      <Image class="k flies" style="--n:pop-in;--a:2;--b:7" src={frame1} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 600px, 46vw" loading="eager" />
-      <Image class="k" style="--n:pop-in;--a:6;--b:11" src={frame2} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 600px, 46vw" loading="eager" />
-    </div>
-    <div class="asks k" style="--n:leave;--a:38;--b:44">
-      <p class="say k" style="--n:pop-in;--a:14;--b:18">{t('а как он сбоку?', 'what about the side?')}</p>
-      <p class="say k" style="--n:pop-in;--a:19;--b:23">{t('есть ещё ракурсы?', 'got more angles?')}</p>
-      <p class="say me k" style="--n:pop-in;--a:27;--b:31">{t('сейчас запишу экран', 'let me record my screen')}</p>
-    </div>
-  </div>
-  <div class="fly told" data-step="show" slot="now">
-    <div class="app k" style="--n:settle;--a:62;--b:72;--e:cubic-bezier(.3,.9,.3,1)"><div class="k" style="--n:come-in;--a:40;--b:46">
-      <Image src={app} alt={t('Сервис облётов: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The fly-through service: first frame, last frame and one button')} widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" loading="eager" quality={86} />
-      <div class="mini" aria-hidden="true">
-        <div><Image src={frame1} alt="" widths={[600]} loading="eager" /><b>{t('первый кадр', 'first frame')}</b></div>
-        <div><Image src={frame2} alt="" widths={[600]} loading="eager" /><b>{t('последний кадр', 'last frame')}</b></div>
-        <strong>{t('сгенерировать облёт', 'generate fly-through')}</strong>
+<Story lang={lang} title={d.title} what={d.what} slug="flythrough" parts={parts}>
+  <Frame n={1} r={2.05}>
+    <div class="talk" role="img" aria-label={t('Переписка: дизайнер отправил два скриншота стенда, клиент просит ещё ракурсы', 'A chat: the designer sent two screenshots of the stand, the client asks for more angles')}>
+      <div class="snaps">
+        <Image class="main" src={frame1} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 480px, 46vw" loading="eager" fetchpriority="high" />
+        <Image class="k" style="--n:st-pop;--at:350ms;--d:320ms" src={frame2} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 480px, 46vw" loading="eager" />
       </div>
-      <svg class="cursor k" style="--n:reach;--a:47;--b:59;--e:cubic-bezier(.5,0,.2,1)" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>
-    </div></div>
-    <div class="flight k" style="--n:launch;--a:62;--b:72;--e:cubic-bezier(.2,1.15,.35,1)">
-      <Image src={frame2} alt={t('Камера летит вдоль стенда с бордовой звёздочкой', 'The camera flies along a stand with a burgundy asterisk')} widths={[640, 1200]} sizes="(min-width: 1000px) 720px, 80vw" loading="eager" />
-      <video src={fly} poster={frame1.src} width="1200" height="800" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="asks">
+        <p class="say k" style="--n:st-pop;--at:1000ms;--d:280ms">{t('а как он сбоку?', 'what about the side?')}</p>
+        <p class="say k" style="--n:st-pop;--at:1800ms;--d:280ms">{t('есть ещё ракурсы?', 'got more angles?')}</p>
+        <p class="say me k" style="--n:st-pop;--at:2700ms;--d:280ms">{t('сейчас запишу экран', 'let me record my screen')}</p>
+      </div>
     </div>
-  </div>
-</Tale>
+  </Frame>
 
-<Why lang={lang} text={d.problem} />
+  <Frame n={2} r={2.86} class="made">
+    <div class="fly told" data-step="show">
+      <div class="app k" style="--n:st-settle;--at:1500ms;--d:620ms;--e:cubic-bezier(.3,.9,.3,1)"><div>
+        <Image src={app} alt={t('Сервис облётов: первый кадр, последний кадр и кнопка «Сгенерировать облёт»', 'The fly-through service: first frame, last frame and one button')} widths={[720, 1440]} sizes="(min-width: 1000px) 900px, 92vw" loading="lazy" quality={86} />
+        <div class="mini" aria-hidden="true">
+          <div><Image src={frame1} alt="" widths={[600]} loading="lazy" /><b>{t('первый кадр', 'first frame')}</b></div>
+          <div><Image src={frame2} alt="" widths={[600]} loading="lazy" /><b>{t('последний кадр', 'last frame')}</b></div>
+          <strong>{t('сгенерировать облёт', 'generate fly-through')}</strong>
+        </div>
+        <Cursor class="k" style="--n:st-reach;--at:500ms;--d:800ms;--e:cubic-bezier(.5,0,.2,1)" />
+      </div></div>
+      <div class="flight main k" data-roll style="--n:st-launch;--at:1500ms;--d:620ms;--e:cubic-bezier(.2,1.15,.35,1)">
+        <Image src={frame2} alt={t('Камера летит вдоль стенда с бордовой звёздочкой', 'The camera flies along a stand with a burgundy asterisk')} widths={[640, 1200]} sizes="(min-width: 1000px) 720px, 80vw" loading="lazy" />
+        <video src={fly} data-rate="1.6" poster={frame1.src} width="1200" height="800" muted playsinline preload="none" aria-hidden="true"></video>
+      </div>
+    </div>
+  </Frame>
 
-<Steps moves={d.moves} lang={lang}>
-<Move moves={d.moves} n={0} lang={lang}>
-  <Flip lang={lang} name="redo" class="redo" labels={[t('первая версия', 'first version'), t('сейчас', 'now')]}>
-    <figure>
-      <figcaption>{t('первая версия', 'first version')}</figcaption>
-      <Shot wide={v1App} tall={v1AppTall} alt={t('Первая версия: белая карточка с двумя полями и кнопкой с градиентом', 'First version: a white card with two fields and a gradient button')} sizes="48vw" />
-      <Shot wide={v1Login} tall={v1LoginTall} alt={t('Вход в первой версии: логотип и форма на пустом фоне', 'First version sign-in: a logo and a form on an empty background')} sizes="48vw" />
-    </figure>
-    <figure>
-      <figcaption>{t('сейчас', 'now')}</figcaption>
-      <Shot wide={nowApp} tall={nowAppTall} alt={t('Новый сервис: крупный заголовок на фотографии стенда и форма с подписанными кадрами', 'The new service: a large headline over a photo of a stand and a form with labelled frames')} sizes="48vw" />
-      <Shot wide={nowLogin} tall={nowLoginTall} alt={t('Новый вход: из-за карточки выглядывает Мирончик', 'New sign-in: Mironchik looks out from behind the card')} sizes="48vw" />
-    </figure>
-  </Flip>
-</Move>
+  <Frame n={3} r={2.9}>
+    <div class="shelf">
+      {screens.map((s, i) => (
+        <div class:list={['turn', s.cls, { main: !i }]} style={`--at:${1500 + i * 260}ms`}><div class="leaf">
+          <div class="face old"><Shot wide={s.was} tall={s.wasTall} alt={s.a} sizes="50vw" /></div>
+          <div class="face new"><Shot wide={s.now} tall={s.nowTall} alt={s.b} sizes="50vw" /></div>
+        </div></div>
+      ))}
+      <p class="tag" style="--at:1700ms"><span>{t('первая версия', 'first version')}</span><span>{t('сейчас', 'now')}</span></p>
+    </div>
+  </Frame>
 
-<Move moves={d.moves} n={1} lang={lang}>
-  <Flip lang={lang} name="forms" class="forms" labels={[t('первая версия', 'first version'), t('сейчас', 'now')]}>
-    <Shot wide={formOld} tall={v1AppTall} alt={t('Старая форма: «Перетащите изображение» в обоих полях', 'Old form: both fields say “Drag an image here”')} sizes="48vw" />
-    <Shot wide={formNew} tall={nowAppTall} alt={t('Новая форма: «Откуда стартует камера» и «Где камера остановится»', 'New form: “Where the camera starts” and “Where it stops”')} sizes="48vw" />
-  </Flip>
-</Move>
+  <Frame n={4} r={2.14}>
+    <div class="relay">
+      <ol class="nets" aria-label={t('Три нейросети по очереди: первая не справилась, облёт сделала вторая, третья в запасе', 'Three models in turn: the first one failed, the second made the fly-through, the third is a spare')}>
+        <li class="bad"><i></i><b>Kling 2.5</b><span><u class="busy" style="--until:1600ms">{t('работает', 'working')}</u><u class="k" style="--n:st-on;--at:1600ms;--d:160ms">{t('не справилась', 'failed')}</u></span></li>
+        <li class="good"><i></i><b>Seedance 2</b><span><u class="k rest" style="--n:st-off;--at:1900ms;--d:160ms">{t('в запасе', 'spare')}</u><u class="busy" style="--from:1900ms;--until:3500ms">{t('работает', 'working')}</u><u class="k" style="--n:st-on;--at:3500ms;--d:160ms">{t('облёт готов', 'done')}</u></span></li>
+        <li class="spare"><i></i><b>Kling 2.1</b><span><u>{t('в запасе', 'spare')}</u></span></li>
+      </ol>
+      <div class="out">
+        <div class="wait"><Shot wide={uiLoad} tall={uiLoadTall} alt="" sizes="560px" /><i></i></div>
+        <div class="ready main k" data-roll style="--n:st-pop;--at:3600ms;--d:420ms;--e:cubic-bezier(.2,1.2,.35,1)">
+          <Shot wide={uiDone} tall={uiDoneTall} alt={t('Экран сервиса «Облёт готов» с роликом', 'The service screen: the fly-through is ready')} sizes="560px" />
+          <video src={even} poster={frame1.src} width="960" height="640" muted playsinline preload="none" aria-hidden="true"></video>
+        </div>
+      </div>
+    </div>
+  </Frame>
 
-<Move moves={d.moves} n={2} lang={lang} class="time">
-  <Shot class="shot-wide" wide={wait} tall={nowAppTall} alt={t('Строка под полями: можно уйти со вкладки, по готовности прозвучит сигнал', 'A line under the fields: you can leave the tab, a sound will play when it’s ready')} />
-  <p class="note">{t('можно уйти со вкладки, по готовности прозвучит сигнал', 'you can leave the tab, a sound will play when it’s ready')}</p>
-</Move>
-</Steps>
+  <Frame n={5} r={2.76}>
+    <div class="ways">
+      <figure class="end a"><Image src={frame1} alt="" widths={[480]} loading="lazy" /><figcaption>{t('первый кадр', 'first frame')}</figcaption></figure>
+      <Way />
+      <div class="player main">
+        <Shot wide={uiPlayer} tall={uiPlayerTall} alt={t('Плеер сервиса: ролик и кнопки «Оригинал», «Ускорить ×1,25» и «Обратно»', 'The service player: the video and the buttons Original, Speed up ×1.25 and Reverse')} sizes="560px" />
+        <div class="pressed k" style="--n:st-on;--at:2600ms;--d:80ms"><Shot wide={uiBack} tall={uiBackTall} alt="" sizes="560px" /></div>
+        <video src={even} poster={frame1.src} width="960" height="640" muted playsinline preload="none" aria-hidden="true"></video>
+        <Cursor class="k" style="--n:st-reach;--at:1500ms;--d:1100ms;--e:cubic-bezier(.5,0,.2,1)" />
+      </div>
+      <Way />
+      <figure class="end b"><Image src={frame2} alt="" widths={[480]} loading="lazy" /><figcaption>{t('последний кадр', 'last frame')}</figcaption></figure>
+    </div>
+  </Frame>
+</Story>
 
-<End data={d} class="big">
-  <video class="once" src={fly} poster={frame1.src} width="1200" height="800" muted playsinline controls preload="metadata" aria-label={t('Готовый облёт стенда', 'A finished fly-through')}></video>
-</End>
+<Read data={d} lang={lang} />

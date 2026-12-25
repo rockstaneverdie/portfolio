@@ -1,0 +1,6 @@
+---
+// Стрелка мыши для сцен
+interface Props { class?: string; style?: string }
+const { class: cls, style } = Astro.props;
+---
+<svg class:list={['cursor', cls]} style={style} viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-5 3.500 8 4-1.700L12 15.500h7z" fill="#fff" stroke="#160609" stroke-width="1.800" stroke-linejoin="round" /></svg>

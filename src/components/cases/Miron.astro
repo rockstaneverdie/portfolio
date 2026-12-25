@@ -1,75 +1,112 @@
 ---
-// Мирончик: пять бобров, и все разные (это иллюстрация, ранние картинки искажены нарочно). Потом один эталон и стикеры вокруг него
+// Мирончик: персонаж поворачивается со всех сторон → два первых варианта и итоговый → лист, по которому его рисуют →
+// стикеры → живой на входе и на проводе → на настоящих экранах
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Tale from '../Tale.astro';
-import Why from '../Why.astro';
-import Move from '../Move.astro';
-import Steps from '../Steps.astro';
-import End from '../End.astro';
-import Shot from '../Shot.astro';
+import '../../styles/story-miron.css';
+import Story from '../Story.astro';
+import Frame from '../Frame.astro';
+import Read from '../Read.astro';
 import type { Lang } from '../../i18n';
 import figA from '../../assets/miron/figure-a.webp';
 import figB from '../../assets/miron/figure-b.webp';
-import figC from '../../assets/miron/figure-c.webp';
-import etalon from '../../assets/miron/etalon.webp';
-import serviceTall from '../../assets/miron/m-service.webp';
-import service from '../../assets/miron/service.webp';
+import front from '../../assets/miron/story/turn-a.webp';
+import three from '../../assets/miron/story/turn-b.webp';
+import side from '../../assets/miron/story/turn-c.webp';
+import back from '../../assets/miron/story/turn-d.webp';
+import views from '../../assets/miron/story/views.webp';
+import heads from '../../assets/miron/story/heads.webp';
+import peek from '../../assets/miron/story/peek.webm?url';
+import peekSafari from '../../assets/miron/story/peek.mov?url';
+import peekFirst from '../../assets/miron/story/peek-first.webp';
+import peekLast from '../../assets/miron/story/peek.webp';
+import provod from '../../assets/miron/provod.webm?url';
+import provodSafari from '../../assets/miron/provod.mov?url';
+import provodStill from '../../assets/miron/provod.webp';
+import login from '../../assets/flythrough/m-now-login.webp';
+import none from '../../assets/miron/story/m-none.webp';
+import lost from '../../assets/miron/story/m-lost.webp';
 
 interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
 const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/miron/pack/*.webp', { eager: true });
 const pic = (n: string) => files[`../../assets/miron/pack/${n}.webp`].default;
-const small = { widths: [256, 384, 512], sizes: '(min-width: 1000px) 320px, 34vw', loading: 'eager' as const };
-// Место от середины и сверху, высота (всё в долях высоты сцены), искажение и цвет
-const crowd: [ImageMetadata, number, number, number, string, string][] = [
-  [figA, -.7, .52, .8, '1.18, .86', 'hue-rotate(-22deg) saturate(1.5)'],
-  [figB, -.34, .5, .86, '.8, 1.04', 'hue-rotate(70deg) saturate(.7)'],
-  [figA, .02, .52, .78, '1, 1', 'grayscale(.75) brightness(1.12)'],
-  [figB, .38, .5, .88, '1.12, .94', 'hue-rotate(150deg) saturate(1.3)'],
-  [figC, .72, .53, .72, '.86, 1.08', 'sepia(.7) saturate(1.8)'],
-];
+const stay = [5200, 6200, 6400, 5600, 7600, 5600];
+const parts = d.moves.map((m, i) => ({ name: m.title, line: m.short, ms: stay[i] }));
+// Оборот: анфас, три четверти, профиль, спина и обратно
+const turn: [ImageMetadata, number, number][] = [[front, 0, 920], [three, 920, 260], [side, 1180, 260], [back, 1440, 420], [side, 1860, 260], [three, 2120, 260]];
+// Место от середины и сверху в долях высоты, размер, поворот
 const around: [string, number, number, number, number][] = [
-  ['01-privet', -.74, .22, .4, -8], ['05-rabotayu', -.48, .5, .4, 6], ['08-soglasovano', -.76, .78, .42, -5], ['11-kofe', -.42, .84, .34, 8],
-  ['30-ideya', .46, .2, .38, 6], ['02-ok', .76, .3, .4, 8], ['15-rzhu', .5, .56, .38, -7], ['04-sdelano', .76, .78, .42, 6],
+  ['06-deadline', -.62, .25, .48, -6], ['09-pravki', .62, .25, .47, 6], ['08-soglasovano', -.63, .76, .47, 5], ['01-privet', .62, .76, .46, -6],
+  ['30-ideya', -1.08, .26, .45, -5], ['15-rzhu', 1.08, .25, .45, 7], ['11-kofe', -1.08, .76, .42, 8], ['12-obed', 1.08, .76, .45, -6],
 ];
-const work = ['06-deadline', '09-pravki', '08-soglasovano', '12-obed', '10-dumayu', '14-splyu'];
+const colours = ['#8B5A2B', '#EBCFA6', '#3A2216', '#FFF6E5', '#066137', '#FFFFFF'];
+const places: [ImageMetadata, string][] = [
+  [login, t('Вход в сервис облётов: Мирончик выглядывает из-за карточки', 'Fly-through sign-in: Mironchik looks out from behind the card')],
+  [none, t('Поиск ничего не нашёл, Мирончик лежит в тёмных очках', 'The search found nothing, Mironchik lies there in sunglasses')],
+  [lost, t('Страница не найдена, Мирончик с лупой', 'Page not found, Mironchik with a magnifier')],
+];
 ---
-<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="miron" ratio={1.9}>
-  <div class="troupe" slot="was" role="img" aria-label={t('Пять бобров в каске, и все разные', 'Five beavers in hard hats, all different')}>
-    {crowd.map(([src, x, y, h, skew, tint], i) => (
-      <div class:list={['one-of k', { flies: i === 2 }]} style={`--x:${x};--y:${y};--h1:${h};--n:drop-out;--a:${36 + i};--b:${44 + i};--e:ease-in`}>
-        <Image class="k" style={`--n:pop-in;--a:${2 + i * 5};--b:${7 + i * 5};transform:scale(${skew});filter:${tint}`} src={src} alt="" widths={[400]} loading="eager" />
+<Story lang={lang} title={d.title} what={d.what} slug="miron" parts={parts}>
+  <Frame n={1} r={.72}>
+    <div class="spin main" role="img" aria-label={t('Мирончик: бобёр в белой каске и зелёном комбинезоне, поворачивается со всех сторон', 'Mironchik, a beaver in a white hard hat and green overalls, turns all the way round')}>
+      <Image class="k" style="--n:st-face;--at:0ms;--d:2380ms;--e:linear" src={front} alt="" widths={[360, front.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" quality={88} loading="eager" fetchpriority="high" />
+      {turn.map(([src, at, ms]) => <Image class="k pose" style={`--n:st-beat;--at:${at}ms;--d:${ms}ms;--e:linear`} src={src} alt="" widths={[360, src.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" quality={88} loading="eager" />)}
+    </div>
+  </Frame>
+
+  <Frame n={2} r={2}>
+    <div class="pair">
+      <Image class="k" style="--n:st-pop;--at:150ms;--d:380ms" src={figA} alt={t('Первый вариант: толстый контур, на комбинезоне карманы и белая строчка', 'The first version: a thick outline, pockets and white stitching on the overalls')} widths={[360, figA.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" loading="lazy" />
+      <Image class="k second" style="--n:st-pass;--at:800ms;--d:2300ms;--e:linear" src={figB} alt={t('Второй вариант: плоский, с гладким хвостом', 'The second version: flat, with a plain tail')} widths={[360, figB.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" loading="lazy" />
+      <Image class="k main" style="--n:st-pop;--at:3300ms;--d:460ms;--e:cubic-bezier(.2,1.3,.35,1)" src={front} alt={t('Итоговый Мирончик в гладком комбинезоне', 'The final Mironchik in plain overalls')} widths={[360, front.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" quality={88} loading="lazy" />
+    </div>
+  </Frame>
+
+  <Frame n={3} r={2.06}>
+    <div class="plan main">
+      <Image class="k v4" style="--n:st-four;--at:250ms;--d:1200ms;--e:step-end" src={views} alt={t('Мирончик с четырёх сторон', 'Mironchik from four sides')} widths={[768, 1536]} sizes="(min-width: 1800px) 1200px, (min-width: 1000px) 760px, 92vw" quality={90} loading="lazy" />
+      <Image class="k v6" style="--n:st-pop;--at:1600ms;--d:420ms" src={heads} alt={t('Шесть эмоций', 'Six emotions')} widths={[768, 1536]} sizes="(min-width: 1800px) 1200px, (min-width: 1000px) 760px, 92vw" quality={90} loading="lazy" />
+      <ul aria-label={t('Цвета персонажа', 'The character’s colours')}>{colours.map((c, i) => <li class="k" style={`--c:${c};--n:st-pop;--at:${2500 + i * 130}ms;--d:300ms`}></li>)}</ul>
+    </div>
+  </Frame>
+
+  <Frame n={4} r={2.62}>
+    <div class="gang" role="img" aria-label={t('Один Мирончик в центре, вокруг стикеры с ним же', 'One Mironchik in the centre, stickers of him all around')}>
+      <div class="boss main k" style="--n:st-pop;--at:150ms;--d:400ms;--e:cubic-bezier(.2,1.3,.35,1)"><Image src={front} alt="" widths={[360, front.width]} sizes="(min-width: 1800px) 620px, (min-width: 1000px) 330px, 56vw" quality={88} loading="lazy" /></div>
+      {around.map(([n, x, y, s, a], i) => <Image class="k" style={`--x:${x};--y:${y};--s:${s};--a:${a}deg;--n:st-burst;--at:${700 + i * 190}ms;--d:480ms;--e:cubic-bezier(.2,1.2,.35,1)`} src={pic(n)} alt="" widths={[256, 384, 512]} sizes="(min-width: 1000px) 230px, 30vw" loading="lazy" />)}
+    </div>
+  </Frame>
+
+  <Frame n={5} r={2.02}>
+    <div class="live">
+      <video class="cable" poster={provodStill.src} width="870" height="1400" muted loop playsinline preload="none" aria-label={t('Мирончик висит на проводе и грызёт его', 'Mironchik hangs on a cable and chews it')}>
+        <source src={provodSafari} type='video/quicktime; codecs="hvc1"' />
+        <source src={provod} type="video/webm" />
+      </video>
+      <div class="entry main" role="img" aria-label={t('Мирончик машет из-за карточки входа, а на пароле надевает тёмные очки', 'Mironchik waves from behind the sign-in card and puts on sunglasses for the password')}>
+        <div class="peek">
+          <Image src={peekLast} alt="" widths={[720]} loading="lazy" />
+          <video poster={peekFirst.src} width="720" height="660" muted playsinline preload="none">
+            <source src={peekSafari} type='video/quicktime; codecs="hvc1"' />
+            <source src={peek} type="video/webm" />
+          </video>
+        </div>
+        <div class="pass">
+          <b>{t('пароль', 'password')}</b>
+          <p class="k" style="--n:st-focus;--at:2300ms;--d:200ms"><span class="k" style="--n:st-type;--at:2700ms;--d:1700ms;--e:steps(10, end)">{'•'.repeat(10)}</span></p>
+          <i>{t('продолжить', 'continue')}</i>
+        </div>
       </div>
-    ))}
-  </div>
-  <div class="troupe" slot="now" role="img" aria-label={t('Один Мирончик в центре, вокруг стикеры с ним же', 'One Mironchik in the centre, stickers of him all around')}>
-    <div class="one-of" style="--x:0;--y:.52;--h1:.96"><Image class="k" style="--n:pop-in;--a:46;--b:54" src={figC} alt="" widths={[400]} loading="eager" /></div>
-    {around.map(([n, x, y, s, r], i) => <Image class="sticker k" style={`--x:${x};--y:${y};--s:${s};--a1:${r}deg;--n:burst;--a:${56 + i * 3};--b:${65 + i * 3};--e:cubic-bezier(.2,1.2,.35,1)`} src={pic(n)} alt="" {...small} />)}
-  </div>
-</Tale>
+    </div>
+  </Frame>
 
-<Why lang={lang} text={d.problem} />
+  <Frame n={6} r={2.42}>
+    <div class="places">
+      {places.map(([src, alt], i) => <Image class:list={['k', { main: i === 2 }]} style={`--i:${i};--n:st-pop;--at:${150 + i * 700}ms;--d:380ms`} src={src} alt={alt} widths={[500, src.width]} sizes="(min-width: 1000px) 320px, 62vw" quality={88} loading="lazy" />)}
+    </div>
+  </Frame>
+</Story>
 
-<Steps moves={d.moves} lang={lang}>
-<Move moves={d.moves} n={0} lang={lang}>
-  <Image class="on-white" src={etalon} alt={t('Эталон: четыре ракурса, шесть эмоций и палитра', 'Character sheet: four angles, six emotions and a palette')} widths={[768, 1536]} sizes="(min-width: 1200px) 1100px, 92vw" quality={90} loading="lazy" />
-</Move>
-
-<Move moves={d.moves} n={1} lang={lang} class="plain">
-  <div class="figures">
-    {[figA, figB, figC].map((src, i) => <Image class="on-white" src={src} alt={[t('Первый вариант: карманы, строчка и молния', 'First version: pockets, stitching and a zip'), t('Второй вариант: карман и молния', 'Second version: a pocket and a zip'), t('Итоговый Мирончик: гладкий комбинезон', 'The final Mironchik: plain overalls')][i]} widths={[400]} loading="lazy" />)}
-  </div>
-</Move>
-
-<Move moves={d.moves} n={2} lang={lang}>
-  <div class="poses">{work.map((n) => <Image src={pic(n)} alt="" {...small} loading="lazy" />)}</div>
-</Move>
-
-<Move moves={d.moves} n={3} lang={lang}>
-  <Shot class="on-white" wide={service} tall={serviceTall} alt={t('Мирончик с пустой коробкой, лупой, галочкой, крестиком и без сети', 'Mironchik with an empty box, a magnifier, a tick, a cross and no signal')} />
-</Move>
-</Steps>
-
-<End data={d} />
+<Read data={d} lang={lang} first={1} />

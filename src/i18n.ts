@@ -82,7 +82,7 @@ export const ui = {
 } as const;
 
 // Предлоги и союзы не остаются в конце строки
-export const nb = (s: string) => s.replace(/(?<=^|[\s«(])([а-яёА-ЯЁ]{1,2}) /g, '$1\u00a0');
+export const nb = (s: string) => s.replace(/(?<=^|[\s«(])([а-яёА-ЯЁ]{1,2}) /g, '$1\u00a0').replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060');
 
 export const date = (iso: string, lang: Lang) =>
   new Date(iso).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Almaty' }).replaceAll(' ', '\u00a0');

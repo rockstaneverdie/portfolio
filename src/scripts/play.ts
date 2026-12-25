@@ -28,14 +28,21 @@ const stage = (el: Element, on: () => void, off = () => {}) => {
 all('.obj').forEach((o) => stage(o, () => { o.classList.add('seen'); o.classList.remove('off'); }, () => o.classList.add('off')));
 
 // Когда видна одна работа, картинки и ролик следующей уже грузятся. rootMargin тут не помогает: ленту обрезает .stage
+// Своя работа грузится, как только показался её край. Следующая ждёт, пока эту видно почти наполовину: на медленном телефоне два ролика сразу мешают друг другу
+const ready = (i: Element | null) => {
+  // Картинки другой раскладки (offsetWidth 0) не трогаем: они ленивые и сами не загрузятся
+  i?.querySelectorAll('img').forEach((m) => { if (!m.offsetWidth) return; m.loading = 'eager'; m.decode().catch(() => {}); });
+  // Обычный poster браузер качает сразу, даже если до ролика ещё шесть экранов
+  i?.querySelectorAll<HTMLVideoElement>('video[data-poster]').forEach((v) => { v.poster = v.dataset.poster!; });
+  if (!calm) i?.querySelectorAll('video').forEach((v) => { if (v.offsetWidth) v.preload = 'auto'; });
+};
 const ahead = new IntersectionObserver((list) => list.forEach((x) => {
   if (!x.isIntersecting) return;
+  ready(x.target);
+  if (x.intersectionRatio < .4) return;
   ahead.unobserve(x.target);
-  [x.target, x.target.nextElementSibling].forEach((i) => {
-    i?.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; if (m.offsetWidth) m.decode().catch(() => {}); });
-    if (!calm) i?.querySelectorAll('video').forEach((v) => { if (v.offsetWidth) v.preload = 'auto'; });
-  });
-}));
+  ready(x.target.nextElementSibling);
+}), { threshold: [0, .4] });
 all('.item').forEach((i) => ahead.observe(i));
 
 // Зовёт fn на каждый показанный кадр ролика, а не на каждый кадр экрана: на 120 Гц это в четыре раза реже
@@ -57,7 +64,7 @@ const film = new IntersectionObserver((list) => list.forEach((x) => { const v = 
 if (!calm) all('.rope').forEach((v) => film.observe(v));
 
 // WhatchaSay: сцена идёт один раз с субтитрами. На последнем кадре курсор нажимает biscuits, открывается карточка, и всё застывает
-all('.film:not(.tale .film)').forEach((f) => {
+all('.film').forEach((f) => {
   const v = f.querySelector('video')!, lines = [...f.querySelectorAll<HTMLElement>('.line')];
   // Реплики по времени ролика, в секундах
   const cues: [string, number, number][] = [['s-eat', 0, 3.04], ['s-bisc', 5.15, 99]];
@@ -145,47 +152,6 @@ all('.fly:not(.told)').forEach((f) => {
     v.pause();
   });
 });
-
-// Страница работы: сцена «было → стало» проходит сама, когда картинки готовы. Если уйти вниз и вернуться, покажется снова
-if (!calm) all('.tale').forEach((t) => {
-  // Видео внутри сцены стартует вместе со своим шагом
-  t.querySelectorAll('video').forEach((v) => {
-    v.playbackRate = 1.6;
-    v.parentElement!.addEventListener('animationstart', (e) => { if (e.target === v.parentElement) { v.currentTime = 0; v.play().catch(() => {}); } });
-  });
-  const ready = [...t.querySelectorAll('img')].map((i) => i.decode().catch(() => {}));
-  // Только шаги сцены: пружинка нажатия на подпись тоже попадает в getAnimations
-  const acts = () => t.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation);
-  // Нажатие на «было» показывает сцену сначала, на «стало» сразу переходит к решению. Если этот кадр уже идёт, нажатие ставит его на паузу
-  const go = (ms: number) => { t.classList.add('go'); acts().forEach((a) => { a.currentTime = ms; ms < Number(a.effect!.getComputedTiming().endTime) ? a.play() : a.finish(); }); };
-  if (matchMedia('(min-height: 560px), (max-width: 760px) and (orientation: portrait)').matches) t.querySelectorAll('.foot b').forEach((b, i) => {
-    const button = Object.assign(document.createElement('button'), { type: 'button', textContent: b.textContent });
-    button.setAttribute('aria-label', `${b.textContent}: ${document.documentElement.lang === 'ru' ? 'показать или поставить на паузу' : 'show or pause'}`);
-    b.replaceChildren(button);
-    button.addEventListener('click', () => {
-      const turn = parseFloat(getComputedStyle(t).getPropertyValue('--hold')) * 1000 + 3200, list = acts();
-      const left = list.filter((a) => a.playState !== 'finished'), now = Number(left[0]?.currentTime ?? 0);
-      if (!left.length || Number(now >= turn) !== i) return go(i ? turn : 0);
-      const stop = left[0].playState === 'running';
-      left.forEach((a) => (stop ? a.pause() : a.play()));
-      t.querySelectorAll('video').forEach((v) => (stop ? v.pause() : v.currentTime && !v.ended && v.play().catch(() => {})));
-    });
-  });
-  let away = false;
-  new IntersectionObserver(([x]) => {
-    if (!x.isIntersecting) { away = t.classList.contains('go'); return; }
-    if (x.intersectionRatio < 0.6) return;
-    if (away) { away = false; go(0); return; }
-    Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 2500))]).then(() => t.classList.add('go'));
-  }, { threshold: [0, 0.6] }).observe(t.querySelector('.stage')!);
-});
-
-// Готовое видео на странице работы проигрывается один раз, когда до него долистали
-if (!calm) all('video.once').forEach((v) => new IntersectionObserver(([x], me) => {
-  if (!x.isIntersecting) return;
-  me.disconnect();
-  (v as HTMLVideoElement).play().catch(() => {});
-}, { threshold: 0.6 }).observe(v));
 
 // Соцсети: колода. Смахнуть, нажать или Enter. Карта идёт за пальцем, следующая подрастает вместе с ней (--p от 0 до 1)
 all('.stack').forEach((stack) => {

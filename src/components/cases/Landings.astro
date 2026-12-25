@@ -1,72 +1,136 @@
 ---
-// Лендинги: три страницы в разных стилях уходят, на их месте шаблон. Фото прилетает в серое поле, и проявляется готовая страница
+// Лендинги: страницы в разных стилях → на одной странице меняются выставки, левая половина стоит → фото встают в поля шаблона →
+// подсказка в шаблоне крупно, лишние блоки удаляют → три большие страницы листаются. Под текстом лист со всеми страницами.
+// Страницы в первом кадре нарисованы для примера, всё остальное снято с expo.mir-ex.ru
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Tale from '../Tale.astro';
-import Why from '../Why.astro';
-import Move from '../Move.astro';
-import Steps from '../Steps.astro';
-import End from '../End.astro';
-import Flip from '../Flip.astro';
+import '../../styles/story-landings.css';
+import Story from '../Story.astro';
+import Frame from '../Frame.astro';
+import Shot from '../Shot.astro';
+import Read from '../Read.astro';
+import Cursor from '../Cursor.astro';
 import Hundred from '../Hundred.astro';
 import type { Lang } from '../../i18n';
-import slots from '../../assets/landings/slots.webp';
-import filled from '../../assets/landings/filled.webp';
+import whole from '../../assets/landings/story/whole.webp';
+import page from '../../assets/landings/story/page.webp';
+import snpro from '../../assets/landings/flip/06.webp';
+import cemat from '../../assets/landings/story/cemat-russia.webp';
+import intertkan from '../../assets/landings/story/intertkan.webp';
+import dairytech from '../../assets/landings/flip/01.webp';
+import named from '../../assets/landings/story/named.webp';
+import name from '../../assets/landings/story/name.webp';
+import pic1 from '../../assets/landings/story/pic-1.webp';
+import pic2 from '../../assets/landings/story/pic-2.webp';
+import pic3 from '../../assets/landings/story/pic-3.webp';
+import named2 from '../../assets/landings/story/named-2.webp';
+import pic4 from '../../assets/landings/story/pic-4.webp';
+import pic5 from '../../assets/landings/story/pic-5.webp';
+import pic6 from '../../assets/landings/story/pic-6.webp';
+import hint from '../../assets/landings/story/hint.webp';
+import block3 from '../../assets/landings/story/block-3.webp';
+import block5 from '../../assets/landings/story/block-5.webp';
 import home from '../../assets/landings/home.webp';
+import homeTall from '../../assets/landings/story/m-home.webp';
 import seminary from '../../assets/landings/seminary.webp';
+import seminaryTall from '../../assets/landings/story/m-seminary.webp';
 import street from '../../assets/landings/street.webp';
-import dairy from '../../assets/landings/cover-dairytech.webp';
-import clip from '../../assets/landings/cover-skrepkaexpo.webp';
-import build from '../../assets/landings/cover-mosbuild.webp';
-import food from '../../assets/landings/cover-world-food.webp';
+import streetTall from '../../assets/landings/story/m-street.webp';
 
 interface Props { data: CollectionEntry<'work'>['data']; lang: Lang }
 const { data: d, lang } = Astro.props;
 const t = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-const half = { widths: [640, 1200], sizes: '(min-width: 760px) 48vw, 92vw', quality: 88, loading: 'lazy' as const };
-const eager = { widths: [640, 1200], sizes: '(min-width: 1000px) 900px, 92vw', quality: 88, loading: 'eager' as const };
-const sites = [[home, 0], [seminary, 1], [street, 2]] as const;
+const stay = [6600, 8600, 9200, 7000];
+const parts = [
+  { name: t('Зачем', 'Why'), line: d.why, ms: 5000 },
+  ...d.moves.map((m, i) => ({ name: m.title, line: m.short, ms: stay[i] })),
+];
+// Обложки, у которых заголовок и кнопка стоят точка в точку и логотип выставки виден целиком
+const covers = [snpro, cemat, intertkan, dairytech];
+const sites = [
+  { wide: home, tall: homeTall, to: [35.7, 31.2], name: t('новая главная', 'new home page') },
+  { wide: seminary, tall: seminaryTall, to: [36.4, 30], name: t('конференция', 'conference') },
+  { wide: street, tall: streetTall, to: [52, 30], name: t('уличные стенды', 'outdoor stands') },
+];
+const photo = { widths: [460, 900], sizes: '(min-width: 1800px) 460px, (min-width: 1000px) 340px, 50vw', quality: 84 };
+const small = { ...photo, widths: [240, 460], sizes: '(min-width: 1800px) 230px, (min-width: 1000px) 170px, 26vw' };
 ---
-<Tale lang={lang} title={d.title} what={d.what} was={d.was} now={d.now} slug="landings" ratio={1.72}>
-  <div class="mocks" slot="was" role="img" aria-label={t('Три страницы одной компании, все в разных стилях', 'Three pages of one company, each in a different style')}>
-    <div class="mock one flies k" style="--n:fall;--a:36;--b:44;--e:ease-in"><div class="k" style="--n:pop-in;--a:2;--b:7"><b>{t('Наши стенды', 'Our stands')}</b><i></i><u></u></div></div>
-    <div class="mock two k" style="--n:fall;--a:38;--b:46;--e:ease-in"><div class="k" style="--n:pop-in;--a:10;--b:15"><b>{t('Выставка', 'Trade show')}</b><i></i><i></i><i></i><u></u></div></div>
-    <div class="mock three k" style="--n:fall;--a:40;--b:48;--e:ease-in"><div class="k" style="--n:pop-in;--a:18;--b:23"><b>{t('Портфолио', 'Portfolio')}</b><i></i><u></u></div></div>
-  </div>
-  <div class="kit k" slot="now" style="--n:come-in;--a:42;--b:48">
-    <Image src={slots} alt="" {...eager} />
-    <Image class="ph a k" style="--n:fly-in;--a:52;--b:62;--e:cubic-bezier(.2,1,.3,1)" src={filled} alt="" {...eager} />
-    <Image class="ph b k" style="--n:fly-in;--a:58;--b:68;--e:cubic-bezier(.2,1,.3,1)" src={filled} alt="" {...eager} />
-    <Image class="k" style="--n:wipe;--a:74;--b:92;--e:cubic-bezier(.5,0,.2,1)" src={filled} alt={t('Страница кейса, собранная из шаблона: фото стенда встали на место серых полей', 'A case page made from the template: stand photos took the place of the grey fields')} {...eager} />
-  </div>
-</Tale>
+<Story lang={lang} title={d.title} what={d.what} slug="landings" parts={parts}>
+  <Frame n={1} r={3}>
+    <div class="motley" role="img" aria-label={t('Три страницы одной компании, каждая в своём стиле', 'Three pages of one company, each in a style of its own')}>
+      <div class="odd one k" style="--n:st-pop;--at:100ms;--d:300ms"><div>
+        <b class="k" style="--n:st-pop;--at:240ms;--d:240ms">{t('Наши стенды', 'Our stands')}</b>
+        <Image class="k" style="--n:st-pop;--at:440ms;--d:240ms" src={pic1} alt="" {...photo} loading="eager" />
+        <u class="k" style="--n:st-pop;--at:640ms;--d:240ms">{t('подробнее', 'more')}</u>
+      </div></div>
+      <div class="odd two main k" style="--n:st-pop;--at:1300ms;--d:300ms"><div>
+        <b class="k" style="--n:st-pop;--at:1420ms;--d:240ms">{t('Мы на выставке', 'At the show')}</b>
+        <span class="k" style="--n:st-pop;--at:1620ms;--d:240ms">{[pic2, pic1, pic3].map((src) => <Image src={src} alt="" widths={[300]} loading="eager" />)}</span>
+        <u class="k" style="--n:st-pop;--at:1820ms;--d:240ms">{t('смотреть все', 'see all')}</u>
+      </div></div>
+      <div class="odd three k" style="--n:st-pop;--at:2500ms;--d:300ms"><div>
+        <b class="k" style="--n:st-pop;--at:2620ms;--d:240ms">{t('Портфолио', 'Portfolio')}</b>
+        <span class="k" style="--n:st-pop;--at:2820ms;--d:240ms">{[pic3, pic2].map((src) => <Image src={src} alt="" widths={[300]} loading="eager" />)}</span>
+        <u class="k" style="--n:st-pop;--at:3020ms;--d:240ms">{t('все работы', 'all work')}</u>
+      </div></div>
+      <p class="mock k" style="--n:st-on;--at:3100ms;--d:300ms">{t('нарисовано для примера', 'drawn as an example')}</p>
+    </div>
+  </Frame>
 
-<Why lang={lang} text={d.problem} />
+  <Frame n={2} r={1.58}>
+    <div class="steady">
+      <div class="shows main" role="img" aria-label={t('Обложка страницы: слева заголовок и кнопка, справа по очереди сменяются логотипы выставок', 'A page cover: headline and button on the left, trade show logos taking turns on the right')}>
+        {covers.map((src, i) => <Image class="k" style={i ? `--n:st-slide;--at:${300 + i * 1500}ms;--d:520ms;--e:cubic-bezier(.6,0,.2,1)` : ''} src={src} alt="" widths={[720, 1440]} sizes="(min-width: 1800px) 1440px, (min-width: 1000px) 720px, 92vw" quality={84} loading="lazy" />)}
+      </div>
+    </div>
+  </Frame>
 
-<Steps moves={d.moves} lang={lang}>
-<Move moves={d.moves} n={0} lang={lang}>
-  <div class="pair covers">
-    <Image src={dairy} alt={t('Страница выставки DairyTech', 'DairyTech page')} {...half} />
-    <Image src={clip} alt={t('Страница выставки «Скрепка Экспо»', 'Skrepka Expo page')} {...half} />
-    <Image src={build} alt={t('Страница выставки MosBuild', 'MosBuild page')} {...half} />
-    <Image src={food} alt={t('Страница выставки WorldFood', 'WorldFood page')} {...half} />
-  </div>
-</Move>
+  <Frame n={3} r={2.76}>
+    <div class="built">
+    <div class="blank k" style="--n:st-aside;--at:4600ms;--d:300ms">
+      <Image src={page} alt={t('Страница кейса из шаблона: три фотографии встали в серые поля, название компании вписано', 'A case page from the template: three photos in the grey fields and the company name filled in')} widths={[750, 1500]} sizes="(min-width: 1000px) 640px, 92vw" loading="lazy" />
+      <Image class="named k" style="--n:st-wipe;--at:3400ms;--d:700ms" src={named} alt="" widths={[750, 1500]} sizes="(min-width: 1000px) 640px, 92vw" loading="lazy" />
+      <div class="pics k" style="--n:st-lift;--at:3400ms;--d:700ms;--e:cubic-bezier(.4,0,.2,1)">
+        <i class="k" style="--n:st-on;--at:3380ms;--d:20ms"></i>
+        {[pic1, pic2, pic3].map((src, i) => <Image class:list={['pic k', `p${i + 1}`]} style={`--n:st-place;--at:${900 + i * 800}ms;--d:620ms;--e:cubic-bezier(.5,0,.15,1)`} src={src} alt="" {...(i ? small : photo)} loading="lazy" />)}
+      </div>
+    </div>
+    <div class="site main k" style="--n:st-on;--at:4300ms;--d:300ms"><Image class="k" style="--n:st-up;--at:4850ms;--d:2000ms;--e:cubic-bezier(.5,0,.15,1)" src={whole} alt={t('Готовая страница выставки, собранная из шаблона', 'The finished trade show page built from the template')} widths={[720, 1200]} quality={66} sizes="(min-width: 1000px) 640px, 92vw" loading="lazy" /><Image class="bar" src={whole} alt="" widths={[720, 1200]} quality={66} sizes="(min-width: 1000px) 640px, 92vw" loading="lazy" /></div>
+    </div>
+  </Frame>
 
-<Move moves={d.moves} n={1} lang={lang}>
-  <Flip lang={lang} name="kit" labels={[t('шаблон', 'template'), t('готовая', 'finished')]}>
-    <Image src={slots} alt={t('Шаблон: серые поля и подсказка «название компании»', 'The template: grey fields and a “company name” prompt')} {...half} />
-    <Image src={filled} alt={t('Та же страница с фотографиями стенда', 'The same page with photos of the stand')} {...half} />
-  </Flip>
-</Move>
+  <Frame n={4} r={2.72}>
+    <div class="tidy" role="img" aria-label={t('Шаблон: вместо фотографий серые поля, вместо названия подсказка «название компании». Два лишних блока удаляют, на место подсказки встаёт настоящее название', 'The template: grey fields instead of photos and a “company name” prompt instead of the name. Two spare blocks get deleted, and a real name takes the place of the prompt')}>
+      <div class="stays main k" style="--n:st-center;--at:5000ms;--d:700ms;--e:cubic-bezier(.5,0,.2,1)"><Image src={page} alt="" widths={[750, 1500]} sizes="(min-width: 1000px) 560px, 70vw" loading="lazy" />
+        <Image class="title k" style="--n:st-on;--at:6450ms;--d:20ms" src={named2} alt="" widths={[750, 1500]} sizes="92vw" loading="lazy" />
+        {[pic4, pic5, pic6].map((src, i) => <Image class:list={['pic k', `p${i + 1}`]} style={`--n:st-pop;--at:${6900 + i * 260}ms;--d:360ms`} src={src} alt="" {...(i ? small : photo)} loading="lazy" />)}
+      </div>
+      <div class="lens-at k" style="--n:st-center;--at:5000ms;--d:700ms;--e:cubic-bezier(.5,0,.2,1)">
+        <div class="lens k" style="--n:st-pop;--at:600ms;--d:420ms;--e:cubic-bezier(.2,1.2,.35,1)">
+          <Image src={hint} alt="" widths={[650, 1300]} sizes="(min-width: 1000px) 480px, 92vw" loading="lazy" />
+          <i class="k" style="--n:st-ink;--at:1200ms;--d:500ms"></i><i class="k" style="--n:st-ink;--at:1700ms;--d:500ms"></i><i class="k" style="--n:st-ink;--at:2200ms;--d:200ms"></i>
+          <Image class="name k" style="--n:st-wipe;--at:5900ms;--d:600ms;--e:cubic-bezier(.5,0,.2,1)" src={name} alt="" widths={[650, 1300]} sizes="(min-width: 1000px) 480px, 92vw" loading="lazy" />
+        </div>
+      </div>
+      {[block3, block5].map((src, i) => (
+        <div class:list={['spare k', `s${i + 1}`]} style={`--n:st-gone;--at:${3700 + i * 900}ms;--d:300ms`}>
+          <Image src={src} alt="" widths={[600, 1200]} sizes="(min-width: 1000px) 300px, 34vw" loading="lazy" />
+          <em>{t('не нужен', 'not needed')}</em>
+          <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg></b>
+        </div>
+      ))}
+      <Cursor class="k" style="--n:st-bin;--at:2900ms;--d:2300ms" />
+    </div>
+  </Frame>
 
-<Move moves={d.moves} n={2} lang={lang}>
-  <div class="doors">
-    {sites.map(([src, i]) => <a href={d.links[i][1]}><span><Image src={src} alt="" widths={[640, 1280]} sizes="(min-width: 760px) 31vw, 92vw" quality={86} loading="lazy" /></span>{d.links[i][0]}</a>)}
-  </div>
-</Move>
-</Steps>
+  <Frame n={5} r={3.06}>
+    <div class="sites3">
+      {sites.map((s, i) => (
+        <figure><div class:list={['glance', { main: i === 1 }]}><div class="k" style={`--wide:${-s.to[0]}%;--tall:${-s.to[1]}%;--n:st-read;--at:${700 + i * 1800}ms;--d:1600ms;--e:cubic-bezier(.45,0,.25,1)`}><Shot wide={s.wide} tall={s.tall} alt={s.name} sizes="(min-width: 1000px) 430px, 31vw" /></div></div><figcaption>{s.name}</figcaption></figure>
+      ))}
+    </div>
+  </Frame>
+</Story>
 
-<End data={{ ...d, links: [] }} />
-
+<Read data={d} lang={lang} />
 <Hundred lang={lang} />

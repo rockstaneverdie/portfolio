@@ -108,6 +108,11 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .run .strip { display: flex; width: max-content; height: 100%; align-items: flex-end; gap: calc(var(--o) * .32); padding: 0 calc(var(--o) * .4) 0 var(--side); animation: run linear both; animation-timeline: var(--tl); animation-range: contain 0% contain 100%; }
 .run .item { --o: inherit; flex: none; width: calc(var(--o) * var(--r)); }
 .run .cap { height: 172px; max-width: 29rem; }
+/* На больших мониторах предметы растут почти вдвое, подпись рядом с ними терялась. В 172px три строки ещё помещаются */
+@media (min-width: 1900px) {
+  .run .cap { font-size: 1.25rem; max-width: 34rem; }
+  .run .cap h2 { font-size: 2.1rem; }
+}
 .run .koko { width: max(calc(var(--o) * .72), 29rem); }
 .run .intro { width: max-content; margin-right: calc(var(--o) * -.16); }
 .run .intro h1 { font-size: calc(var(--o) * .265); }
@@ -132,7 +137,7 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .deck::before { content: ''; position: absolute; left: 50%; translate: -50%; width: 15%; height: 34%; background: #b2b3b8; border-radius: 0 0 99px 99px; }
 /* Первый кадр ролика. Пока сцена идёт, он лежит под роликом: браузер рисует видео не сразу, и в зазор иначе проступает картинка конца */
 .first { visibility: hidden; }
-.film > img, .near img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.film > img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .film video { opacity: 0; }
 .film.ready video { opacity: 1; }
 .film .line { visibility: hidden; }
@@ -353,17 +358,13 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
   .stack .away { transition: none !important; }
 
   /* Нажатие: сжимается сразу, отпускает на пружине */
-  .star, .stack, .hand video, .status .switch, .tale .foot, .paint label { transition: scale .4s var(--spring); }
+  .star, .stack, .hand video, .status .switch { transition: scale .4s var(--spring); }
   .star:active { scale: .9; }
   .stack:active { scale: .985; }
   .hand video { transform-origin: 40% 100%; }
   .hand:active video { scale: .97; }
   .status:active .switch { scale: .9; }
-  .paint label:active { scale: .96; }
-  /* Сжимается вся подпись: у самой кнопки зона нажатия растянута на неё и сузилась бы */
-  .tale .foot { transform-origin: 0 50%; }
-  .tale .foot:has(button:active) { scale: .98; }
-  :is(.star, .stack, .paint label):active, .tale .foot:has(button:active), .hand:active video, .status:active .switch { transition: scale .09s ease-out; }
+  :is(.star, .stack, .paint label):active, .hand:active video, .status:active .switch { transition: scale .09s ease-out; }
   .js .obj:not(.seen) .stack img { transform: translateX(0) rotate(0); }
 
   /* Рука выныривает снизу по дуге: с разгона проскакивает своё место, вытягивается и оседает. Кисть и пальцы двигаются в самом ролике */
@@ -420,75 +421,17 @@ figcaption, .credit, .resume dt { font-family: var(--font-mark); font-weight: 40
 .case h1 { font-size: clamp(2.6rem, 9vw, 9.6rem); margin-left: -.03em; }
 .credit { color: var(--soft); margin-top: clamp(40px, 5vw, 72px); max-width: 60ch; }
 .next { display: block; width: fit-content; margin-top: var(--room); font-size: var(--step-1); font-weight: 700; letter-spacing: var(--track); line-height: 1.05; text-decoration-thickness: .05em; }
+.next small { display: block; margin-bottom: 14px; font: 400 1rem/1.2 var(--font-mark); letter-spacing: 0; color: var(--soft); }
 
-/* Сцена «было → стало», см. Tale.astro. Здесь два кадра подряд, прокрутка включается ниже */
-.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tale { --h: clamp(2.6rem, 6.4vw, 6rem); --o: min(calc((100vw - 2 * var(--side)) / var(--r)), 74svh); }
-.tale .stage { padding-top: clamp(20px, 2.4vw, 36px); isolation: isolate; }
-.tale h1 { font-size: var(--h); margin-left: -.03em; }
-.tale .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em 2.4em; }
-.tale .head p { font-size: var(--step-3); max-width: 28em; text-wrap: balance; }
-.tale .foot { position: relative; display: block; font-size: clamp(1.05rem, .85rem + .8vw, 1.6rem); line-height: 1.2; letter-spacing: -.03em; margin-top: clamp(24px, 3vw, 40px); }
-.tale .foot b { display: block; color: var(--burgundy); margin-bottom: .15em; }
-.tale .foot button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-transform: inherit; cursor: pointer; }
-.tale .foot button::after { content: ''; position: absolute; inset: 0; }
-.tale .foot button:focus-visible { outline: none; }
-.tale .foot button:focus-visible::after { outline: 2px solid var(--burgundy); outline-offset: 6px; border-radius: 4px; }
-.tale .scene { position: relative; display: grid; justify-items: center; align-items: center; padding-block: 48px; }
-.tale .now { margin-top: 64px; }
-.tale .was :is(.screen, .flies) { view-transition-name: product; }
-.case:has(.tale) { padding-top: 0; }
-
-/* Рассказ под сценой. Заголовок слева, объяснение справа: одна и та же сетка у проблемы и у каждого решения */
-.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px var(--gap); align-items: baseline; }
-.row p, .sum p { font-size: clamp(1.08rem, 1.35vw, 1.35rem); line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
-.why { margin-top: var(--room); }
-.why h2, .did { font-size: var(--step-2); }
-.why p { font-size: var(--step-3); }
-.did { margin-top: var(--room); }
-.did + .steps > .track > :first-child { margin-top: clamp(28px, 3vw, 48px); }
-.move { margin-top: var(--room); }
-.move h3 { font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
-.move .row { margin-top: clamp(20px, 2.4vw, 40px); }
-.move.side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px clamp(28px, 4vw, 72px); align-items: center; }
-.move.side .row { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
-.view img { width: 100%; }
-.pair img, .shot-wide, .doors span { border-radius: clamp(10px, 1.2vw, 20px); box-shadow: 0 0 0 1px #dcdcdf; }
-/* Первая версия и нынешняя: рядом и на телефоне, иначе сравнение пропадает */
-.pair.redo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.redo figure { display: grid; gap: var(--gap); margin: 0; }
-.redo figcaption { text-align: left; font-size: clamp(1.05rem, .85rem + .8vw, 1.6rem); line-height: 1.2; }
-.redo figure + figure figcaption { color: var(--burgundy); }
-.redo img { display: block; width: 100%; height: auto; }
-.end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px var(--gap); align-items: center; margin-top: var(--room); }
-.end.solo { grid-template-columns: minmax(0, 1fr); }
-.end.big { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
-.end video { width: 100%; height: auto; border-radius: clamp(10px, 1.2vw, 20px); }
-.sum { display: grid; justify-items: start; gap: 14px; }
-.result { font-size: var(--step-1); max-width: 14em; margin-bottom: .25em; }
-.end.big .result { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
-.sum .role { font-weight: 700; }
+/* Страницы нет */
+.lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: clamp(14px, 2vw, 24px); }
+.lost h1 { font-size: clamp(5rem, 24vw, 17rem); margin-left: -.04em; }
+.lost .foot { font-size: var(--step-2); font-weight: 700; letter-spacing: var(--track); line-height: 1.1; }
+.lost a { font-size: var(--step-3); padding-block: 10px; }
 .go-to { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 700; }
-.phone { --pw: min(400px, 72vw, 38svh); justify-self: center; width: var(--pw); padding: calc(var(--pw) * .032); border-radius: calc(var(--pw) * .15); background: #0c0c0d; }
-.glass { aspect-ratio: 9 / 19.5; border-radius: calc(var(--pw) * .12); overflow: hidden; background: #fff; }
-.glass img { width: 100%; }
 
-/* WhatchaSay: телефон у ноутбука и лица маскота */
 .laptop { position: relative; }
 .laptop .screen { overflow: hidden; }
-/* В конце кадр приближается, чтобы карточку можно было прочитать */
-.near { position: absolute; inset: 0; transform: scale(1.75); transform-origin: 54% 0; }
-.cell { position: absolute; z-index: 3; right: calc(var(--o) * -.02); bottom: calc(var(--o) * -.01); width: calc(var(--o) * .47); }
-.cell .body { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(var(--o) * .018); height: calc(var(--o) * .86); padding: calc(var(--o) * .03); font-size: max(calc(var(--o) * .031), 11.5px); line-height: 1.25; background: #fff; border: calc(var(--o) * .016) solid #0c0c0d; border-radius: calc(var(--o) * .07); box-shadow: 0 0 0 1px #fff, 0 16px 40px rgb(22 6 9 / .3); }
-.cell .say { width: auto; max-width: 92%; }
-.cell .me, .snap { align-self: flex-end; }
-.snap { position: relative; width: 84%; aspect-ratio: 1.15; border-radius: 1em; overflow: hidden; rotate: 2deg; }
-.snap img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 0; }
-.snap b { position: absolute; left: 50%; top: 9%; translate: -50%; padding: .2em .5em; border-radius: .4em; background: rgb(76 74 74 / .9); color: #fff; font-weight: 700; text-transform: none; white-space: nowrap; }
-.faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); }
-.faces figure { display: grid; gap: 18px; justify-items: center; }
-.faces svg { width: min(100%, 210px); }
 figcaption { color: var(--soft); text-align: center; }
 
 /* Облёты: переписка со скриншотами. Форма и видео те же, что на главной */
@@ -500,36 +443,6 @@ figcaption { color: var(--soft); text-align: center; }
 .told .app { overflow: visible; box-shadow: none; }
 .told .app > div { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 14px 40px rgb(22 6 9 / .18); }
 .told .app .cursor { left: 80%; top: 93%; width: 4%; opacity: 1; translate: none; }
-
-/* Лендинги: три страницы не в стиле и шаблон, который заполняется */
-.mocks { position: relative; width: calc(var(--o) * 1.72); height: var(--o); }
-.mock { position: absolute; width: calc(var(--o) * .74); height: calc(var(--o) * .72); }
-.mock > div { display: grid; align-content: center; justify-items: center; gap: 7%; height: 100%; padding: 9%; box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 14px 34px rgb(22 6 9 / .18); }
-.mock b { font-size: calc(var(--o) * .085); line-height: 1.05; letter-spacing: 0; }
-.mock i { background: currentColor; opacity: .3; }
-.mock u { width: 40%; height: calc(var(--o) * .07); }
-/* Заголовки прижаты к верху, чтобы их не закрывала средняя страница */
-.mock:not(.two) > div { align-content: start; }
-.mock.one { left: 0; top: 2%; rotate: -4deg; }
-.one > div { background: linear-gradient(150deg, #2b56c9, #1f2f7d); color: #fff; border-radius: 3px; }
-.one b { font-family: Georgia, serif; font-style: italic; }
-.one i { width: 80%; height: 22%; }
-.one u { background: #ffd23c; border-radius: 99px; }
-.mock.two { left: 29%; top: 27%; rotate: 3deg; z-index: 1; }
-.two > div { background: #f7ead2; color: #6a3d14; grid-template-columns: repeat(3, 1fr); justify-items: stretch; border-radius: calc(var(--o) * .06); }
-.two b, .two u { grid-column: 1 / -1; justify-self: center; }
-.two b { font-family: 'Trebuchet MS', sans-serif; text-transform: uppercase; }
-.two i { height: calc(var(--o) * .2); border-radius: 50%; }
-.two u { background: #d9480f; }
-.mock.three { right: 0; top: 0; rotate: -2deg; }
-.three > div { background: #fff; color: #111; justify-items: start; }
-.three b { font-family: Impact, 'Arial Narrow', sans-serif; font-size: calc(var(--o) * .13); }
-.three i { width: 100%; height: 26%; background: #e0218a; opacity: 1; }
-.three u { background: none; box-shadow: inset 0 0 0 3px #111; }
-.kit { position: relative; width: calc(var(--o) * 1.333); height: var(--o); border-radius: calc(var(--o) * .03); overflow: hidden; background: #f2f9f5; box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 16px 40px rgb(22 6 9 / .16); }
-.kit img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ph.a { clip-path: inset(26.6% 34.6% 17% 1.4% round 1.2%); }
-.ph.b { clip-path: inset(26.6% 1.6% 17% 67% round 1.2%); }
 /* Все лендинги на одном листе, см. Hundred.astro */
 /* Пока камера близко, лист увеличен в восемь раз. overflow-y не даёт ему удлинить страницу, а 12px сверху оставляют место тени под курсором */
 .hundred { --g: clamp(2px, .3vw, 5px); --cols: 13; --rows: 9; margin-top: calc(clamp(28px, 3.4vw, 56px) - 12px); padding-top: 12px; overflow-y: clip; }
@@ -541,28 +454,7 @@ figcaption { color: var(--soft); text-align: center; }
 .field a:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 0; z-index: 2; }
 @media (hover: hover) { .field a:is(:hover, :focus-visible) { z-index: 2; transform: scale(2.8); box-shadow: 0 0 0 .5px rgb(22 6 9 / .2), 0 5px 14px rgb(22 6 9 / .3); } }
 .closeup { display: none; }
-.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); font-weight: 700; }
-.doors a { display: grid; gap: 16px; }
-.doors span { aspect-ratio: 4 / 5; overflow: hidden; }
-
-/* Мирончик */
-.troupe { --k: 1; position: relative; width: calc(var(--o) * 1.9); height: var(--o); }
-.one-of { position: absolute; left: calc(50% + var(--o) * var(--x) * var(--k)); top: calc(var(--o) * var(--y)); width: calc(var(--o) * var(--h1) * 400 / 570); translate: -50% -50%; }
-.one-of img { width: 100%; }
-.troupe .sticker { left: calc(50% + var(--o) * (var(--x) * var(--k) - var(--s) / 2)); rotate: var(--a1); }
-.on-white { width: 100%; mix-blend-mode: multiply; }
-.miron ~ .steps .view .on-white { max-width: 1240px; margin-inline: auto; }
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 1000px; margin-inline: auto; }
-.poses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 28px); }
-
-/* Design Hub */
-.tale .monitor > .screen { background: #dcdfe5; }
-/* Экран приближается к поиску: --zx и --zy точка приближения, --z1 на вводе слова, --z2 на списке */
-.zoom { --zx: 50%; --z1: 2; --z2: 1.38; position: absolute; inset: 0; transform-origin: var(--zx) 25%; transform: scale(var(--z2)); }
-.now .screen img { position: absolute; inset: 0; }
 .typed { position: absolute; left: 31%; top: 23.2%; width: 16%; height: 4.4%; background: #fff; transform-origin: right; transform: scaleX(0); }
-.bit { position: absolute; z-index: 3; left: calc(var(--o) * (var(--c) + var(--dx))); top: calc(var(--o) * var(--dy)); translate: -50% -50%; font-size: max(calc(var(--o) * .034), 13px); line-height: 1.25; }
-.bit > * { rotate: var(--t); }
 .say { width: max-content; max-width: 17em; padding: .6em .95em .65em; border-radius: 1.2em 1.2em 1.2em .3em; background: #ecebed; box-shadow: 0 0 0 2px #fff; }
 .say.me { border-radius: 1.2em 1.2em .3em; background: var(--ink); color: #fff; }
 .file { display: grid; justify-items: center; gap: .4em; width: max-content; text-transform: none; font-size: .86em; }
@@ -576,41 +468,6 @@ figcaption { color: var(--soft); text-align: center; }
 .file .page.text { background: linear-gradient(#c9ced8 0 0) 0 0 / 60% .4em, linear-gradient(#e1e4ea 0 0) 0 50% / 100% 1.4em, linear-gradient(#e1e4ea 0 0) 0 100% / 80% .4em, #fff; background-repeat: no-repeat; background-origin: content-box; }
 .folder { width: 6em; height: 4.6em; background: #8b9bb4; clip-path: polygon(0 0, 38% 0, 46% 14%, 100% 14%, 100% 100%, 0 100%); }
 .folder::after { display: none; }
-.won { position: absolute; z-index: 4; left: calc(var(--o) * (var(--c) + .5)); top: calc(var(--o) * .85); translate: -50% -50%; width: calc(var(--o) * .72); padding: calc(var(--o) * .1) calc(var(--o) * .075); background: #fff; border-radius: calc(var(--o) * .04); box-shadow: 0 0 0 1px rgb(22 6 9 / .08), 0 16px 44px rgb(22 6 9 / .2); }
-.won img { width: 100%; }
-@media (max-width: 999px) {
-  .tale.design-hub { --r: 1.2 !important; }
-  .tale .monitor { --c: .6; }
-  .zoom { --zx: 40%; --z1: 2.6; --z2: 1.3; }
-  .bit { left: calc(var(--o) * (var(--c) + var(--mx))); top: calc(var(--o) * var(--my)); }
-  .tale.design-hub .was .scene { padding-block: calc(var(--o) * .5); }
-  .won { left: calc(var(--o) * var(--c)); top: calc(var(--o) * .98); width: calc(var(--o) * .86); }
-}
-
-.paint { --bg: #066137; --fg: #fff; --rad: 22%; }
-.paint:has([value='grey']:checked) { --bg: transparent; --fg: #4c4c4a; }
-.paint:has([value='mint']:checked) { --bg: #e2f3e9; --fg: #066137; }
-.paint:has([value='round']:checked) { --rad: 50%; }
-.set { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 20px); }
-.set span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--rad); background: var(--bg); color: var(--fg); transition: background-color .3s, color .3s, border-radius .3s; transition-delay: calc(var(--i) * 45ms); }
-.set svg { width: 50%; }
-.paint fieldset { display: flex; gap: 12px; border: 0; padding: 0; margin: clamp(20px, 2.4vw, 36px) 0 0; }
-.paint label { position: relative; cursor: pointer; border-radius: 16px; padding: 5px; box-shadow: 0 0 0 1px #c9c3c5; }
-@media (hover: hover) { .paint label:hover { box-shadow: 0 0 0 1px var(--ink); } }
-.paint label:has(:checked) { box-shadow: 0 0 0 3px var(--ink); }
-.paint label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; }
-.paint input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.paint label > span:not(.sr) { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 11px; background: #066137; color: #fff; }
-.paint label .grey { background: none !important; color: #4c4c4a !important; }
-.paint label .mint { background: #e2f3e9 !important; color: #066137 !important; }
-.paint label .round { border-radius: 50% !important; }
-.paint label svg { width: 24px; }
-/* Старые названия разделов и новые */
-.names { display: grid; gap: clamp(14px, 1.8vw, 28px); font-size: var(--step-2); font-weight: 700; letter-spacing: -.045em; line-height: 1.05; }
-.names div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px var(--gap); }
-.names dt { color: #857f81; font-weight: 500; }
-.names s { text-decoration-thickness: .05em; }
-.sum .qr { width: 200px; margin: 18px 0 0 -20px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .field a { transition: transform .22s cubic-bezier(.2, .9, .3, 1), box-shadow .22s; }
@@ -625,96 +482,6 @@ figcaption { color: var(--soft); text-align: center; }
   @keyframes away { to { transform: scale(.125); } }
   @keyframes seen { from, to { visibility: visible; } }
   @keyframes show-up { from { opacity: 0; } }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px), (prefers-reduced-motion: no-preference) and (max-width: 760px) and (orientation: portrait) {
-  /* Два кадра лежат друг на друге. Сцена проходит сама за десять секунд, класс go ставит play.ts.
-     --hold: пауза, чтобы успеть прочитать «было». Её получают все шаги позже --from. --change: когда «было» сменяется на «стало».
-    
-     --peek: сколько следующего блока видно снизу, чтобы было понятно, что страница идёт дальше */
-  .tale { --hold: 3s; --from: 35; --change: calc(3.2s + var(--hold)); --peek: 72px; --rest: 224px; --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc(100svh - var(--head) - var(--h) - var(--peek) - var(--rest))); }
-  /* У монитора сверху и снизу есть воздух, поэтому он может быть крупнее */
-  .tale.design-hub { --hold: 3.8s; --from: 9; --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100svh - var(--head) - var(--h) - var(--peek) - 150px) / .94)); }
-  .tale ~ .why { margin-top: 0; }
-  /* Сцена закончилась: следующий блок один раз приподнимается, как бы зовёт дальше */
-  .tale.go ~ .why { animation: nudge 1s 10.6s cubic-bezier(.3, 0, .2, 1); }
-  @keyframes nudge { 35% { transform: translateY(-26px); } 70% { transform: translateY(4px); } }
-  .tale .stage { display: grid; grid-template: auto minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); column-gap: var(--gap); height: calc(100svh - var(--head) - var(--peek)); padding-block: clamp(12px, 1.6vw, 28px) clamp(20px, 2.4vw, 36px); }
-  .tale :is(.was, .now) { display: contents; }
-  .tale .head { grid-column: 1 / -1; }
-  .tale .scene, .tale.design-hub .was .scene { grid-area: 2 / 1 / 3 / -1; padding: 0; }
-  .tale .foot { grid-area: 3 / 1; margin: 0; padding-top: .7em; z-index: 5; }
-  .tale .now .foot { grid-column: 2; }
-  /* Полоска над подписью заполняется, пока идёт её кадр */
-  .tale .foot::before, .tale .foot > b::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: #e6e1e2; }
-  .tale .foot > b::before { z-index: 1; background: var(--burgundy); transform-origin: left; animation: bar var(--change) linear both; }
-  .tale .now .foot > b::before { animation: bar 4s var(--change) linear both; }
-  .tale .was .foot { color: var(--soft); animation: past .4s var(--change) both; }
-  .tale .was .foot b { animation: label .4s var(--change) both; }
-  .tale .now .foot b { animation: label .4s var(--change) reverse both; }
-  .tale .was .foot b { color: var(--soft); }
-  @keyframes bar { from { transform: scaleX(0); } }
-  @keyframes past { from { color: var(--ink); } }
-  @keyframes label { from { color: var(--burgundy); } to { color: var(--soft); } }
-  .bit { z-index: 3; }
-  .was .scene { z-index: auto; position: static; }
-  .now .scene { position: static; }
-  @media (min-width: 1000px) { .tale { --rest: 236px; } .tale:is(.flythrough, .miron) { --rest: 200px; } .tale.whatchasay { --rest: 228px; } }
-  @media (min-width: 1000px) { .tale.design-hub .scene { margin-top: calc(var(--o) * -.11); } }
-  /* Заголовок и описание занимают разное число строк, поэтому здесь предмет меряется по месту, которое осталось между ними и подписями */
-  .tale.landings .scene { container-type: size; }
-  .tale.landings .scene > * { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc(100cqh - 20px)); }
-  @media (max-width: 999px) {
-    .tale.whatchasay .scene { container-type: size; }
-    .tale.whatchasay .scene > * { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100cqh - 16px) / 1.12)); }
-  }
-  .now .monitor > * { z-index: 2; }
-  .now .won { z-index: 4; }
-  .now .scene > * { z-index: 2; }
-  .k { animation: var(--n) calc((var(--b) - var(--a)) * 62ms) var(--e, linear) calc(.9s + var(--a) * 62ms + clamp(0, var(--a) - var(--from), 1) * var(--hold)) both; }
-  .js .tale:not(.go) :is(.k, .bit > *, .foot, .foot b), .js .tale:not(.go) .foot > b::before { animation-play-state: paused; }
-  @keyframes leave { to { opacity: 0; translate: 0 -.6em; } }
-  @keyframes come { from { opacity: 0; translate: 0 .6em; } }
-  @keyframes near { from { transform: none; } }
-  @keyframes come-in { from { opacity: 0; } }
-  @keyframes go-out { to { opacity: 0; } }
-  @keyframes pop-in { from { scale: .6; opacity: 0; } }
-  @keyframes lift { from { transform: translateY(125%); opacity: 0; } 20% { opacity: 1; } }
-  @keyframes drop-out { to { transform: translateY(calc(var(--o) * 1.1)); opacity: 0; } }
-  @keyframes reach { from { transform: translate(700%, 500%); opacity: 0; } 20% { opacity: 1; } 88% { transform: none; scale: 1; } 94% { scale: .78; } }
-  /* Облёт: форма стоит посередине, потом отъезжает, и из кнопки вырастает видео */
-  @keyframes settle { from { translate: -50% -50%; scale: 1; } }
-  @keyframes launch { from { translate: calc(-50% + var(--o) * var(--w) * .305) calc(-50% + var(--o) * var(--w) * .28); scale: .12; opacity: 0; } 12% { opacity: 1; } }
-  .told .app { transition: none; }
-  @keyframes fall { to { transform: translateY(calc(var(--o) * .9)) rotate(9deg); opacity: 0; } }
-  @keyframes fly-in { from { transform: translate(45%, -30%) scale(1.25) rotate(7deg); opacity: 0; } 25% { opacity: 1; } }
-  @keyframes wipe { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-  @keyframes burst { from { translate: calc(var(--o) * var(--x) * var(--k) * -1) calc(var(--o) * (.5 - var(--y))); scale: .2; opacity: 0; } 30% { opacity: 1; } }
-  @keyframes zoom { from { transform: scale(1); } 30%, 62% { transform: scale(var(--z1)); } }
-  /* Сначала меняется только строка поиска, потом весь экран */
-  @keyframes found { from { opacity: 0; clip-path: inset(23% 28% 71.8% 28.2%); } .1%, 80% { opacity: 1; clip-path: inset(23% 28% 71.8% 28.2%); } to { clip-path: inset(0); } }
-  /* Заслонка закрывает всю подсказку «Лого, КП…» и только в момент набора: картинка со словом может нарисоваться на кадр позже. Шаги стоят на просветах между буквами */
-  .k.typed { animation-fill-mode: none; }
-  @keyframes typed { from { transform: scaleX(1); } 22% { transform: scaleX(.944); } 46% { transform: scaleX(.889); } 70% { transform: scaleX(.851); } to { transform: scaleX(0); } }
-  .bit { --e: cubic-bezier(.55, 0, .8, .5); --sx: var(--dx); --sy: var(--dy); }
-  @keyframes into { 88% { opacity: 1; } to { transform: translate(calc(var(--o) * var(--sx) * -1), calc(var(--o) * (.37 - var(--sy)))) scale(.12); opacity: 0; } }
-  .won { --e: cubic-bezier(.2, .9, .3, 1); }
-  @keyframes won { from { transform: translate(calc(var(--o) * -.03), calc(var(--o) * -.23)) scale(.09); opacity: 0; } 8% { opacity: 1; } }
-  .bit > * { animation: pop .45s calc(.3s + var(--i) * 85ms) var(--spring) backwards; }
-  @keyframes pop { from { scale: 0; } }
-  @media (max-width: 999px) {
-    /* Сообщения стоят над монитором и под ним, поэтому вся сцена выше его почти вдвое */
-    .tale.design-hub { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100svh - var(--head) - var(--h) - var(--peek) - 232px) / 1.57)); }
-    .tale { --rest: 260px; }
-    /* На самых узких телефонах подписи занимают на строку больше */
-    @media (max-width: 374px) { .tale { --rest: 276px; } .tale.design-hub { --o: min(calc((100vw - 2 * var(--side)) / var(--r)), calc((100svh - var(--head) - var(--h) - var(--peek) - 262px) / 1.57)); } }
-    .bit { --sx: var(--mx); --sy: var(--my); }
-    @keyframes won { from { transform: translate(calc(var(--o) * .45), calc(var(--o) * -.36)) scale(.09); opacity: 0; } 8% { opacity: 1; } }
-  }
-  @supports (animation-timeline: view()) and (animation-range: entry) {
-    .glass img { animation: flick 1s linear both; animation-timeline: var(--view); animation-range: entry 70% exit 30%; --view: view(); }
-    @keyframes flick { to { transform: translateY(calc(var(--pw) * .936 * (19.5 / 9 - 4860 / 1170))); } }
-  }
 }
 
 /* Переход между страницами: из нажатой звёздочки растёт бордовая звезда, внутри неё раскрывается новая страница, продукт летит поверх */
@@ -762,25 +529,18 @@ figcaption { color: var(--soft); text-align: center; }
 
 
 @media (max-width: 760px) {
-  .site-head .wrap { gap: 14px; font-size: .92rem; }
+  .site-head .wrap { gap: clamp(8px, 3.4vw, 14px); font-size: clamp(.8rem, 3.8vw, .92rem); }
   .site-head nav a:first-child { display: none; }
   .logo, .brand { font-size: 1.25rem; }
   .status { font-size: .6em; }
-  .resume, .row, .end, .end.big, .move.side, .pair, .doors { grid-template-columns: minmax(0, 1fr); }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .doors span { aspect-ratio: 4 / 3; }
+  .resume { grid-template-columns: minmax(0, 1fr); }
   /* На узком экране лист повёрнут: 9 столбцов, 13 строк, шаблон по-прежнему в центре */
   .hundred { --cols: 9; }
   .view-of { margin-inline: calc(var(--side) * -1); }
   .field { grid-template: repeat(13, auto) / none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .field a { background-image: var(--small); }
-  .result, .end.big .result { font-size: clamp(1.9rem, 9vw, 3.6rem); }
-  .faces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .names div { grid-template-columns: minmax(0, 1fr); }
   .set { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .set span { transition-delay: calc(var(--m) * 45ms); }
-  .sum .qr { display: none; }
   .resume dl div { grid-template-columns: minmax(0, 1fr); }
   .resume .me { width: min(76vw, 20rem); }
   .contact-mark { width: 130vw; height: 118.6vw; right: -52vw; top: -20vw; }
@@ -788,18 +548,22 @@ figcaption { color: var(--soft); text-align: center; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Узкий экран: сцены выше, чтобы предмет не был мелким */
 @media (max-width: 999px) {
-  .tale.whatchasay { --r: 1.3 !important; }
-  .tale.whatchasay .laptop { width: calc(var(--o) * 1.3); }
-  .tale.whatchasay .laptop .screen { width: calc(var(--o) * 1.22); height: calc(var(--o) * .69); }
-  .tale.whatchasay .laptop { margin-bottom: calc(var(--o) * .3); }
-  .near { transform: scale(2.3); }
-  .tale.whatchasay .cell { bottom: calc(var(--o) * -.34); }
-  .tale.flythrough { --r: 1.4 !important; }
   .talk { width: calc(var(--o) * 1.4); }
-  .tale.landings { --r: 1.333 !important; }
-  .mocks { width: calc(var(--o) * 1.333); }
-  .mock { width: calc(var(--o) * .66); }
   .three b { font-size: calc(var(--o) * .11); }
-  .tale.miron { --r: 1.45 !important; }
-  .troupe { --k: .6; width: calc(var(--o) * 1.45); }
+}
+
+/* Телефон на боку: предмет и подпись рядом. Иначе предмет мелкий, а половина экрана пустая. --wide нужен раскладке из phone.css */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  .strip { gap: 56px; }
+  .strip .item:not(.intro) { --wide: min(100vw - 2 * var(--side) - 17rem, 74svh); --o: min(calc((100vw - 2 * var(--side) - 17rem) / var(--r, 1)), 70svh); display: grid; grid-template-columns: auto minmax(15rem, 1fr); column-gap: 2rem; align-items: end; }
+  .strip .item:not(.intro) .cap { padding-block: 0 6px; }
+}
+
+/* Палец: зона нажатия не меньше 44px. Сами надписи не растут */
+@media (pointer: coarse) {
+  .cap h2 a, .go-to a, .star, .resume dd a, .contact li a, .site-head :is(.logo, nav a, .lang) { position: relative; }
+  :is(.cap h2 a, .go-to a, .star, .resume dd a, .contact li a, .site-head nav a, .site-head .lang)::after { content: ''; position: absolute; inset: -9px -8px; }
+  .site-head .logo::after { content: ''; position: absolute; inset: -16px -8px 0; }
+  .status::after { content: ''; position: absolute; inset: 0 -10px -20px; }
+  .go-to { row-gap: 20px; }
 }

@@ -1,0 +1,27 @@
+---
+// Кейс одной историей: зачем → что сделано по шагам. Занимает первый экран, листается сама, пока её не тронули (scripts/story.ts).
+// В слот кладут Frame.astro в том же порядке, что и parts. Без скрипта кадры идут столбиком.
+// ms: сколько кадр держится, если историю не трогать
+import '../styles/story.css';
+import Title from './Title.astro';
+import { nb, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; what: string; slug: string; parts: { name: string; line: string; ms: number }[] }
+const { lang, title, what, slug, parts } = Astro.props;
+const ru = lang === 'ru';
+---
+<section class:list={['story', slug]} aria-label={ru ? 'Коротко о работе' : 'The project in short'} data-words={(ru ? ['Пауза', 'Дальше', 'Сначала'] : ['Pause', 'Play', 'Replay']).join()}>
+  <div class="head"><h1><Title text={title} /></h1><p>{nb(what)}</p></div>
+  <div class="frames"><slot /></div>
+  <ol class="chapters">{parts.map((p, i) => <li style={`--ms:${p.ms}ms`} class:list={{ on: !i }}><button type="button" aria-current={i ? undefined : 'step'}><span>{p.name}</span></button></li>)}</ol>
+  <div class="lines">
+    {parts.map((p, i) => <p class:list={{ on: !i }}><b>{p.name}</b> {nb(p.line)}</p>)}
+    <a class="more" href="#text">{ru ? 'читать подробнее' : 'read more'}</a>
+    <button class="hold" type="button" aria-label={ru ? 'Пауза' : 'Pause'}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" /><path class="i-play" d="M7 3.500 20 12 7 20.500z" /><path class="i-again" d="M12 5V1L6.500 6.500 12 12V8a5.500 5.500 0 1 1-5.500 5.500h-3A8.500 8.500 0 1 0 12 5z" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/story';
+</script>

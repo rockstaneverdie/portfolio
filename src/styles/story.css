@@ -1,0 +1,320 @@
+/* История на странице работы (Story.astro) и текст под ней (Read.astro).
+   Все @keyframes начинаются с st-, имена классов живут внутри .story и .read */
+.case:has(.story) { padding-top: 0; }
+.story { --h: clamp(2.6rem, 6.4vw, 6rem); padding-top: clamp(20px, 2.4vw, 40px); }
+.story h1 { font-size: var(--h); margin-left: -.03em; }
+.story .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em 3.2em; }
+.story .head p { font-size: var(--step-3); line-height: 1.4; letter-spacing: -.005em; max-width: 27em; text-wrap: balance; }
+@media (min-width: 1000px) { .story .head { flex-wrap: nowrap; align-items: last baseline; } .story .head h1 { flex: none; } .story .head p { min-width: 0; } }
+.story .scene { container-type: size; display: grid; place-items: center; height: min(70svh, 60vw); }
+.story .scene > * { --o: min(calc(100cqw / var(--r)), 100cqh); }
+.story .frame { margin-block: 32px; scroll-margin-top: calc(var(--head) + 20px); }
+
+/* Полоски с названиями кадров */
+.chapters { display: flex; gap: clamp(6px, 1.1vw, 18px); list-style: none; margin: 0; padding: 0; }
+.chapters li { flex: 1; }
+.chapters button { position: relative; display: block; width: 100%; min-height: 48px; padding: 16px 0 6px; border: 0; background: none; font: inherit; font-size: clamp(1rem, 1.25vw, 1.25rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; text-align: left; text-transform: inherit; color: var(--soft); cursor: pointer; }
+.chapters button::before, .chapters button::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: #e6e1e2; }
+.chapters button::after { background: var(--burgundy); transform: scaleX(0); transform-origin: 0 50%; }
+.chapters :is(.on, .past) button::after { transform: none; }
+.chapters .on button { color: var(--burgundy); }
+.chapters button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; border-radius: 4px; }
+@media (hover: hover) { .chapters button:hover { color: var(--ink); } .chapters button:hover::before { background: #cfc6c8; } }
+.lines { display: grid; grid-template-columns: minmax(0, 1fr) auto 48px; align-items: start; column-gap: clamp(16px, 2vw, 32px); }
+.js .lines p { grid-area: 1 / 1; }
+.lines p { grid-column: 1; font-size: clamp(1.3rem, 1.85vw, 1.85rem); letter-spacing: -.012em; line-height: 1.32; padding-top: 10px; text-wrap: balance; }
+.js .lines b { display: none; }
+/* Без скрипта полоски ничего не переключают: остаются подписи с названиями */
+html:not(.js) .chapters { display: none; }
+.more { grid-area: 1 / 2; display: none; align-items: center; min-height: 48px; font-size: var(--step-0); text-underline-offset: .28em; text-decoration-thickness: 1px; white-space: nowrap; }
+.hold { grid-area: 1 / 3; display: none; place-items: center; width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.hold svg { width: 22px; }
+.hold path { display: none; }
+.hold:not([data-now]) .i-pause, .hold[data-now='0'] .i-pause, .hold[data-now='1'] .i-play, .hold[data-now='2'] .i-again { display: block; }
+.hold:focus-visible { outline: 2px solid var(--burgundy); border-radius: 50%; }
+
+/* Со скриптом кадры лежат друг на друге, и вся история занимает экран. Текст начинается ниже, к нему ведёт .more */
+.js .story { display: grid; grid-template-rows: auto minmax(300px, 1fr) auto auto; height: calc(100svh - var(--head)); min-height: 540px; padding-bottom: clamp(20px, 2.6vw, 40px); }
+.js .story .hold { display: grid; }
+.js .story .more { display: flex; }
+.js .frames { position: relative; margin-block: clamp(20px, 2.4vw, 36px) clamp(22px, 2.8vw, 40px); cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.js .story .frame { position: absolute; inset: 0; margin: 0; visibility: hidden; opacity: 0; }
+.js .story .frame.on { visibility: visible; opacity: 1; translate: var(--pull, 0) 0; }
+.js .story .scene { height: 100%; }
+.js .lines p { visibility: hidden; opacity: 0; }
+.js .lines .on { visibility: visible; opacity: 1; }
+/* Только у открытого кадра: иначе при переходе с главной имя досталось бы сразу пяти предметам */
+.story .frame.on .main { view-transition-name: product; }
+
+/* Переписка крупнее, чем была в старой сцене */
+.story .talk { width: calc(var(--o) * var(--r)); }
+
+/* Сбои: слева очередь нейросетей, справа экран сервиса, ожидание сменяется готовым роликом */
+.relay { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: calc(var(--o) * .13); width: calc(var(--o) * var(--r)); height: var(--o); }
+.nets { display: grid; gap: calc(var(--o) * .035); margin: 0; padding: 0; list-style: none; }
+.nets li { display: grid; grid-template-columns: auto 1fr; column-gap: .8em; align-items: center; padding: .8em .9em; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 10px 26px rgb(22 6 9 / .1); font-size: clamp(1rem, calc(var(--o) * .049), 1.7rem); line-height: 1.2; }
+.nets i { position: relative; grid-row: span 2; width: 2.3em; aspect-ratio: 1; border-radius: 50%; background: #eef0ef; }
+.nets b { align-self: end; }
+.nets span { display: grid; align-self: start; font-size: .86em; color: var(--soft); }
+.nets u { grid-area: 1 / 1; text-decoration: none; }
+.nets :is(.busy, .rest) { opacity: 0; }
+.nets i::before, .nets i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.nets i::before { opacity: 0; border: 3px solid #dfe5e2; border-top-color: #06693a; }
+.nets i::after { background: center / 54% no-repeat; }
+.nets .bad i::after { background-color: #fbe6e4; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3261e' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+.nets .good i::after { background-color: #ddf1e6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306693a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E"); }
+.nets .bad u:last-child { color: #a3221b; }
+.nets .good u:last-child { color: #06693a; }
+.nets .spare { box-shadow: 0 0 0 1px rgb(22 6 9 / .1); }
+.out { position: relative; display: grid; place-items: center; height: 100%; }
+.wait, .ready { grid-area: 1 / 1; position: relative; }
+.wait { width: 100%; visibility: hidden; }
+/* Круг ожидания на снимке стоит, поэтому поверх него свой, живой */
+.wait i { position: absolute; left: 50%; top: 22.500%; width: 10.600%; aspect-ratio: 1; margin-left: -5.300%; translate: 0 -50%; border: 3px solid #dfe5e2; border-top-color: #06693a; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #fff; }
+.ready { width: min(100%, calc(var(--o) * 1.17)); }
+/* Снимки экранов сняты вместе с фоном страницы, углы режет скругление */
+.wait img, .ready > picture img, .player img { display: block; width: 100%; height: auto; border-radius: calc(var(--o) * .06); }
+.wait img, .ready > picture img, .player { box-shadow: 0 0 0 1px rgb(22 6 9 / .08), 0 18px 50px rgb(22 6 9 / .2); }
+.ready video { position: absolute; left: 5.3%; top: 21.2%; width: 89.4%; height: 72.4%; object-fit: cover; border-radius: calc(var(--o) * .032); background: #160609; }
+
+/* Плеер сервиса: настоящий снимок, ролик лежит на своём месте */
+.player { position: relative; width: calc(var(--o) * var(--r)); border-radius: calc(var(--o) * .052); }
+.story .player img { border-radius: calc(var(--o) * .052); }
+.pressed { position: absolute; inset: 0; }
+/* По бокам от плеера первый и последний кадр, между ними видно, в какую сторону летит камера */
+.ways { display: flex; align-items: center; justify-content: space-between; width: calc(var(--o) * var(--r)); }
+.ways .player { flex: none; width: calc(var(--o) * 1.09); }
+.end { width: calc(var(--o) * .56); margin: 0; }
+.end img { display: block; width: 100%; height: auto; border-radius: clamp(8px, calc(var(--o) * .03), 16px); }
+.end figcaption { margin-top: .6em; font-size: clamp(1rem, 1.3vw, 1.3rem); font-weight: 700; line-height: 1.2; }
+.way { flex: none; width: calc(var(--o) * .13); color: var(--burgundy); rotate: 180deg; }
+/* Форма слева, облёт справа: рядом видно и кадры, и то, что из них вышло */
+.story .told { width: calc(var(--o) * var(--r)); }
+.story .told .app { --s: .87; --x: -.777; --y: 0; }
+.story .told .flight { --x: .72; --y: 0; --vw: 1.42; }
+.player video { position: absolute; left: 0; top: 0; width: 100%; height: var(--vh, 72.9%); object-fit: cover; border-radius: calc(var(--o) * .052) calc(var(--o) * .052) 0 0; }
+.player .cursor { left: var(--cx, 52%); top: var(--cy, 93.3%); width: 5%; z-index: 2; }
+
+/* Новый дизайн: экраны стоят в ряд целиком и по очереди переворачиваются на новые */
+.shelf { position: relative; display: flex; align-items: flex-start; justify-content: space-between; width: calc(var(--o) * var(--r)); padding-bottom: clamp(2rem, 2.8vw, 2.9rem); }
+.turn { flex: none; perspective: 1600px; }
+.desk, .gate { width: calc(var(--o) * 1.4); }
+.leaf { position: relative; transform-style: preserve-3d; transform: rotateY(180deg); }
+.face { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: clamp(10px, calc(var(--o) * .03), 18px); overflow: hidden; box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 16px 40px rgb(22 6 9 / .18); }
+.face img { display: block; width: 100%; height: auto; }
+.face.new { position: absolute; inset: 0; transform: rotateY(180deg); }
+.tag { position: absolute; z-index: 2; left: 0; bottom: 0; display: grid; font-size: clamp(1.1rem, 1.6vw, 1.6rem); letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+.tag span { grid-area: 1 / 1; justify-self: start; font-weight: 700; color: var(--burgundy); }
+.tag span:first-child { color: var(--soft); visibility: hidden; }
+
+/* Текст: крупная первая фраза, под ней остальное со сдвигом вправо. Решения строками: название, рядом причина */
+.read { display: grid; gap: clamp(80px, 9.5vw, 152px); padding-top: clamp(28px, 4vw, 72px); scroll-margin-top: calc(var(--head) + 8px); }
+.read h2 { font-size: clamp(1.15rem, 1.5vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--soft); }
+.read p { font-size: clamp(1.12rem, 1.45vw, 1.45rem); line-height: 1.6; text-wrap: pretty; }
+.trouble { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap); }
+.trouble h2, .trouble .opening { grid-column: 1 / -1; }
+.trouble .opening { font-size: clamp(1.9rem, 4.1vw, 4.1rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.16; max-width: 18em; margin-top: .5em; text-wrap: balance; }
+.trouble .rest { grid-column: 2; max-width: 34em; margin-top: clamp(24px, 3vw, 48px); }
+.deeds h2 { margin-bottom: clamp(16px, 1.8vw, 28px); }
+.deed { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px var(--gap); align-items: baseline; padding-block: clamp(30px, 3.4vw, 54px); border-top: 1px solid #e0dadb; }
+.deed h3 { font-size: clamp(1.55rem, 2.4vw, 2.4rem); font-weight: 700; letter-spacing: -.022em; line-height: 1.2; text-wrap: balance; }
+.deed h3 a { text-decoration-thickness: .055em; }
+.deed p { max-width: 34em; }
+.outcome { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px var(--gap); }
+.outcome h2 { grid-column: 1 / -1; font-size: clamp(2.6rem, 8.6vw, 8.6rem); letter-spacing: -.035em; line-height: 1.04; color: var(--ink); margin: 0 0 .3em -.03em; text-wrap: balance; }
+.outcome .whole { white-space: nowrap; }
+.outcome p { grid-column: 2; max-width: 34em; }
+.outcome .role { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .story { --h: clamp(2.5rem, 11.5vw, 3.2rem); }
+  .story .head { gap: .5em 0; }
+  .story .head p { font-size: 1.08rem; line-height: 1.45; }
+  .js .story { height: auto; min-height: calc(100svh - var(--head)); grid-template-rows: auto minmax(320px, 1fr) auto auto; padding-block: 16px 10px; }
+  .js .frames { margin-block: 20px 14px; }
+  .lines { grid-template-columns: minmax(0, 1fr) 48px; }
+  .more { grid-area: 2 / 1; min-height: 44px; }
+  .hold { grid-area: 1 / 2; }
+  /* Названия стоят под полосками у открытого кадра: пять в ряд не помещаются */
+  .chapters { gap: 5px; }
+  .chapters button { min-height: 44px; padding: 0; }
+  .chapters button::before, .chapters button::after { top: 20px; }
+  .chapters span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Подпись на всю ширину, кнопка стоит в строке с названием */
+  .js .lines p { grid-column: 1 / -1; }
+  .hold { z-index: 1; }
+  .lines p { font-size: 1.12rem; line-height: 1.4; min-height: 4.35em; padding-top: 0; letter-spacing: -.005em; text-wrap: pretty; }
+  .js .lines b { display: block; padding-right: 56px; }
+  .lines b { font-size: 1.12em; color: var(--burgundy); margin-bottom: .15em; }
+  .hold { height: 44px; margin-top: -6px; }
+
+  .read { gap: 76px; }
+  .trouble, .deed, .outcome { grid-template-columns: minmax(0, 1fr); }
+  .trouble .rest, .outcome p { grid-column: 1; }
+  .trouble .opening { font-size: clamp(1.8rem, 8.2vw, 2.7rem); }
+  .read p:not(.opening) { font-size: 1.1rem; }
+  .outcome h2 { font-size: clamp(2.1rem, 11.4vw, 5rem); }
+  .outcome .long { white-space: normal; }
+}
+
+/* Телефон стоя: сцены собраны заново под высокий кадр */
+@media (max-width: 760px) and (orientation: portrait) {
+  .story .scene > * { --o: 100cqh; }
+  html:not(.js) .story .scene { height: 350px; }
+  html:not(.js) .lines p { min-height: 0; margin-bottom: 16px; }
+  .relay { grid-template: auto minmax(0, 1fr) / 100%; gap: 14px; width: 100cqw; }
+  .nets { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .nets li { grid-template-columns: 1fr; justify-items: start; align-content: start; row-gap: 1px; padding: 9px 8px; border-radius: 14px; font-size: .86rem; white-space: nowrap; }
+  .nets i { grid-row: auto; width: 24px; margin-bottom: 4px; }
+  .nets i::before { border-width: 2px; }
+  .nets span { font-size: .76rem; letter-spacing: -.03em; }
+  .ready { width: min(100%, calc((100cqh - 98px) * 1.114)); }
+  .ready video { left: 7.8%; top: 28.6%; width: 84.4%; height: 62.7%; border-radius: 14px; }
+  .wait img, .ready > picture img, .story .player img, .player { border-radius: 25px; }
+  .wait { width: min(100%, calc((100cqh - 98px) * 1.426)); }
+  .wait i { top: 21%; width: 13.800%; margin-left: -6.900%; }
+  .ways { display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; gap: 12px 10px; width: 100cqw; }
+  .ways .player { grid-area: 1 / 1 / 2 / 4; }
+  .ways .way ~ .way { display: none; }
+  .way { grid-area: 2 / 2; width: 56px; }
+  .end { width: 66px; }
+  .end.a { grid-area: 2 / 1; justify-self: end; }
+  .end.b { grid-area: 2 / 3; justify-self: start; }
+  .end img { border-radius: 8px; }
+  .end figcaption { display: none; }
+  .ways .player, .player { width: min(100cqw, calc((100cqh - 58px) * .968)); --vh: 64.6%; --cx: 80%; --cy: 91.5%; }
+  .player video { border-radius: 24px 24px 0 0; }
+  .story .shelf { padding: 0; }
+  .shelf { --t: min(calc(100cqh - 38px), calc(100cqw - 14px)); width: 100cqw; height: calc(var(--t) + 34px); justify-content: center; gap: 14px; align-items: flex-start; }
+  .desk, .gate { width: calc(var(--t) / 2); }
+  .face { border-radius: 16px; }
+  .tag { left: calc(50% - var(--t) / 2 - 7px); bottom: 2px; font-size: 1.1rem; }
+  .story .talk { width: 100cqw; height: auto; gap: 18px; font-size: 1.1rem; }
+  .story .snaps { gap: 10px; }
+  .story .snaps img { border-radius: 14px; }
+  /* Сначала форма на всю ширину, потом она уменьшается вверх, а под ней появляется облёт */
+  .story .told { --ah: calc(33.300cqw + 73px); width: 100cqw; height: 100cqh; }
+  .story .told .app { --s: .62; width: 100cqw; height: var(--ah); aspect-ratio: auto; border-radius: 18px; translate: calc(-50% - 19cqw) calc(-50% - 50cqh + var(--ah) * .31); }
+  .story .told .mini > div { aspect-ratio: 3 / 2; }
+  .story .told .mini { align-content: space-between; }
+  .story .told .mini b { background: #1e1a1b; left: 5px; top: 5px; font-size: clamp(.58rem, 3cqw, .74rem); white-space: nowrap; }
+  .story .told .app .cursor { top: 82%; }
+  .story .told .flight { --bx: 12cqw; --by: calc(var(--ah) / 2 - 36px); width: min(100cqw, calc((100cqh - var(--ah) * .62 - 14px) * 1.5)); border-radius: 14px; translate: calc(50cqw - 100%) calc(50cqh - 100%); }
+}
+
+/* Планшет стоя: сцены широкие и невысокие, поэтому история ниже экрана, а под ней сразу текст */
+@media (min-width: 761px) and (orientation: portrait) {
+  .js .story { height: auto; min-height: 0; grid-template-rows: auto 48vw auto auto; }
+}
+/* Айфон с открытыми панелями Safari: всё чуть плотнее, чтобы история с подписью помещалась на экран */
+@media (max-width: 760px) and (max-height: 730px) and (orientation: portrait) {
+  .story { --h: min(2.5rem, 8.8vw); }
+  .story .head { gap: .35em 0; }
+  .story .head p { font-size: 1rem; line-height: 1.38; }
+  .js .story { grid-template-rows: auto minmax(270px, 1fr) auto auto; padding-block: 8px 4px; }
+  .js .frames { margin-block: 14px 4px; }
+  .chapters { margin-bottom: -8px; }
+  .lines p { font-size: 1.05rem; line-height: 1.35; min-height: 3.9em; }
+  .more { margin-top: -4px; }
+  .story .talk { gap: 14px; font-size: 1rem; }
+}
+/* Короткий телефон: кадр ниже, чтобы полоски и подпись были видны сразу */
+@media (max-width: 760px) and (max-height: 640px) and (orientation: portrait) {
+  .story { --h: min(2rem, 9vw); }
+  .story .head { gap: .3em 0; }
+  .story .head p { font-size: .95rem; line-height: 1.35; }
+  .js .story { grid-template-rows: auto minmax(236px, 1fr) auto auto; padding-block: 2px 4px; }
+  .js .frames { margin-block: 12px 0; }
+  .lines p { font-size: 1rem; min-height: 3em; }
+  .story .talk { justify-items: center; gap: 10px; font-size: .92rem; }
+  .story .snaps { width: min(100%, 132cqh); }
+  .story .asks { width: 100%; gap: 6px; }
+  .story .talk .say { padding-block: .5em; }
+  .relay { gap: 10px; }
+  .nets li { padding: 6px 7px; font-size: .76rem; letter-spacing: -.04em; white-space: nowrap; }
+  .nets i { width: 18px; margin-bottom: 2px; }
+  .nets span { font-size: clamp(.64rem, 3.4cqw, .7rem); letter-spacing: -.05em; }
+  .ready { width: min(100%, calc((100cqh - 78px) * 1.114)); }
+  .wait { width: min(78%, calc((100cqh - 78px) * 1.426)); }
+}
+/* Телефон на боку: название и описание в строку, история целиком на экране */
+@media (max-height: 500px) and (orientation: landscape) {
+  .story { --h: 2rem; }
+  .story .head { flex-wrap: nowrap; align-items: last baseline; gap: 1.6em; }
+  .story .head h1 { flex: none; }
+  .story .head p { font-size: .95rem; line-height: 1.3; }
+  .js .story { height: auto; min-height: calc(100svh - var(--head)); grid-template-rows: auto minmax(180px, 1fr) auto auto; padding-block: 0 4px; }
+  .js .frames { margin-block: 10px 14px; }
+  .chapters button { min-height: 26px; padding: 0; }
+  .chapters button::before, .chapters button::after { top: 0; }
+  .chapters span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .js .lines b { display: inline; padding: 0; margin: 0 .4em 0 0; font-size: 1em; color: var(--burgundy); }
+  .lines p { font-size: clamp(.92rem, 2.3vw, 1.05rem); line-height: 1.3; min-height: 0; padding-top: 0; }
+  .lines { grid-template-columns: minmax(0, 1fr) auto 48px; }
+  .js .lines p { grid-area: 1 / 1; }
+  .hold, .more { height: 44px; min-height: 0; margin-top: -10px; }
+  .more { grid-area: 1 / 2; }
+  .hold { grid-area: 1 / 3; }
+  /* Реплики в одну строку, она шире картинок */
+  .story .talk { gap: 10px; font-size: .85rem; }
+  .story .asks { margin-inline: calc((100% - 33rem) / 2); flex-wrap: nowrap; white-space: nowrap; }
+  .relay { width: calc(var(--o) * 2.6); }
+  .nets li { padding: .45em .7em; font-size: .8rem; border-radius: 12px; white-space: nowrap; }
+  .story .tag { font-size: 1rem; }
+  .story .scene > .shelf { --o: min(calc(100cqw / var(--r)), 86cqh); padding-bottom: 1.4rem; }
+  .story .mini { display: none; }
+  .story .told .app > div > img { visibility: visible; }
+  .story .told .app .cursor { left: 80%; top: 93%; width: 4%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .story .frame { transition: opacity .22s, visibility .22s, translate .3s cubic-bezier(.2, .9, .3, 1); }
+  .js .story .frame.on { animation: st-in .38s cubic-bezier(.2, .8, .2, 1); }
+  .js .story.back .frame.on { --from: -36px; }
+  .js .story .frames[style*='--pull'] .frame.on { transition: none; }
+  .js .story .lines .on { animation: st-line .35s .06s backwards; }
+  .js .story .frame.on :is(.k, .tag span) { animation: var(--n) var(--d, 400ms) var(--e, linear) var(--at, 0ms) both; }
+  .story .frame:not(.on) .k { animation: none; }
+  .story .chapters .on button::after { animation: st-fill var(--ms) linear both; }
+  .story.mine .chapters .on button::after { animation: none; }
+  .story.stop :is(.k, .tag span, .leaf, .busy, .wait, .wait i, .nets i), .story.stop .chapters button::after { animation-play-state: paused; }
+
+  .story .frame.on .tag span { --n: st-on; --d: 300ms; }
+  .story .frame.on .tag span:first-child { --n: st-out; --d: 300ms; visibility: visible; }
+  /* Новая подпись появляется, когда старая ушла и экран уже перевернулся */
+  .js .story .frame.on .tag span:last-child { animation-delay: calc(var(--at) + 800ms); }
+  .told .app { transition: none; }
+  .js .frame.on .wait i { animation: st-spin .9s linear infinite; }
+
+  .js .frame.on .busy { animation: st-on .16s var(--from, 0ms) both, st-off .16s var(--until) forwards; }
+  .js .frame.on .wait { visibility: visible; animation: st-off .2s 3.6s both; }
+  .js .frame.on .nets :is(.bad, .good) i::before { animation: st-spin .8s linear infinite, st-on .1s var(--from, 0ms) both, st-off .1s var(--until) forwards; }
+  .js .frame.on .nets :is(.bad, .good) i::after { animation: st-pop .3s var(--until) backwards; }
+  .nets .bad i { --until: 1600ms; }
+  .nets .good i { --from: 1900ms; --until: 3500ms; }
+  .js .frame.on .nets .bad { animation: st-shake .4s 1.6s; }
+  .js .frame.on .leaf { animation: st-turn .95s var(--at) cubic-bezier(.6, 0, .2, 1) both; }
+  .story.stop .frame.on :is(.nets li, .nets i::before, .nets i::after) { animation-play-state: paused; }
+  .story.stop .nets i::before, .story.stop .nets i::after { animation-play-state: paused !important; }
+
+  @keyframes st-in { from { translate: var(--from, 36px) 0; opacity: 0; } }
+  @keyframes st-line { from { opacity: 0; translate: 0 .4em; } }
+  @keyframes st-fill { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes st-pop { from { scale: .6; opacity: 0; } }
+  @keyframes st-on { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes st-off { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes st-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes st-spin { to { rotate: 1turn; } }
+  @keyframes st-shake { 25%, 75% { translate: -5px 0; } 50% { translate: 5px 0; } }
+  @keyframes st-turn { from { transform: none; } to { transform: rotateY(180deg); } }
+  @keyframes st-settle { from { translate: -50% -50%; scale: 1; } }
+  @keyframes st-reach { from { transform: translate(700%, 500%); opacity: 0; } 20% { opacity: 1; } 88% { transform: none; scale: 1; } 94% { scale: .78; } }
+  @keyframes st-flip { from { rotate: 0deg; } to { rotate: 180deg; } }
+  @keyframes st-launch { from { translate: calc(-50% + var(--bx, var(--o) * var(--w) * .305)) calc(-50% + var(--by, var(--o) * var(--w) * .28)); scale: .12; opacity: 0; } 12% { opacity: 1; } }
+}
+
+/* Палец: ссылки в тексте ловят нажатие и чуть выше, и чуть ниже строки */
+@media (pointer: coarse) {
+  :is(.deed h3 a, .outcome a) { position: relative; }
+  :is(.deed h3 a, .outcome a)::after { content: ''; position: absolute; inset: -8px -4px; }
+}

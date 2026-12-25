@@ -1,0 +1,35 @@
+---
+// Страницы нет. GitHub Pages отдаёт один файл на оба языка, поэтому язык выбирается на месте: сначала выбор человека, потом язык браузера
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Mark from '../components/Mark.astro';
+import { path } from '../i18n';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>*rocksta</title>
+    <link rel="icon" type="image/svg+xml" href={path('en', 'favicon.svg')} />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <main class="wrap lost">
+      <h1>404<Mark /></h1>
+      <p class="foot"><Mark /><span data-ru="такой страницы нет">there’s no such page</span></p>
+      <a href={path('en')} data-ru="на главную" data-href={path('ru')}>back to the home page</a>
+    </main>
+    <script is:inline>
+      (() => {
+        let want = null;
+        try { want = localStorage.getItem('lang'); } catch {}
+        want ??= /^(ru|be|kk|ky|uk)/i.test(navigator.language || '') ? 'ru' : 'en';
+        if (want !== 'ru') return;
+        document.documentElement.lang = 'ru';
+        document.querySelectorAll('[data-ru]').forEach((e) => { e.textContent = e.dataset.ru; if (e.dataset.href) e.href = e.dataset.href; });
+      })();
+    </script>
+  </body>
+</html>

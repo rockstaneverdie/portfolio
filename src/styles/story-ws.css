@@ -1,0 +1,143 @@
+/* Кадры WhatchaSay. Конечное состояние здесь, движение в конце файла. Все размеры от --o, высоты сцены */
+.whatchasay .lap { position: relative; width: calc(var(--o) * 1.6); }
+.whatchasay .lid { position: relative; overflow: hidden; width: calc(var(--o) * 1.5); margin-inline: auto; aspect-ratio: 16 / 9; border: calc(var(--o) * .017) solid #0c0c0d; border-radius: calc(var(--o) * .035) calc(var(--o) * .035) 0 0; background: #000; }
+.whatchasay .lid > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.whatchasay .base { height: calc(var(--o) * .042); background: linear-gradient(#f0f0f2, #c9cace 34%, #a4a5aa); border-radius: 2px 2px calc(var(--o) * .04) calc(var(--o) * .04); }
+.whatchasay .scene-of { position: relative; width: calc(var(--o) * 1.6); }
+.whatchasay .scene-of > img:first-child { display: block; width: 100%; height: auto; border-radius: clamp(10px, calc(var(--o) * .032), 16px); box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 16px 40px rgb(22 6 9 / .18); }
+/* Та же карточка крупнее, чтобы её можно было прочитать */
+.whatchasay .close { position: absolute; z-index: 2; width: calc(var(--o) * .98); height: auto; border-radius: 4.400% / 6.900%; box-shadow: 0 0 0 3px #fff, 0 18px 46px rgb(22 6 9 / .34); }
+.whatchasay .close img { display: block; width: 100%; height: auto; border-radius: inherit; }
+
+/* Было: фильм на паузе, вопрос чат-боту */
+.whatchasay .ask, .whatchasay .tap { position: relative; display: flex; align-items: center; width: calc(var(--o) * var(--r)); height: var(--o); }
+.whatchasay .handy { position: absolute; z-index: 1; right: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(var(--o) * .026); width: calc(var(--o) * .57); height: var(--o); padding: calc(var(--o) * .036); border: calc(var(--o) * .015) solid #0c0c0d; border-radius: calc(var(--o) * .075); background: #fff; box-shadow: 0 16px 44px rgb(22 6 9 / .26); font-size: clamp(.85rem, calc(var(--o) * .037), 1.3rem); line-height: 1.28; }
+.whatchasay .handy .say { width: auto; max-width: 94%; box-shadow: none; }
+.whatchasay .handy :is(.me, .photo) { align-self: flex-end; }
+.whatchasay .photo { position: relative; width: 88%; aspect-ratio: 1.12; border-radius: 1em; overflow: hidden; rotate: 2deg; }
+.whatchasay .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 0; }
+.whatchasay .photo b { position: absolute; left: 50%; top: 9%; translate: -50%; padding: .2em .5em; border-radius: .4em; background: rgb(76 74 74 / .92); color: #fff; font-weight: 700; text-transform: none; white-space: nowrap; }
+
+/* Расширения тут ещё нет, поэтому его значок в углу срезан */
+.whatchasay .ask .lid > img + img { clip-path: inset(0 0 0 12%); }
+
+/* Стало: слово нажато, карточка рядом крупно */
+.whatchasay .tap .close { right: 0; top: 31%; }
+.whatchasay .lid .cursor { left: 54%; top: 9.500%; width: 4%; }
+
+/* Карточка вынесена крупно, поэтому мелкая на кадре спрятана, выделенное слово остаётся */
+.whatchasay .tapped { clip-path: inset(0 0 85.800% 0); }
+
+/* Карточка по частям: крупно, рядом подписи к строкам, внизу пробел возвращает к фильму */
+.whatchasay .parts { position: relative; width: calc(var(--o) * var(--r)); height: calc(var(--o) * .98); }
+.whatchasay .big-card { position: absolute; left: 0; top: calc(var(--o) * .02); width: calc(var(--o) * 1.46); }
+.whatchasay .big-card img { display: block; width: 100%; height: auto; border-radius: 4.400% / 6.900%; box-shadow: 0 14px 40px rgb(22 6 9 / .26); }
+.whatchasay .big-card i { position: absolute; left: 2.200%; right: 2.200%; top: var(--y); height: var(--hh); border-radius: 8px; background: rgb(255 255 255 / .16); opacity: 0; }
+.whatchasay .tip { position: absolute; left: calc(var(--o) * 1.52); top: calc(var(--o) * var(--y)); translate: 0 -50%; display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: clamp(1.05rem, calc(var(--o) * .06), 1.9rem); line-height: 1.1; white-space: nowrap; }
+.whatchasay .tip::before { content: ""; width: calc(var(--o) * .08); height: 2px; background: currentColor; }
+.whatchasay .parts kbd { position: absolute; left: calc(var(--o) * 1.54); bottom: calc(var(--o) * .13); display: grid; place-items: center; width: calc(var(--o) * .29); height: calc(var(--o) * .12); font: inherit; font-weight: 700; font-size: clamp(.95rem, calc(var(--o) * .045), 1.4rem); line-height: 1; background: #fff; border-radius: calc(var(--o) * .026); box-shadow: 0 0 0 1px rgb(22 6 9 / .22), 0 calc(var(--o) * .013) 0 rgb(22 6 9 / .22); }
+.whatchasay .parts .scene-of { position: absolute; right: 0; bottom: calc(var(--o) * .04); width: calc(var(--o) * .52); }
+.whatchasay .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 12cqw; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .94); color: var(--ink); }
+/* Пробел нажат: карточки больше нет, фильм идёт дальше */
+/* Нажали пробел: карточка закрылась, фильм идёт на весь кадр */
+.whatchasay .cinema { --fx: 59%; --fy: 33%; position: absolute; left: 50%; top: calc(var(--o) * .04); width: calc(var(--o) * 1.6); margin-left: calc(var(--o) * -.8); container-type: inline-size; overflow: hidden; border-radius: clamp(10px, calc(var(--o) * .032), 16px); background: #000; box-shadow: 0 16px 40px rgb(22 6 9 / .18); visibility: hidden; }
+.whatchasay .cinema img { display: block; width: 100%; height: auto; }
+.whatchasay .cinema .line { position: absolute; left: 50%; top: 6%; width: 36%; translate: -50%; }
+.whatchasay .cinema i { position: absolute; left: 0; bottom: 0; width: 62%; height: 1cqw; background: #ff3d74; transform-origin: 0 50%; }
+.whatchasay .play { visibility: hidden; }
+.whatchasay .play svg { width: 46%; margin-left: 6%; }
+
+/* Без спойлеров: кадр и карточка к нему */
+.whatchasay .known { width: calc(var(--o) * var(--r)); }
+/* Край карточки там же, где в самом расширении, чтобы не резать лицо хозяина кафе */
+.whatchasay .known .scene-of { width: calc(var(--o) * 1.68); margin-left: calc(var(--o) * .16); }
+.whatchasay .known .close { left: -9.400%; top: 1%; width: 63.800%; transform-origin: 78% 108%; }
+/* Пока ответа нет, маскот думает на месте карточки */
+.whatchasay .busy { position: absolute; left: 26%; top: 41.500%; width: 28.200%; height: 32%; display: grid; place-items: center; border-radius: calc(var(--o) * .02); background: #1b171a; color: #f7f4f5; visibility: hidden; }
+.whatchasay .busy svg { width: 38%; }
+
+/* Слова сохраняются: звёздочка в карточке, потом экран повторения */
+.whatchasay .save { position: relative; display: flex; align-items: center; width: calc(var(--o) * var(--r)); height: var(--o); }
+.whatchasay .save .scene-of { width: calc(var(--o) * 1.44); }
+.whatchasay .save .close { left: 20%; top: 15.600%; width: calc(var(--o) * .94); }
+.whatchasay .save .cursor { left: 16%; top: 79%; width: max(18px, 5%); }
+/* После нажатия звёздочка превращается в галочку, как в расширении */
+.whatchasay .tick { position: absolute; left: 6.200%; top: 75.200%; display: grid; place-items: center; width: 5.200%; height: 7%; background: #ff3d74; color: #33060f; }
+.whatchasay .tick svg { width: 74%; }
+.whatchasay .save .later .cursor { left: 62%; top: 84.500%; width: max(18px, 3.600%); }
+.whatchasay .later { position: absolute; right: 0; top: calc(var(--o) * .05); z-index: 3; width: calc(var(--o) * 1.22); }
+/* Нажал «Помню»: слово повторено, на сегодня всё */
+.whatchasay .over { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: grid; align-items: center; visibility: hidden; }
+.whatchasay .later img { display: block; width: 100%; height: auto; border-radius: clamp(10px, calc(var(--o) * .032), 16px); box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 16px 40px rgb(22 6 9 / .24); }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  /* Кадр на телефоне обрезан до 4:3, чтобы карточка на нём была крупной, а сцена не пустовала снизу */
+  .whatchasay .lap { width: min(100cqw, 100cqh * 4 / 3); margin-inline: auto; }
+  .whatchasay .lid { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 16px; }
+  .whatchasay .lid > img { object-position: 20% 0; }
+  .whatchasay .lid .cursor { left: 65.300%; width: 20px; }
+  .whatchasay .base { display: none; }
+  .whatchasay .scene-of > img:first-child { border-radius: 16px; }
+  .whatchasay .ask, .whatchasay .tap, .whatchasay .parts, .whatchasay .known, .whatchasay .save { width: 100cqw; height: 100cqh; }
+  .whatchasay .ask { align-items: flex-start; }
+  .whatchasay .handy { right: 0; top: auto; bottom: 0; width: 232px; height: auto; min-height: min(80cqh, 232px); padding: 10px; gap: 8px; border-width: 5px; border-radius: 26px; font-size: .9rem; }
+  .whatchasay .photo { aspect-ratio: 1.7; }
+  .whatchasay .tap .close { --w: min(84cqw, 76cqh * 1.572); width: var(--w); right: calc((100cqw - min(100cqw, 100cqh * 4 / 3)) / 2 + 10px); top: calc(50cqh - min(75cqw, 100cqh) / 2 + min(75cqw, 100cqh) * .12 + 24px); }
+  .whatchasay .parts { display: grid; grid-template-columns: 1fr 118px; align-content: center; justify-content: center; gap: 14px; --w: min(100cqw, (100cqh - 82px) * 1.572); }
+  .whatchasay .big-card { position: relative; top: 0; grid-column: 1 / -1; justify-self: center; width: var(--w); }
+  .whatchasay .tip { display: none; }
+  .whatchasay .parts kbd { position: static; align-self: center; width: auto; height: 44px; font-size: 1rem; border-radius: 10px; box-shadow: 0 0 0 1px rgb(22 6 9 / .22), 0 4px 0 rgb(22 6 9 / .22); }
+  .whatchasay .parts .scene-of { position: relative; bottom: 0; justify-self: end; width: 118px; }
+  .whatchasay .parts .scene-of > img:first-child { border-radius: 10px; }
+  .whatchasay .cinema { --fx: 33%; --fy: 60%; top: 50%; width: 100cqw; margin-left: -50cqw; translate: 0 -50%; border-radius: 16px; }
+  /* Кадр ужимается так, чтобы карточка сверху помещалась всегда */
+  .whatchasay .known { display: grid; align-content: center; justify-items: center; }
+  .whatchasay .known .scene-of { width: min(100cqw, (100cqh - 24px) * 16 / 9); margin: 0; }
+  .whatchasay .known .close { left: 9%; top: -13%; width: 75%; transform-origin: 41% 108%; }
+  .whatchasay .save .scene-of { position: absolute; left: 0; top: calc(50cqh - 34cqw); width: 100cqw; opacity: 0; }
+  .whatchasay .save .close { --w: min(84cqw, 64cqh * 1.572); left: calc(50% - var(--w) / 2); top: 8.800cqw; width: var(--w); }
+  .whatchasay .save .later .cursor { left: 34%; top: 86.500%; width: 20px; }
+  .whatchasay .later { width: min(92cqw, 100cqh * .78); right: auto; left: 50%; top: 50%; translate: -50% -50%; }
+  .whatchasay .over { left: 50%; right: auto; width: 100cqw; margin-left: -50cqw; }
+}
+
+@container (max-width: 480px) and (max-height: 280px) {
+  .whatchasay .handy { width: 186px; min-height: 0; padding: 7px; gap: 5px; font-size: .8rem; }
+}
+
+/* Телефон на боку: подписи внутри сцен уменьшаются вместе со сценой */
+@media (max-height: 500px) and (orientation: landscape) {
+  .whatchasay .handy { font-size: calc(var(--o) * .037); }
+  .whatchasay .parts kbd { font-size: calc(var(--o) * .052); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .whatchasay .frame.on :is(.busy, .over) { visibility: visible; }
+  @keyframes st-answer { from { scale: .42; opacity: 0; } 30% { opacity: 1; } }
+  .whatchasay .frame.on .busy svg { animation: st-ponder 1.6s ease-in-out infinite alternate; }
+  .whatchasay .story.stop .busy svg { animation-play-state: paused; }
+  @keyframes st-ponder { from { translate: -4% 0; } to { translate: 4% -5%; } }
+  @keyframes st-tapped { from { opacity: 0; clip-path: inset(0); } 8%, 99% { opacity: 1; clip-path: inset(0); } }
+  .js .whatchasay .frame.on .play { visibility: visible; }
+  .whatchasay .frame.on .cinema div img { animation: st-drift 2.8s 5.45s linear both; }
+  .js .whatchasay .frame.on .cinema { visibility: visible; }
+  .js .whatchasay .frame.on .parts > :is(.big-card, .scene-of) { animation: st-off .2s 5.55s both; }
+  .js .story.whatchasay .frame.on .parts .tip.k { animation: st-tip .34s var(--at) both, st-off .2s 5.45s forwards; }
+  .js .story.whatchasay .frame.on .parts kbd.k { animation: st-key .6s 4.9s both, st-off .2s 5.5s forwards; }
+  @keyframes st-grow { from { transform: translate(var(--fx), var(--fy)) scale(.325); opacity: 0; } 15% { opacity: 1; } }
+  .whatchasay .story.stop .cinema div img { animation-play-state: paused; }
+  @keyframes st-drift { from { scale: 1.02; } to { scale: 1.14; translate: 2.500% -2%; } }
+  @keyframes st-roll { from { transform: scaleX(.86); } }
+  @keyframes st-played { from { scale: .6; opacity: 0; } 25%, 60% { scale: 1; opacity: 1; } to { scale: 1.25; opacity: 0; } }
+  @keyframes st-recall { from { translate: 500% -500%; opacity: 0; } 20% { opacity: 1; } 78% { translate: 0; scale: 1; } 89% { scale: .78; } }
+  @keyframes st-rise { from { translate: 0 30%; opacity: 0; } }
+  @keyframes st-point { from { translate: 700% 900%; opacity: 0; } 20% { opacity: 1; } 84% { translate: 0; scale: 1; } 92% { scale: .78; } }
+  @keyframes st-star { from { translate: 700% -260%; opacity: 0; } 20% { opacity: 1; } 80% { translate: 0; scale: 1; } 90% { scale: .78; } }
+  @keyframes st-lens { from { scale: .3; translate: -40% -30%; opacity: 0; } 25% { opacity: 1; } }
+  @keyframes st-tip { from { opacity: 0; translate: -.6em -50%; } }
+  @keyframes st-glow { 0%, 100% { opacity: 0; } 14%, 82% { opacity: 1; } }
+  @keyframes st-key { 0% { scale: 1; } 45%, 60% { scale: .95; translate: 0 5px; background: #e9e4e5; } }
+  @media (max-width: 760px) and (orientation: portrait) { .js .story .frame.on .save .scene-of { animation: st-out .3s 2.7s both; } }
+  @keyframes st-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes st-stow { from { translate: -52% 12%; scale: .2; opacity: 0; } 25% { opacity: 1; } }
+}

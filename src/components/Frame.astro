@@ -1,0 +1,6 @@
+---
+// Один кадр истории. r: ширина предмета в долях высоты, от неё считается --o внутри
+interface Props { n: number; r: number; class?: string }
+const { n, r, class: cls } = Astro.props;
+---
+<div class:list={['frame', cls, { on: n === 1 }]} id={`frame-${n}`} style={`--r:${r}`}><div class="scene"><slot /></div></div>

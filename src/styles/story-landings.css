@@ -1,0 +1,161 @@
+/* Кадры лендингов. Конечное состояние описано здесь, движение ниже. Все размеры от --o, высоты сцены */
+
+/* Было: страницы в трёх разных стилях, каждая собирается по частям */
+.landings .motley { position: relative; width: calc(var(--o) * var(--r)); height: var(--o); }
+.landings .odd { position: absolute; width: calc(var(--o) * .94); height: calc(var(--o) * .9); container-type: size; }
+.landings .odd > div { display: flex; flex-direction: column; height: 100%; gap: 5cqh; padding: 7cqh 7cqw; overflow: hidden; box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 16px 40px rgb(22 6 9 / .16); }
+.landings .odd b { font-size: 10cqw; line-height: 1.1; }
+.landings .odd u { text-decoration: none; font-size: max(4.4cqw, 9px); line-height: 1; padding: .8em 1.4em; }
+.landings .odd img { width: 100%; height: 100%; object-fit: cover; }
+.landings .odd.one { left: 0; top: 0; }
+.landings .one > div { background: linear-gradient(150deg, #2b56c9, #1f2f7d); color: #fff; border-radius: 3px; }
+.landings .one b { font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+.landings .one img { flex: 1; min-height: 0; object-position: 50% 30%; }
+.landings .one u { align-self: flex-start; background: #ffd23c; color: #20204a; border-radius: 99px; }
+.landings .odd.two { left: calc(50% - var(--o) * .47); bottom: 0; }
+.landings .two > div { align-items: center; justify-content: center; text-align: center; background: #f7ead2; color: #6a3d14; border-radius: 9cqw; }
+.landings .two b { font-family: 'Trebuchet MS', sans-serif; font-size: 9cqw; text-transform: uppercase; }
+.landings .two span { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; width: 100%; }
+.landings .two img { aspect-ratio: 1; height: auto; border-radius: 50%; border: 1cqw solid #d9480f; }
+.landings .two u { border-radius: 6px; background: #d9480f; color: #fff; }
+.landings .odd.three { right: 0; top: calc(var(--o) * .03); }
+.landings .three > div { background: #fff; color: #111; padding-inline: 0; }
+.landings .three > div > :is(b, u) { margin-inline: 7cqw; }
+.landings .three b { font-family: Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 17cqw; line-height: 1; text-transform: uppercase; }
+.landings .three span { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5cqw; }
+.landings .three img { min-height: 0; filter: grayscale(1); }
+.landings .three u { align-self: flex-start; padding: 0 0 .2em; border-bottom: 1px solid; font-family: Arial, sans-serif; }
+
+/* Страницы в этом кадре придуманы, об этом сказано прямо на нём */
+.landings .mock { position: absolute; right: 0; bottom: 0; font-size: clamp(.85rem, 1vw, 1rem); line-height: 1.2; color: var(--soft); translate: 0 100%; }
+
+/* Стало: фото лежат вокруг шаблона и по одному встают в поля */
+.landings .blank { position: relative; width: calc(var(--o) * 1.2); translate: 0 3.800%; aspect-ratio: 1500 / 1188; }
+.landings .blank img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.landings .blank > img:first-child, .landings .stays img, .landings .spare img { border-radius: clamp(8px, calc(var(--o) * .03), 16px); box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 16px 40px rgb(22 6 9 / .16); }
+/* Подсказка в две строки, настоящее название в одну, поэтому фотографии поднимаются. Подкладка прячет серые поля под ними */
+.landings .pics { position: absolute; inset: 0; translate: 0 -2.104%; }
+.landings .pics i { position: absolute; left: 9%; right: 9%; top: 25.810%; bottom: 0; background: #f2f8f4; }
+.landings .blank .named { border-radius: 14px 14px 0 0; }
+.landings .blank .pic { border-radius: calc(var(--o) * .018); }
+.landings .pic.p1 { left: 9.720%; top: 25.810%; width: 53.230%; --x: -.78; --y: -.08; --s: .74; --a: -7deg; }
+.landings .pic.p2 { left: 64.390%; top: 25.810%; width: 25.890%; --x: .56; --y: -.16; --s: 1.24; --a: 7deg; }
+.landings .pic.p3 { left: 64.390%; top: 60.300%; width: 25.890%; --x: .66; --y: .01; --s: 1.24; --a: -5deg; }
+
+/* Блок собран, вокруг него появляется страница и прокручивается к обложке. Блок в окне стоит там же, где стоял шаблон */
+.landings .built { position: relative; display: grid; place-items: center; width: calc(var(--o) * var(--r)); height: var(--o); }
+.landings .built > * { grid-area: 1 / 1; }
+.landings .built .blank { opacity: 0; }
+.landings .site { position: relative; overflow: hidden; width: calc(var(--o) * 1.2); aspect-ratio: 1440 / 1120; border-radius: clamp(8px, calc(var(--o) * .03), 16px); box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 16px 40px rgb(22 6 9 / .16); }
+.landings .site img { display: block; width: 100%; height: auto; }
+/* Шапка на сайте закреплена, поэтому стоит на месте и тут */
+.landings .site .bar { position: absolute; left: 0; top: 0; height: auto; aspect-ratio: 1440 / 69; object-fit: cover; object-position: 0 0; }
+
+/* Что не меняется: одна страница, на ней по очереди четыре выставки */
+.landings .steady { width: calc(var(--o) * var(--r)); }
+.landings .shows { display: grid; border-radius: clamp(8px, calc(var(--o) * .03), 16px); overflow: hidden; box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 16px 40px rgb(22 6 9 / .16); }
+.landings .shows img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+
+/* Подсказки: нужный блок с подсказкой крупно, лишние блоки уходят в корзину */
+.landings .tidy { position: relative; width: calc(var(--o) * var(--r)); height: var(--o); }
+.landings .stays, .landings .lens-at { position: absolute; left: calc(50% - var(--o) * .606); top: calc(var(--o) * .02); width: calc(var(--o) * 1.212); aspect-ratio: 1500 / 1188; }
+.landings .stays img, .landings .spare img { display: block; width: 100%; height: auto; }
+.landings .lens { position: absolute; left: 3%; top: -1%; width: 94%; border-radius: clamp(10px, calc(var(--o) * .035), 18px); overflow: hidden; background: #f3f8f4; box-shadow: 0 0 0 3px #fff, 0 14px 40px rgb(22 6 9 / .28); padding: 3.200%; }
+.landings .lens img { display: block; width: 100%; height: auto; }
+/* Подсказка выделена маркером построчно */
+.landings .lens i { position: absolute; left: 5.600%; width: 88.500%; height: 34%; top: 16%; background: #f6d3da; mix-blend-mode: multiply; border-radius: 4px; transform-origin: 0 50%; }
+.landings .lens i + i { top: 54.500%; height: 15%; width: 90.500%; }
+.landings .lens i + i + i { top: 69.500%; width: 16%; }
+/* На телефоне подсказка в конце пропадает, название стоит в самом блоке, и блок вырастает на всю ширину */
+.landings .stays .title { position: absolute; left: 0; top: 0; border-radius: 14px 14px 0 0; box-shadow: none; visibility: hidden; }
+/* Когда название вписано, в поля встают фотографии */
+.landings .stays .pic { position: absolute; visibility: hidden; border-radius: calc(var(--o) * .018); box-shadow: none; }
+/* Без анимации остаётся сама подсказка, название её не закрывает */
+.landings .lens .name { position: absolute; inset: 0; padding: inherit; background: inherit; visibility: hidden; }
+.landings .spare img { aspect-ratio: 1400 / 1275; object-fit: cover; object-position: 50% 0; }
+.landings .spare { position: absolute; width: calc(var(--o) * .68); visibility: hidden; }
+.landings .spare.s1 { left: calc(var(--o) * 1.300); top: calc(var(--o) * .1); }
+.landings .spare.s2 { left: calc(var(--o) * 2.040); top: calc(var(--o) * .1); }
+.landings .spare em { display: block; margin-top: .6em; font-style: normal; font-weight: 700; font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.2; color: var(--soft); }
+.landings .spare b { position: absolute; right: -.7em; top: -.7em; display: grid; place-items: center; width: 2.5em; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(22 6 9 / .12), 0 6px 16px rgb(22 6 9 / .2); font-size: clamp(.8rem, calc(var(--o) * .036), 1.1rem); }
+.landings .spare svg { width: 54%; }
+.landings .tidy .cursor { left: calc(var(--o) * 1.970); top: calc(var(--o) * .1); width: calc(var(--o) * .06); z-index: 3; opacity: 0; }
+
+/* Без шаблона: три страницы целиком листаются в окнах */
+.landings .sites3 { display: grid; grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); gap: calc(var(--o) * .1); width: calc(var(--o) * var(--r)); height: var(--o); }
+.landings .sites3 figure { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; gap: .7em; margin: 0; }
+.landings .sites3 .glance { overflow: hidden; border-radius: clamp(10px, calc(var(--o) * .035), 18px); box-shadow: 0 0 0 1px rgb(22 6 9 / .1), 0 16px 40px rgb(22 6 9 / .16); }
+.landings .glance > div { --go: var(--wide); }
+.landings .sites3 img { display: block; width: 100%; height: auto; }
+.landings .sites3 figcaption { font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.3; text-align: left; color: var(--ink); }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .landings .motley { width: 100cqw; }
+  .landings .odd { width: 47cqw; height: 58cqh; }
+  .landings .odd.two { left: 30cqw; width: 41cqw; height: 54cqh; bottom: 0; z-index: 1; }
+  .landings .three u { align-self: flex-end; }
+  .landings .odd.three { top: 0; }
+  .landings .odd b { font-size: 12cqw; }
+  .landings .blank { width: min(100cqw, 119cqh); }
+  .landings .pic.p1 { --x: -.06; --y: .16; --s: .62; --a: -9deg; }
+  .landings .pic.p2 { --x: .02; --y: .22; --s: 1.2; --a: 9deg; }
+  .landings .pic.p3 { --x: -.3; --y: .06; --s: 1.3; --a: 3deg; }
+  .landings .mock { left: 76.500cqw; right: 0; top: calc(58cqh + 10px); bottom: auto; translate: none; font-size: clamp(.64rem, 3.2cqw, .75rem); }
+  .landings .built { width: 100cqw; height: 100cqh; }
+  .landings .site { width: min(100cqw, 119cqh); }
+  .landings .steady { width: min(100cqw, 158cqh); }
+  .landings .tidy { width: 100cqw; }
+  /* Подсказка на всю ширину сверху, на своём месте, поля для фотографий под ней */
+  .landings .tidy { --w: min(66cqw, calc((100cqh - 74px) * 1.262)); height: calc(var(--w) * .792 + 74px); }
+  .landings .stays { width: var(--w); left: calc(50% - var(--w) / 2); top: auto; bottom: 0; }
+  .landings .lens-at { --shift: 0px; left: 0; width: 100cqw; top: 0; aspect-ratio: auto; z-index: 1; }
+  .landings .lens { position: relative; left: 0; top: 0; width: 100%; padding: 12px 14px; }
+  .landings .spare { width: calc(var(--w) * .37); }
+  .landings .spare { z-index: 2; }
+  .landings .spare.s1 { left: calc(var(--w) * 1.08); top: 112px; }
+  .landings .spare.s2 { left: calc(var(--w) * 1.08); top: calc(112px + var(--w) * .4); }
+  .landings .spare em { position: absolute; left: 50%; top: 56%; translate: -50% -50%; margin: 0; padding: .3em .65em .4em; border-radius: 99px; background: #fff; color: var(--ink); font-size: .75rem; white-space: nowrap; }
+  .landings .spare b { right: -10px; top: -8px; }
+  .landings .tidy .cursor { width: 20px; left: calc(var(--w) * 1.42); top: 112px; }
+  .landings .glance > div { --go: var(--tall); }
+  .landings .sites3 { width: 100cqw; height: 100cqh; gap: 10px; }
+  .landings .sites3 figcaption { font-size: clamp(.72rem, 3.7cqw, .84rem); }
+}
+
+/* Телефон на боку: подписи внутри сцен уменьшаются вместе со сценой */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landings .spare em { font-size: calc(var(--o) * .06); }
+  .landings .mock { left: 100%; right: auto; bottom: 8%; width: 7em; margin-left: 1em; font-size: .75rem; translate: none; }
+  .landings .sites3 figcaption { font-size: calc(var(--o) * .07); }
+  .landings .odd u { font-size: 4.4cqw; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .landings .frame.on .spare, .js .landings .frame.on .stays .pic, .js .landings .frame.on .lens .name { visibility: visible; }
+  @keyframes st-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes st-slide { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes st-place { from { transform: translate(calc(var(--o) * var(--x)), calc(var(--o) * var(--y))) rotate(var(--a)) scale(var(--s)); box-shadow: 0 0 0 5px #fff, 0 14px 34px rgb(22 6 9 / .3); } 85% { box-shadow: 0 0 0 0 #fff, 0 6px 16px rgb(22 6 9 / .2); } to { box-shadow: 0 0 0 0 #fff, 0 0 0 rgb(22 6 9 / 0); } }
+  @keyframes st-aside { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes st-up { from { transform: translateY(-68.499%); } }
+  @keyframes st-lift { from { translate: none; } }
+  /* Название вписано, подсказка уменьшается и встаёт в блок, чтобы фотографии были видны целиком */
+  @media not all and (max-width: 760px) and (orientation: portrait) {
+    .js .story.landings .frame.on .lens { animation: st-pop .42s .6s cubic-bezier(.2, 1.2, .35, 1) both, st-settle .45s 6.55s cubic-bezier(.4, 0, .2, 1) forwards; transform-origin: 8% 0; }
+  }
+  @keyframes st-settle { to { transform: translateY(6%) scale(.68); background: #f2f8f4; box-shadow: 0 0 0 0 #fff, 0 0 0 rgb(22 6 9 / 0); } }
+  @keyframes st-ink { from { transform: scaleX(0); } }
+  @keyframes st-gone { to { opacity: 0; scale: .7; visibility: hidden; } }
+  @keyframes st-center { from { transform: translateX(var(--shift, calc(var(--o) * -.754))); } }
+  /* Стрелка: к первой корзине, нажала, ко второй, нажала, ушла */
+  @keyframes st-bin { 0% { opacity: 0; transform: translate(-60%, 900%); } 8% { opacity: 1; } 30% { transform: none; scale: 1; } 34% { scale: .78; } 39% { transform: none; scale: 1; } 69% { transform: translateX(var(--step, calc(var(--o) * .74))); scale: 1; } 73% { scale: .78; } 78% { transform: translateX(var(--step, calc(var(--o) * .74))); scale: 1; opacity: 1; } 100% { transform: translate(var(--step, calc(var(--o) * .8)), 300%); opacity: 0; } }
+  @keyframes st-read { from { transform: none; } to { transform: translateY(var(--go)); } }
+  .landings .sites3 .k { transform: none; }
+}
+@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .js .landings .frame.on .stays .title { visibility: visible; }
+  .js .story.landings .frame.on .lens { animation: st-pop .42s .6s cubic-bezier(.2, 1.2, .35, 1) both, st-off .14s 6.5s forwards; }
+  .js .story.landings .frame.on .stays { transform-origin: 50% 100%; animation: st-center .7s 5s cubic-bezier(.5, 0, .2, 1) both, st-big .5s 6.55s cubic-bezier(.4, 0, .2, 1) forwards; }
+  @keyframes st-big { to { scale: 1.35; } }
+  .landings .stays { --shift: calc(var(--w) / 2 - 50cqw); }
+  @keyframes st-bin { 0% { opacity: 0; transform: translate(-300%, 700%); } 8% { opacity: 1; } 30% { transform: none; scale: 1; } 34% { scale: .78; } 39% { transform: none; scale: 1; } 69% { transform: translateY(calc(var(--w) * .4)); scale: 1; } 73% { scale: .78; } 78% { transform: translateY(calc(var(--w) * .4)); scale: 1; opacity: 1; } 100% { transform: translate(-100%, 130px); opacity: 0; } }
+}

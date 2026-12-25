@@ -2,6 +2,8 @@
 import '../styles/tokens.css';
 import '../styles/site.css';
 import '../styles/phone.css';
+import textLatin from '../assets/fonts/malt-500-latin.woff2?url';
+import textCyrillic from '../assets/fonts/malt-500-cyrillic.woff2?url';
 import latin from '../assets/fonts/malt-700-latin.woff2?url';
 import cyrillic from '../assets/fonts/malt-700-cyrillic.woff2?url';
 import markLatin from '../assets/fonts/geologica-latin.woff2?url';
@@ -23,7 +25,7 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
     <meta charset="utf-8" />
     {/* Прямо в странице, а не в site.css: из кэша Chrome показывает страницу раньше стилей, и переход пропадает */}
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>*rocksta</title>
     <meta name="description" content={description ?? t.description} />
     <link rel="canonical" href={abs(lang)} />
@@ -42,6 +44,7 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" as="font" type="font/woff2" href={lang === 'ru' ? cyrillic : latin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'ru' ? textCyrillic : textLatin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={markLatin} crossorigin />
     {lang === 'ru' && <link rel="preload" as="font" type="font/woff2" href={markCyrillic} crossorigin />}
     <script is:inline define:vars={{ lang, to: path(alt, rest) }}>
@@ -185,7 +188,7 @@ const abs = (l: Lang) => new URL(path(l, rest), Astro.site).href;
         let on = false, at = '', target = null;
         const show = (yes) => { if (on !== yes) root.classList.toggle('spotted', on = yes); };
         const put = (x, y) => { at = `${x},${y}`; spot.style.translate = `${x}px ${y}px`; };
-        const over = (el) => { target = el; spot.classList.toggle('ring', !!el?.closest?.('a, button:not(.stack), label, summary')); spot.classList.toggle('flip', !!el?.closest?.('.stack')); };
+        const over = (el) => { target = el; spot.classList.toggle('ring', !!el?.closest?.('a, button:not(.stack), label, summary')); spot.classList.toggle('flip', !!el?.closest?.('.stack, .js .frames')); };
         const press = (yes) => spot.classList.toggle('press', yes);
         // Новая страница открылась по нажатию: круг уже там, где была мышь
         try {

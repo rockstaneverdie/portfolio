@@ -71,6 +71,8 @@ const from = (x: number, y: number, r: number, sx: number, sy: number) => `--x:$
 // Что вылетает из окна на телефоне: миг в секундах, центр и поворот
 const phonePops = { card: [2.55, .63, .93, -4], qr: [2.75, .17, .86, 6], tiles: [[2.9, .95, .33, 9], [2.98, .04, .42, -8], [3.06, .94, .6, -6], [3.14, .05, .62, 7]] } as const;
 const onPhone = ([at, x, y, a]: readonly [number, number, number, number]) => `;--pt:${at}s;--px:${x};--py:${y};--pa:${a}deg`;
+// Фотографии и тёмные градиенты: на 80 разницы с 86 не видно, а файл на четверть легче
+const photo = { ...load, quality: 80 };
 const deck = [calc, dec, st20, nov, oct];
 const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 1000px) min(1540px, 140vh - 395px), 88vw', ...load };
 ---
@@ -108,7 +110,7 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
 {slug === 'landings' && (
   <div class="sites">
     <div class="crop"><div class="wall" role="img" aria-label={t('Больше ста страниц в одном стиле: главная МИРЭКС, конференция, уличные стенды и страницы выставок', 'Over a hundred pages in one style: the MIREX home page, a conference, outdoor stands and trade show pages')}>
-      {[wall1, wall2, wall3, wall4].map((src, i) => <Image class:list={['col', i % 2 ? 'down' : 'up']} src={src} alt="" widths={[440, 662]} sizes="(min-width: 1000px) min(476px, 44vh - 122px), 45vw" {...load} />)}
+      {[wall1, wall2, wall3, wall4].map((src, i) => <Image class:list={['col', i % 2 ? 'down' : 'up']} src={src} alt="" widths={[440, 662]} sizes="(min-width: 1000px) min(476px, 44vh - 122px), 45vw" {...photo} />)}
     </div></div>
     <div class="lead" aria-hidden="true">
       {/* Ширина на экране 1.4 высоты предмета, см. --lw. Готовая страница лежит в .fresh: он выезжает сверху, а сама она стоит на месте */}
@@ -142,9 +144,9 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
 )}
 {slug === 'miron' && (
   <div class="pile" role="img" aria-label={t('Стикеры с бобром Мирончиком', 'Stickers of Mironchik the beaver')}>
-    {pile.map(([n, x, y, size, r], i) => <Image class:list={['sticker', { extra: !small[i] }]} src={pic(n)} alt="" widths={[384, 512, 768, 1024].filter((w) => w <= pic(n).width)} sizes={i < 7 ? '(min-width: 1000px) min(946px, 86vh - 242px), 42vw' : '(min-width: 1000px) min(624px, 66vh - 185px), 32vw'} draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms${small[i] ? `;--px:${small[i][0]};--py:${small[i][1]};--ps:${small[i][2]}` : ''}`} />)}
+    {pile.map(([n, x, y, size, r], i) => <Image class:list={['sticker', { extra: !small[i] }]} src={pic(n)} alt="" widths={[384, 512, 768, 1024].filter((w) => w <= pic(n).width)} sizes={i < 7 ? `(min-width: 1000px) min(946px, 86vh - 242px), (min-width: 761px) 42vw, ${i < 2 ? 78 : 42}vw` : '(min-width: 1000px) min(624px, 66vh - 185px), 32vw'} draggable="false" {...load} style={`--x:${x};--y:${y};--s:${size};--a:${r}deg;--at:${beats[i]}ms;--hold:${gaps[i]}ms${small[i] ? `;--px:${small[i][0]};--py:${small[i][1]};--ps:${small[i][2]}` : ''}`} />)}
     {/* Safari не умеет прозрачность в webm, для него тот же ролик в HEVC. Остальные браузеры quicktime пропускают */}
-    <video class="rope" poster={provodStill.src} width="870" height="1400" muted loop playsinline preload="none">
+    <video class="rope" data-poster={provodStill.src} width="870" height="1400" muted loop playsinline preload="none">
       <source src={provodSafari} type='video/quicktime; codecs="hvc1"' />
       <source src={provod} type="video/webm" />
     </video>
@@ -152,14 +154,14 @@ const lead = { alt: '', widths: [1080, 1680, 2240, 2880], sizes: '(min-width: 10
 )}
 {slug === 'social' && (<>
   <button class="stack" type="button" aria-label={t('Следующая карточка', 'Next card')}>
-    {deck.map((src, i) => <Image src={src} alt="" widths={[480, 800, 1080, 1280, 1660]} sizes="(min-width: 1000px) and (min-resolution: 1.26dppx) min(602px, 76vh - 212px), (min-width: 1000px) min(827px, 76vh - 212px), 70vw" draggable="false" {...load} style={`--n:${i}`} />)}
+    {deck.map((src, i) => <Image src={src} alt="" widths={[480, 800, 1080, 1280, 1660]} sizes="(min-width: 1000px) and (min-resolution: 1.26dppx) min(602px, 76vh - 212px), (min-width: 1000px) min(827px, 76vh - 212px), 70vw" draggable="false" {...photo} style={`--n:${i}`} />)}
   </button>
   <div class="dots" aria-hidden="true">{deck.map(() => <i></i>)}</div>
 </>)}
 {slug === 'koko' && (<>
   <div class="well">
     <button class="hand" type="button" aria-label={t('Рука обезьянки KoKo показывает своё имя по буквам. Повторить', 'KoKo the monkey’s hand spells its name letter by letter. Play again')}>
-      <video poster={handStill.src} width="552" height="768" muted playsinline preload="none" aria-hidden="true">
+      <video data-poster={handStill.src} width="552" height="768" muted playsinline preload="none" aria-hidden="true">
         <source src={handSafari} type='video/quicktime; codecs="hvc1"' />
         <source src={hand} type="video/webm" />
       </video>
