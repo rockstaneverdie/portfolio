@@ -8,7 +8,7 @@ import Show from './Show.astro';
 import live from '../data/live.json';
 import back from '../assets/me-back.webp';
 import front from '../assets/me-front.webp';
-import { date, nb, path, ratio, ui, type Lang } from '../i18n';
+import { date, nb, path, ratio, tie, ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -193,19 +193,30 @@ const works = (await getCollection('work', (w) => w.id.endsWith(`/${lang}`))).so
   </script>
 
   <section class="wrap resume" id="resume" aria-labelledby="h-resume">
-    <div>
+    <div class="who">
       <h2 id="h-resume">{t.resume}<Mark /></h2>
       <div class="me">
         {[back, front].map((src, i) => <Image {src} alt={i ? t.photo : ''} widths={[390, 700, 1040]} sizes="(min-width: 761px) min(36vw, 26rem), min(92vw, 26rem)" quality={86} loading="lazy" />)}
       </div>
       <p class="foot"><Mark />{t.me}</p>
     </div>
-    <dl>{t.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{nb(v)}</dd></div>)}
-      <div><dt>{t.now}</dt><dd>
-        <time id="clock"></time> {t.time}
-        {live.release && <><br /><a href={live.release.url}>{t.release(live.release.version, date(live.release.date, lang))}</a></>}
-      </dd></div>
-    </dl>
+    <div class="facts">
+      <div class="about">{t.about.map((p) => <p>{tie(p)}</p>)}</div>
+      {t.past.map((job) => <div class="did">
+        <h3>{job.title}</h3>
+        {'firm' in job && <p class="firm">{job.firm}<span>{job.since}</span></p>}
+        <ul>{job.works.map(([name, slug, text]) => <li>
+          <h4>{slug ? <a href={path(lang, `work/${slug}/`)}>{name}</a> : name}</h4>
+          <p>{tie(text)}</p>
+        </li>)}</ul>
+      </div>)}
+      <dl>{t.rows.map(([k, v, note]) => <div><dt>{k}</dt><dd>{tie(v)}{note && <><Mark /><span class="foot"><Mark />{tie(note)}</span></>}</dd></div>)}
+        <div><dt>{t.now}</dt><dd>
+          <time id="clock"></time> {t.time}
+          {live.release && <><br /><a href={live.release.url}>{t.release(live.release.version, date(live.release.date, lang))}</a></>}
+        </dd></div>
+      </dl>
+    </div>
   </section>
 </Base>
 <script>
